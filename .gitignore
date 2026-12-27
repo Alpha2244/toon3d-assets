@@ -3,3 +3,4 @@ mpenv/
 out/
 scripts/node_modules
 build/
+__pycache__/
