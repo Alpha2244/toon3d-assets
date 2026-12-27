@@ -6,3 +6,6 @@
 - **Regency Dress** by Angelina (CC Attribution) https://sketchfab.com/3d-models/regency-dress-2018abf237bf4a0c88e9e17a76aa5c05 -> `assets/unsorted/regency-dress-2018abf237bf4a0c88e9e17a76aa5c05`
 
 - "Women in Nightgown" by Pseudonym, CC BY-SA 4.0 (characters-ready/green-eyes-girl, eyes recoloured)
+- **Costume: Glafira, "Wolves and Sheep"** by Department of clothes pattern design IVSPU (CC Attribution) https://sketchfab.com/3d-models/costume-glafira-wolves-and-sheep-ff5dc0e57d5a4574b682bdfe86b8f5e3 -> `assets/unsorted/costume-glafira-wolves-and-sheep-ff5dc0e57d5a4574b682bdfe86b8f5e3`
+- **Medieval Dress** by A9908244 (CC Attribution) https://sketchfab.com/3d-models/medieval-dress-f6b5cf078d044b6cb9764445ecc0cdf0 -> `assets/unsorted/medieval-dress-f6b5cf078d044b6cb9764445ecc0cdf0`
+- **Bustle Dress** by A9908244 (CC Attribution) https://sketchfab.com/3d-models/bustle-dress-1695c5a2707d4cf7be17dbfc4b8c8d39 -> `assets/unsorted/bustle-dress-1695c5a2707d4cf7be17dbfc4b8c8d39`
