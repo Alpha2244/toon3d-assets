@@ -18,7 +18,7 @@ made with Three.js + headless Chrome + ffmpeg. Any new chat or Claude Code sessi
 | `scripts/face.py` | Turns a front-view portrait into a 3D face that blinks and talks |
 | `scripts/episode.json` | Cast and shot list (edit this for a new scene) |
 | `scripts/index.html`, `scripts/render.mjs` | Scene player and video renderer |
-| `characters-ready/` | Finished characters (first: `churail-crawler` villain) |
+| `characters-ready/` | Finished characters (`main-girl` heroine, `churail-crawler` villain) |
 | `assets/` | Owner's models, faces, clothes, hands, sets |
 | `previews/` | Test videos |
 
