@@ -1,0 +1,84 @@
+---
+name: toon3d-folk-horror
+description: Use when making a 3D animated story video in the lantern-lit South Asian folk-horror style (Three.js, reusable characters, Roman Urdu subtitles), or improving that style.
+---
+
+# 3D folk-horror story videos
+
+Style studied from a reference the user supplied: a "Meri Sab Se Buri Dua, Episode 1" video (8:34, 640x360, 30 fps).
+Copy the STYLE only. Make original characters, names, stories and sets.
+
+## Rule for every chat
+When the user and Claude decide or change anything about this style, update this skill
+(Decisions log at the bottom, plus code if needed) and give the user the new version to save.
+
+## Run
+1. New empty folder; copy scripts/ into it. `npm i three playwright`
+2. `node render.mjs out.mp4` (uses system Chrome/Chromium; SUB_FONT=path to Anton .ttf if not in default place)
+3. Make a contact sheet with ffmpeg and LOOK at it before sending anything.
+Rendering on CPU is slow (6 s of video took about 1 minute). Render long episodes in parts, then join.
+
+## Look
+- Dark frame, warm lantern pools against cold blue night. Heavy vignette.
+- Main colors: near-black #0c090a, night blue #0e1d28 / #11304a, deep brown #321310, brick #883e28, skin #b27650.
+- Character colors identify people: daughter red/orange, mother dark teal, third woman purple,
+  sister mustard, men navy/olive with turbans, witch black/navy with grey face.
+- Bodies: simple shapes, pleated long skirts with 1-3 border bands, ribbed scarf folds,
+  3 gold bands on sleeves, long veil with striped edge, thin strand hair, bare feet with anklets.
+- Faces: much more detailed than bodies (skin texture, big eyes), like a face mask on a simple body.
+- Sets: narrow village lane, blue double door with garland and lanterns, room with clay-pot shelves,
+  night snow/cracked ground with footprints, wooden bridge over water, rooftop houses.
+- Monster: same face system, grey cracked skin, black eyes with bright dot, long needle hair,
+  crawls low, hangs upside down. A character "turns" by swapping to white eyes and fangs.
+
+## Camera and editing
+- Hard cuts only. Shots usually 2 to 4 s (129 detected cuts, median 1.9 s; longest 43 s run without a detected cut).
+- Every shot has a slow push-in or drift.
+- Favorite shots: face close-up (most used), two-shot at door, first-person view of own hands,
+  feet/footprint inserts, object inserts (shoe, scissors, sewing, water bowl), low monster angle, wide lane.
+- Body parts carry the story (feet, fingers, footprints): use inserts to show clues.
+
+## Text
+- Subtitle: one line, bottom centre, white condensed bold (Anton-like), soft black shadow, short fade.
+- Time/place tag top-left in a dark box with a gold bar: "12 SAAL PEHLE", "USSI RAAT", "AAJ", "PUL KE NEECHE".
+- Language: Roman Urdu. Short lines, one thought each.
+
+## Story pattern
+- First 7 s: a strange wish or secret, spoken in first person, over a close-up.
+- Then one sentence that sets the world rule (here: a village of witches).
+- A physical "tell" that must be hidden (here: feet direction) creates tension.
+- Questions and short answers reveal a secret; a flashback with a tag; the twist reverses who is the villain.
+- Ends on an open threat (the whole village arrives).
+
+## Sound
+Continuous bed, no long silences, about -17 LUFS. Voices and music were NOT listened to or
+transcribed; ask the user to describe the voices, music and effects.
+
+## Code (scripts/)
+- kit.js: makeCharacter(spec) builds a reusable character once; act() does blink, talk, walk, head motion;
+  doorSet(), lights(), SHOTS camera presets.
+- episode.json: cast + shot list (sec, camera, who, line, speaker, tag). New episode = new JSON.
+- render.mjs: renders frame by frame to mp4. No audio yet.
+
+## Faces (the main method)
+1. Get one picture per character of an INVENTED person (AI image tool or painting). Never a real person,
+   never a character cut from someone else's video.
+   Prompt shape: "front view portrait of an invented [age] South Asian woman, stylised 3D film look,
+   mouth closed, eyes open, even soft light, no hands or cloth over the face, plain background".
+2. `uv venv -p 3.12 mpenv; VIRTUAL_ENV=$PWD/mpenv uv pip install "mediapipe<0.10.22"`
+3. `mpenv/bin/python scripts/face.py portrait.png faces/noor`
+4. In episode.json give the cast member `"face":"faces/noor"`. Without it a simple painted face is used.
+Blink and mouth movement work on these faces.
+
+## Honest gaps (improve these)
+- Face edges show slightly, and the mouth is only an open/close movement, not synced to audio.
+- Clothes are closer but simpler than the reference (less drape and pattern detail).
+- Only one set (blue door). No monster, men, props, first-person hands, footprints or water yet.
+- Hands and feet are simple. No voice or music.
+- Remotion not used; plain Three.js + Chrome + ffmpeg.
+
+## Decisions log
+- 2026-12-27: first version. User wants each character made once and reused across a season,
+  and this skill updated after each discussion.
+- 2026-12-27: user said faces and clothes did not match. Added portrait-to-3D faces (face.py),
+  patterned pleated skirts, long bordered veil, rolled shawl.

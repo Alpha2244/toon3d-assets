@@ -1,0 +1,9 @@
+{"fps":30,
+ "cast":{
+  "noor":{"robe":"#8e1f14","trim":"#d9932b","seed":11},
+  "dadi":{"robe":"#14574c","trim":"#cbb56a","skin":"#c1855f","blind":true,"seed":29}},
+ "shots":[
+  {"sec":2,"camera":"wide","who":{"noor":{"x":-0.55,"turn":0.2},"dadi":{"x":0.55,"turn":-0.2}},"line":"Aaj raat darwaza mat kholna.","speaker":"dadi"},
+  {"sec":2,"camera":"close","focus":"noor","who":{"noor":{"x":0,"fear":true}},"line":"Lekin... bahar kaun hai?","speaker":"noor"},
+  {"sec":2,"camera":"extreme","focus":"dadi","who":{"dadi":{"x":0}},"line":"Jo tumhari awaaz mein bulata hai.","speaker":"dadi","tag":"USSI RAAT"}
+ ]}
