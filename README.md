@@ -44,6 +44,15 @@ Then add `"face":"faces/noor"` to that character in `episode.json`.
 
 **Important:** `kit.js` cannot load `.glb` models yet. That loader must be added when the first model arrives.
 
+## Download models from Sketchfab
+1. Once: repo Settings > Secrets and variables > Actions > New repository secret `SKETCHFAB_TOKEN`. Never write the token in a file.
+2. Add model links to `models.txt` and commit. The Actions tab shows the result.
+3. Models arrive in `assets/sketchfab/`, credits in `assets/CREDITS.md` (put credits in the video description).
+
+Allowed: CC0, CC BY, CC BY-SA, CC BY-NC (warning: not for monetised videos). Refused: no-derivatives,
+other licences, and anything that looks ripped from a game or movie. The rip check only reads words,
+so look at each model yourself too.
+
 ## Status
 Done: video analysis, two test characters, blue-door set, subtitles and time tags, face-from-portrait method.
 Not done: owner's faces, model loading, other sets, monster, props, voice, music, lip sync.
