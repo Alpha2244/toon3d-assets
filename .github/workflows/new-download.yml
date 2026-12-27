@@ -1,0 +1,35 @@
+name: Download Sketchfab models
+on:
+  workflow_dispatch:
+permissions:
+  issues: write
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open a request issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          cat > body.md <<'END'
+          **Paste your Sketchfab links in a new comment below**, under the right heading. Use only the headings you need.
+
+          ```
+          masks:
+          https://sketchfab.com/3d-models/...
+
+          characters:
+
+          body-parts:
+
+          clothes:
+
+          objects:
+
+          sets:
+          ```
+
+          The download starts when you post the comment. The result appears here.
+          END
+          gh issue create --repo "$REPO" --title "Download request: paste your links" --body-file body.md

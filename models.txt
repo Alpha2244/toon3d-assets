@@ -1,1 +1,0 @@
-# Paste one Sketchfab model link per line, then commit. Lines starting with # are ignored.

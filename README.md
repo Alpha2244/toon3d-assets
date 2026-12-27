@@ -45,9 +45,12 @@ Then add `"face":"faces/noor"` to that character in `episode.json`.
 **Important:** `kit.js` cannot load `.glb` models yet. That loader must be added when the first model arrives.
 
 ## Download models from Sketchfab
-1. Once: repo Settings > Secrets and variables > Actions > New repository secret `SKETCHFAB_TOKEN`. Never write the token in a file.
-2. Add model links to `models.txt` and commit. The Actions tab shows the result.
-3. Models arrive in `assets/sketchfab/`, credits in `assets/CREDITS.md` (put credits in the video description).
+1. Once: repo Settings > Secrets and variables > Actions > secret `SKETCHFAB_TOKEN`. Never write the token in a file.
+2. Actions tab > "Download Sketchfab models" > Run workflow. A new issue appears.
+3. Comment on that issue with links under headings `masks:`, `characters:`, `body-parts:`, `clothes:`, `objects:`, `sets:`.
+   Links with no heading go to `assets/unsorted/`. Only the repo owner's comments are processed.
+4. Models arrive in `assets/<category>/`, the result is posted on the issue, credits in `assets/CREDITS.md`
+   (put credits in the video description).
 
 Allowed: CC0, CC BY, CC BY-SA, CC BY-NC (warning: not for monetised videos). Refused: no-derivatives,
 other licences, and anything that looks ripped from a game or movie. The rip check only reads words,
