@@ -53,7 +53,7 @@ new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parse(bytes,'',gltf=>{
     const base=eyeY+.02,q=(y-base)/(topY+.028-base);if(q>0)r=Math.max(r,.105*Math.sqrt(Math.max(0,1-q*q)));
     rad[j][i]=j===0?.003:Math.max(r,.003);}}
   for(let pass=0;pass<5;pass++)for(let j=1;j<=NY;j++){const o=rad[j].slice();for(let i=0;i<=NA;i++)rad[j][i]=Math.max(o[i]*.985,(o[(i+NA-1)%NA]+o[i]*2+o[(i+1)%NA])/4);}
-  const open=(th,y)=>(th/.98)**2+((y-(eyeY-.036))/.105)**2;
+  const open=(th,y)=>(th/.9)**2+((y-(eyeY-.026))/.096)**2;
   const pos=[],uv=[],idx=[],si=[],sw=[],edge=[];
   const hbn=[bone('Head_35'),bone('Neck_37'),bone('Chest_78')];
   const weights=y=>{const a=THREE.MathUtils.smoothstep(y,chin-.06,chin+.05),c=1-THREE.MathUtils.smoothstep(y,chin-.14,chin-.03);return [a,Math.max(0,1-a-c),c*(1-a)];};
@@ -62,7 +62,7 @@ new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parse(bytes,'',gltf=>{
     let r=rad[j][i]*fold,t=th;
     const f=open(th,y);
     if(f<1&&Math.abs(th)<1.15){ // slide inner vertices onto the rim of the face opening
-      const dy=(y-(eyeY-.036))/.105;t=Math.sign(th||1)*.98*Math.sqrt(Math.max(0,1-dy*dy));}
+      const dy=(y-(eyeY-.026))/.096;t=Math.sign(th||1)*.9*Math.sqrt(Math.max(0,1-dy*dy));}
     return [Math.sin(t)*r,y,cz+Math.cos(t)*r,f];};
   for(let j=0;j<=NY;j++)for(let i=0;i<=NA;i++){const[x,y,z]=point(j,i);pos.push(x,y,z);uv.push(i/NA,1-j/NY);const w=weights(y);si.push(0,1,2,0);sw.push(w[0],w[1],w[2],0);}
   const P=(j,i)=>point(j,i);
@@ -79,7 +79,7 @@ new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parse(bytes,'',gltf=>{
   const rig=(g,m)=>{const s=new THREE.SkinnedMesh(g,m);s.castShadow=true;s.receiveShadow=true;s.frustumCulled=false;scene.add(s);s.updateMatrixWorld(true);s.bind(new THREE.Skeleton(hbn));return s;};
   rig(geo,sm);
   // gold border around the face
-  const loop=[];for(let k=0;k<64;k++){const a=k/64*Math.PI*2,th=Math.sin(a)*.98,y=eyeY-.036+Math.cos(a)*.105;
+  const loop=[];for(let k=0;k<64;k++){const a=k/64*Math.PI*2,th=Math.sin(a)*.9,y=eyeY-.026+Math.cos(a)*.096;
     let j=0;const i=Math.round((th+Math.PI)/(Math.PI*2)*NA);while(j<NY-1&&ys[j+1][i]>y)j++;
     const u=(ys[j][i]-y)/(ys[j][i]-ys[j+1][i]||1),r=THREE.MathUtils.lerp(rad[j][i],rad[j+1][i],THREE.MathUtils.clamp(u,0,1));
     loop.push(V(Math.sin(th)*r,y,cz+Math.cos(th)*r));}
