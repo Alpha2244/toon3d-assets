@@ -14,6 +14,7 @@ made with Three.js + headless Chrome + ffmpeg. Any new chat or Claude Code sessi
 |---|---|
 | `docs/STYLE.md` | Video analysis: look, camera, text, story pattern, gaps, decisions log |
 | `scripts/kit.js` | Reusable character builder, movement, blue-door set, lights, camera shots |
+| `scripts/masks.js` | Our own masks (`chudail`, `clay`): blink, eye colour, moving jaw. Use `"mask":"chudail"` in the cast; per shot `"eye":"#ff1f14"`, `"gesture":"raise"` |
 | `scripts/face.py` | Turns a front-view portrait into a 3D face that blinks and talks |
 | `scripts/episode.json` | Cast and shot list (edit this for a new scene) |
 | `scripts/index.html`, `scripts/render.mjs` | Scene player and video renderer |
@@ -39,7 +40,7 @@ Then add `"face":"faces/noor"` to that character in `episode.json`.
 - Only assets the owner made or has permission to use. No real people's faces, nothing cut from other creators' videos.
 
 ### Asset list
-(empty)
+- `chudail`, `clay` masks: original, made in code for this project (`scripts/masks.js`)
 
 **Important:** `kit.js` cannot load `.glb` models yet. That loader must be added when the first model arrives.
 

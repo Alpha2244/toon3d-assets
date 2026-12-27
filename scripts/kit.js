@@ -109,7 +109,11 @@ export function makeCharacter(spec){
   // head
   const head=new THREE.Group();head.position.set(0,2.66,.04);root.add(head);
   let face;
-  if(s.faceData){
+  if(s.maskMaker){
+    const mk=s.maskMaker(s.mask,s.seed);mk.group.scale.setScalar(.36);mk.group.position.set(0,-.01,.04);head.add(mk.group);
+    add(head,new THREE.SphereGeometry(.23,24,16),flat('#0b0708'),0,0,-.06);
+    face=(st)=>mk.update(st);
+  }else if(s.faceData){
     const pf=photoFace(s.faceData,s.faceTex),m=add(head,pf.geo,pf.mat,0,-.02,.27);m.scale.setScalar(.62);m.castShadow=m.receiveShadow=false;
     add(head,new THREE.SphereGeometry(.25,32,24),skin,0,0,-.01).scale.set(.9,1.12,.82);
     add(head,new THREE.BoxGeometry(.11,.11,.02),flat('#1c0605'),0,-.19,.2); // mouth interior
@@ -134,13 +138,14 @@ export function makeCharacter(spec){
   return {root,head,arms,feet,veil,face,spec:s};
 }
 /* Call once per frame. Deterministic: depends only on t. */
-export function act(c,t,{talking=false,fear=false,look=0,walk=0}={}){
+export function act(c,t,{talking=false,fear=false,look=0,walk=0,eye=null,gesture=null,u=0}={}){
   const k=c.spec.seed,blink=((t+k*.37)%3.3)<.13?1:0;
   const mouth=talking?Math.round(Math.abs(Math.sin(t*11)*Math.sin(t*4.3+k))*3)/3:0;
-  c.face({mouth,blink,fear,look});
+  c.face({mouth,blink,fear,look,eye});
   c.head.rotation.set(Math.sin(t*1.3+k)*.02+(talking?Math.sin(t*5)*.012:0),Math.sin(t*.7+k)*.05,Math.sin(t*.9+k)*.015);
   c.root.position.y=Math.abs(Math.sin(t*6))*.035*walk;
-  c.arms.forEach((a,i)=>a.rotation.x=Math.sin(t*(walk?6:1.2)+i*Math.PI)*(walk?.28:.03));
+  c.arms.forEach((a,i)=>{a.rotation.x=Math.sin(t*(walk?6:1.2)+i*Math.PI)*(walk?.28:.03);
+    const up=gesture==='raise'&&i===1?Math.min(1,u*2.5):0;a.rotation.x-=up*2.1;a.rotation.z=(i?1:-1)*(.2+up*.15);});
   c.feet.forEach((f,i)=>{f.position.z=.2+Math.sin(t*6+i*Math.PI)*.18*walk;});
 }
 /* ---------- set 1: lantern-lit blue door (original layout) ---------- */

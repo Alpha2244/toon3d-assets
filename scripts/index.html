@@ -9,12 +9,14 @@ canvas{display:block}#v{position:absolute;inset:0;background:radial-gradient(ell
 <div id="v"></div><div id="s"></div><div id="g"></div>
 <script type="module">
 import {THREE,makeCharacter,act,doorSet,lights,SHOTS} from '/kit.js';
+import {makeMask} from '/masks.js';
 const ep=await (await fetch('/episode.json')).json();
 const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(1280,720);
 R.shadowMap.enabled=true;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;document.body.prepend(R.domElement);
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,16/9,.05,60);
 lights(scene);doorSet(scene);
 const cast={};for(const[n,s]of Object.entries(ep.cast)){
+  if(s.mask)s.maskMaker=makeMask;
   if(s.face){s.faceData=await (await fetch(`/${s.face}/face.json`)).json();s.faceTex=await new THREE.TextureLoader().loadAsync(`/${s.face}/tex.png`);s.faceTex.colorSpace=THREE.SRGBColorSpace;}
  cast[n]=makeCharacter({name:n,...s});scene.add(cast[n].root);}
 window.duration=ep.shots.reduce((a,s)=>a+s.sec,0);window.fps=ep.fps||30;
@@ -22,7 +24,7 @@ window.frame=(i)=>{
   const t=i/window.fps;let a=0,sh=ep.shots[0];for(sh of ep.shots){if(t<a+sh.sec)break;a+=sh.sec;}
   const u=(t-a)/sh.sec;
   for(const[n,c]of Object.entries(cast)){const p=sh.who[n];c.root.visible=!!p;if(!p)continue;
-    act(c,t,{talking:sh.speaker===n&&u<.85,fear:p.fear,look:p.look||0,walk:p.walk||0});
+    act(c,t,{talking:sh.speaker===n&&u<.85,fear:p.fear,look:p.look||0,walk:p.walk||0,eye:p.eye,gesture:p.gesture,u});
     c.root.position.x=p.x||0;c.root.position.z=(p.z||0)+(p.walk?u*1.2:0);c.root.rotation.y=p.turn||0;}
   const[from,to,at]=SHOTS[sh.camera],f=sh.focus&&sh.who[sh.focus]?sh.who[sh.focus].x||0:0;
   cam.position.fromArray(from).lerp(new THREE.Vector3(...to),u);cam.position.x+=f;cam.lookAt(at[0]+f,at[1],at[2]);
