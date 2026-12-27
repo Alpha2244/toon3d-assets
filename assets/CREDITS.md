@@ -9,3 +9,4 @@
 - **Costume: Glafira, "Wolves and Sheep"** by Department of clothes pattern design IVSPU (CC Attribution) https://sketchfab.com/3d-models/costume-glafira-wolves-and-sheep-ff5dc0e57d5a4574b682bdfe86b8f5e3 -> `assets/unsorted/costume-glafira-wolves-and-sheep-ff5dc0e57d5a4574b682bdfe86b8f5e3`
 - **Medieval Dress** by A9908244 (CC Attribution) https://sketchfab.com/3d-models/medieval-dress-f6b5cf078d044b6cb9764445ecc0cdf0 -> `assets/unsorted/medieval-dress-f6b5cf078d044b6cb9764445ecc0cdf0`
 - **Bustle Dress** by A9908244 (CC Attribution) https://sketchfab.com/3d-models/bustle-dress-1695c5a2707d4cf7be17dbfc4b8c8d39 -> `assets/unsorted/bustle-dress-1695c5a2707d4cf7be17dbfc4b8c8d39`
+- **Old Bridge Of Minnoch** by artfletch (CC Attribution) https://sketchfab.com/3d-models/old-bridge-of-minnoch-8893945040d9488e969bdcdfa9cf9984 -> `assets/unsorted/old-bridge-of-minnoch-8893945040d9488e969bdcdfa9cf9984`
