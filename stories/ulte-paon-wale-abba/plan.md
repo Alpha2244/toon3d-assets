@@ -5,11 +5,11 @@ Script: episode-1.txt
 | Story | Model | Status |
 |---|---|---|
 | Mehar (main, narrator) | green-eyes girl, yellow dress (characters-ready/town-women) | ready. Assumed to be Mehar: the owner said the yellow-dress woman is the main character |
-| Ami | same girl rig, another dress | needs a different face and hair colour |
+| Ami | characters-ready/family | ready |
 | Citizens | red-dress woman (characters-ready/main-girl) and others | ready |
 | Churail | characters-ready/churail-crawler | ready |
-| Abba (real and fake) | rigged man | MISSING |
-| Ali (small boy) | rigged boy | MISSING |
+| Abba (real and fake) | characters-ready/family | ready |
+| Ali (small boy) | characters-ready/family | ready |
 
 ## Set and props
 Inside a house: door, latch, lock, trunk, charpai, chulha and tawa, diya, muddy floor, rain at night.
