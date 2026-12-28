@@ -20,7 +20,9 @@ export function wrap({m,meshes,B,H,D,eyeY,all,o}){
  const margin=H*(o.margin??.009),top=topY+margin*1.4,bot=o.bottom,NY=o.cloak?110:70,NA=96,dy=(top-bot)/NY;
  const open=y=>{const f=(y-(eyeY-D*.4))/(D*1.6);return Math.abs(f)<1?1.08*Math.sqrt(1-f*f):0;};
  const ys=[...Array(NY+1)].map((_,j)=>top-j*dy),ang=ys.map(y=>{const a=open(y);return [...Array(NA+1)].map((_,i)=>a+(Math.PI*2-2*a)*i/NA);});
- let r=ys.map((y,j)=>ang[j].map(a=>Math.max(probe(y,a),probe(y+dy*.5,a),probe(y-dy*.5,a))));
+ // o.vee makes the lower edge hang in a point at front and back, like a shawl
+ const yA=(j,a)=>{const y=ys[j];return y<neckY?neckY-(neckY-y)*(1+(o.vee||0)*Math.cos(a)**2):y;};
+ let r=ys.map((_,j)=>ang[j].map(a=>{const y=yA(j,a),d=dy*.5*(1+(o.vee||0));return Math.max(probe(y,a),probe(y+d,a),probe(y-d,a));}));
  if(!o.cloak)r=r.map((row,j)=>row.map(v=>ys[j]<neckY?Math.min(v,H*.135):v));
  const near=(a,j,i)=>[a[j][i],a[Math.max(0,j-1)][i],a[Math.min(NY,j+1)][i],a[j][(i+NA)%(NA+1)],a[j][(i+1)%(NA+1)]];
  const req=r.map((row,j)=>row.map((_,i)=>Math.max(...near(r,j,i))+margin));
@@ -28,7 +30,7 @@ export function wrap({m,meshes,B,H,D,eyeY,all,o}){
  let e=req.map(a=>a.slice());for(let it=0;it<14;it++)e=e.map((row,j)=>row.map((_,i)=>{const n=near(e,j,i);return Math.max(req[j][i],n.reduce((a,b)=>a+b)/n.length);}));
  const pos=[],uv=[],idx=[],edge=[[],[]];
  for(let j=0;j<=NY;j++)for(let i=0;i<=NA;i++){const a=ang[j][i];let R=j?e[j][i]:0;if(j===1)R*=.7;R*=1+(o.cloak?.05:.02)*Math.max(0,Math.sin(a*12))*ss(neckY-ys[j],0,H*.2);
-   const d=dirOf(a),p=V(ax+d.x*R,ys[j],zAt(ys[j])+d.z*R);pos.push(p.x,p.y,p.z);uv.push(i/NA*4,1-j/NY);
+   const d=dirOf(a),y=yA(j,a),p=V(ax+d.x*R,y,zAt(y)+d.z*R);pos.push(p.x,p.y,p.z);uv.push(i/NA*4,1-j/NY);
    if(open(ys[j])>0){if(i===0)edge[0].push(p);if(i===NA)edge[1].push(p);}}
  for(let j=0;j<NY;j++)for(let i=0;i<NA;i++){const p=j*(NA+1)+i,q=p+NA+1;idx.push(p,q,p+1,p+1,q,q+1);}
  // close the seam in front wherever there is no face opening
@@ -39,6 +41,7 @@ export function wrap({m,meshes,B,H,D,eyeY,all,o}){
    return [[B.head,h],[B.neck,Math.max(0,1-h-c)],[B.chest,c*(1-hp)*(1-h)],[B.hips,hp]];};
  const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle=o.color;x.fillRect(0,0,256,256);
  let s=9;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<900;i++){x.fillStyle=`rgba(0,0,0,${rnd()*.1})`;x.fillRect(rnd()*256,rnd()*256,2,8+rnd()*30);}
+ if(o.dots){x.fillStyle=o.dots;for(let y=14;y<230;y+=36)for(let px=(y%72?10:42);px<256;px+=64){for(let k=0;k<5;k++){x.beginPath();x.arc(px+Math.cos(k*1.256)*4.5,y+Math.sin(k*1.256)*4.5,2.6,0,7);x.fill();}}}
  if(o.trim){x.fillStyle=o.trim;x.fillRect(0,236,256,10);x.fillRect(0,250,256,6);}
  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.wrapS=THREE.RepeatWrapping;
  skin(root,bones,g,new THREE.MeshStandardMaterial({map:tex,roughness:.92,side:THREE.DoubleSide}),weights);
@@ -47,7 +50,7 @@ export function wrap({m,meshes,B,H,D,eyeY,all,o}){
 }
 
 // closed flat shoes grown from the feet; the bare foot under them is removed
-export function shoes({m,meshes,H,color}){
+export function shoes({m,meshes,H,color,it:IT=6,off=.007}){
  const body=meshes.luna,g=body.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight,ix=g.index.array,n=g.attributes.position.count;
  const foot=i=>{let b=0,w=-1;for(let c=0;c<4;c++)if(sw.getComponent(i,c)>w){w=sw.getComponent(i,c);b=si.getComponent(i,c);}return /foot|toe|heel/.test(body.skeleton.bones[b].name);};
  const P=[...Array(n).keys()].map(i=>body.getVertexPosition(i,V()).applyMatrix4(body.matrixWorld));
@@ -55,12 +58,12 @@ export function shoes({m,meshes,H,color}){
  for(let t=0;t<ix.length;t+=3){const a=[ix[t],ix[t+1],ix[t+2]];if(!a.every(foot)){keep.push(...a);continue;}
    for(const i of a){const k=P[i].toArray().map(v=>v.toFixed(4)).join();if(!id.has(k)){id.set(k,pts.length);pts.push(P[i].clone());src.push(i);}tris.push(id.get(k));}}
  const nb=pts.map(()=>new Set());for(let t=0;t<tris.length;t+=3)for(const[a,b]of[[0,1],[1,2],[2,0]]){nb[tris[t+a]].add(tris[t+b]);nb[tris[t+b]].add(tris[t+a]);}
- let cur=pts;for(let it=0;it<6;it++)cur=cur.map((p,i)=>{const s=V();nb[i].forEach(j=>s.add(cur[j]));return nb[i].size?s.divideScalar(nb[i].size).lerp(p,.4):p.clone();});
+ let cur=pts;for(let it=0;it<IT;it++)cur=cur.map((p,i)=>{const s=V();nb[i].forEach(j=>s.add(cur[j]));return nb[i].size?s.divideScalar(nb[i].size).lerp(p,.4):p.clone();});
  const geo=new THREE.BufferGeometry().setFromPoints(cur);geo.setIndex(tris);geo.computeVertexNormals();
  const nr=geo.attributes.normal,pa=geo.attributes.position;
  let out=0;const mids=[1,-1].map(s=>{const c=V();let k=0;cur.forEach(p=>{if(p.x*s>0){c.add(p);k++;}});return c.divideScalar(k||1);});
  cur.forEach((p,i)=>out+=Math.sign(V().fromBufferAttribute(nr,i).dot(p.clone().sub(mids[p.x>0?0:1]))));
- cur.forEach((p,i)=>{const q=p.clone().addScaledVector(V().fromBufferAttribute(nr,i),Math.sign(out||1)*H*.007);pa.setXYZ(i,q.x,Math.max(q.y,0),q.z);});geo.computeVertexNormals();
+ cur.forEach((p,i)=>{const q=p.clone().addScaledVector(V().fromBufferAttribute(nr,i),Math.sign(out||1)*H*off);pa.setXYZ(i,q.x,Math.max(q.y,0),q.z);});geo.computeVertexNormals();
  skin(m.parent,body.skeleton.bones,geo,new THREE.MeshStandardMaterial({color,roughness:.55,side:THREE.DoubleSide}),(p,i)=>[0,1,2,3].map(c=>[body.skeleton.bones[si.getComponent(src[i],c)],sw.getComponent(src[i],c)]));
  g.setIndex(keep);
 }

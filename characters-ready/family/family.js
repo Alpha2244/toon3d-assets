@@ -10,6 +10,7 @@ const l=new THREE.DirectionalLight('#fff',1.3);l.position.set(1,2,3);s.add(l);
 const cam=new THREE.PerspectiveCamera(30,1,.01,100);
 import {outfit,kurta} from './outfit.js';
 import {wrap,shoes,tint,makeMocap,tpose,retarget} from './extras.js';
+import {makeSari} from './women.js';
 let MOCAP;const CLIPS={walk:'walk',run:'run',calm:'idle',nod:'agree',no:'headShake',sad:'sad_pose',sneak:'sneak_pose'};
 function turnFeet(geo,B,H){const g=geo.index?geo.toNonIndexed():geo,p=g.attributes.position,nr=g.attributes.normal,cut=B.ftL.getWorldPosition(V()).y+H*.01;
  const c={};for(const s of[1,-1]){let x=0,z=0,k=0;for(let i=0;i<p.count;i++)if(p.getX(i)*s>0&&Math.abs(p.getY(i)-cut)<H*.012){x+=p.getX(i);z+=p.getZ(i);k++;}c[s]=[x/(k||1),z/(k||1)];}
@@ -211,7 +212,7 @@ window.createImageBitmap=undefined;
 const load=b64=>new Promise((ok,no)=>L.parse(Uint8Array.from(atob(b64),c=>c.charCodeAt(0)).buffer,'',ok,no));
 (async()=>{
  MOCAP=makeMocap(await load(window.MOCAPGLB));
- const W=[];for(const c of window.CAST){const w=c.boy?await makeBoy(await load(window.DRESS.boy),c):await makeWoman(await load(window.GIRL),c.dress?await load(window.DRESS[c.dress]):null,c);w.name=c.name;w.cast=c;W.push(w);}
+ const W=[];for(const c of window.CAST){const w=c.sari?makeSari(await load(window.DRESS.sari),await load(window.DRESS.suit),c,s,MOCAP):c.boy?await makeBoy(await load(window.DRESS.boy),c):await makeWoman(await load(window.GIRL),c.dress?await load(window.DRESS[c.dress]):null,c);w.name=c.name;w.cast=c;W.push(w);}
  const fl=new THREE.Mesh(new THREE.CircleGeometry(4,48),new THREE.MeshStandardMaterial({color:'#3a332e',roughness:1}));fl.rotation.x=-Math.PI/2;fl.position.y=-.005;s.add(fl);
  let view='all',sel=0;
  function draw(){W.forEach(w=>w.holder.visible=true);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();const h=Math.max(...W.map(w=>w.H)),tan=Math.tan(cam.fov*Math.PI/360);
