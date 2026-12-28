@@ -60,3 +60,7 @@ so look at each model yourself too.
 ## Status
 Done: video analysis, two test characters, blue-door set, subtitles and time tags, face-from-portrait method.
 Not done: owner's faces, model loading, other sets, monster, props, voice, music, lip sync.
+
+## HTML pages and the chat preview
+The preview blocks fetching `blob:` links, so models showed all white. Keep `window.createImageBitmap=undefined`
+before the GLTFLoader parses anything (textures then load through `<img>`).

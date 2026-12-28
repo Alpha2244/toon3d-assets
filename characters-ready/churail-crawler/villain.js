@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
+window.createImageBitmap=undefined; // chat preview blocks blob fetches
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),Q=()=>new THREE.Quaternion();
 let seed=9;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
