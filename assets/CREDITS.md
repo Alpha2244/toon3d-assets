@@ -29,3 +29,6 @@
 - **Horse cartoon** by Froggreen (CC Attribution) https://sketchfab.com/3d-models/horse-cartoon-c85cc8b1eaed4633b7a16a27c3c47085 -> `assets/unsorted/horse-cartoon-c85cc8b1eaed4633b7a16a27c3c47085`
 - **Wooden Playground Horse** by Batuhan13 (CC Attribution) https://sketchfab.com/3d-models/wooden-playground-horse-aa1c440f48a44e558dcc9097b35a6a6d -> `assets/unsorted/wooden-playground-horse-aa1c440f48a44e558dcc9097b35a6a6d`
 - **Wooden china cabinet 3d** by DALGO (CC Attribution) https://sketchfab.com/3d-models/wooden-china-cabinet-3d-c540664e0a95421fb063d48642505e27 -> `assets/unsorted/wooden-china-cabinet-3d-c540664e0a95421fb063d48642505e27`
+- **BOY [zepeto]** by ZEPETO EXPORTER (CC Attribution) https://sketchfab.com/3d-models/boy-zepeto-5fb5d7b62308494ebc206c4b1a79ea81 -> `assets/unsorted/boy-zepeto-5fb5d7b62308494ebc206c4b1a79ea81`
+- **Wooden gate** by adam127 (CC Attribution) https://sketchfab.com/3d-models/wooden-gate-b8fa672cbd60481fad6be5b686d77d0f -> `assets/unsorted/wooden-gate-b8fa672cbd60481fad6be5b686d77d0f`
+- **Old wooden parking entrance** by chabychab (CC Attribution) https://sketchfab.com/3d-models/old-wooden-parking-entrance-958b6373b31845f9ab00208d3badde5d -> `assets/unsorted/old-wooden-parking-entrance-958b6373b31845f9ab00208d3badde5d`
