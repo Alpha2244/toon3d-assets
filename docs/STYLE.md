@@ -82,3 +82,13 @@ Blink and mouth movement work on these faces.
   and this skill updated after each discussion.
 - 2026-12-27: user said faces and clothes did not match. Added portrait-to-3D faces (face.py),
   patterned pleated skirts, long bordered veil, rolled shawl.
+
+## Solid objects and collision rule (owner's rule, 2026-12-28)
+- Every prop and box is solid and has a bounding box (in 3D: min/max x, y, z).
+- No limb or cloth may pass through a prop. On contact, clamp the hand to the outer surface of the box.
+- A carried prop is attached to the hand's anchor point and moves with it; fingers stay outside the prop.
+- The owner described draw order as back arm, then prop, then front hand. In three.js the depth buffer does this, as long as the positions above are right.
+
+## Next characters (owner's choice)
+- Mehar: the sari woman (sketchfab 895a6682c82245058f408da36a80cb75, CC BY), body fully covered, purple clothes, cute shawl.
+- Ami: same model, different clothes colour and small changes so viewers can tell them apart, cute shawl.
