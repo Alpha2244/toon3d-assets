@@ -32,3 +32,6 @@
 - **BOY [zepeto]** by ZEPETO EXPORTER (CC Attribution) https://sketchfab.com/3d-models/boy-zepeto-5fb5d7b62308494ebc206c4b1a79ea81 -> `assets/unsorted/boy-zepeto-5fb5d7b62308494ebc206c4b1a79ea81`
 - **Wooden gate** by adam127 (CC Attribution) https://sketchfab.com/3d-models/wooden-gate-b8fa672cbd60481fad6be5b686d77d0f -> `assets/unsorted/wooden-gate-b8fa672cbd60481fad6be5b686d77d0f`
 - **Old wooden parking entrance** by chabychab (CC Attribution) https://sketchfab.com/3d-models/old-wooden-parking-entrance-958b6373b31845f9ab00208d3badde5d -> `assets/unsorted/old-wooden-parking-entrance-958b6373b31845f9ab00208d3badde5d`
+- **Hand animation test** by GabrielNeias (CC Attribution) https://sketchfab.com/3d-models/hand-animation-test-b29e45290a8a4b4abad7c3405a371f67 -> `assets/unsorted/hand-animation-test-b29e45290a8a4b4abad7c3405a371f67`
+- **Hand_ Rig_ Test_002-FreeDownlaod** by ComputerCat (CC Attribution) https://sketchfab.com/3d-models/hand--rig--test-002-freedownlaod-630778b9c9984fa5aced67fd848034ba -> `assets/unsorted/hand-rig-test-002-freedownlaod-630778b9c9984fa5aced67fd848034ba`
+- **Feet Modeling** by vkarts (CC Attribution) https://sketchfab.com/3d-models/feet-modeling-7a85bbf984f845d9be46b8c4c8e98b7f -> `assets/unsorted/feet-modeling-7a85bbf984f845d9be46b8c4c8e98b7f`
