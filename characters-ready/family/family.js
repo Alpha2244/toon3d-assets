@@ -9,6 +9,13 @@ const s=new THREE.Scene();s.background=new THREE.Color('#2a2a30');s.environment=
 const l=new THREE.DirectionalLight('#fff',1.3);l.position.set(1,2,3);s.add(l);
 const cam=new THREE.PerspectiveCamera(30,1,.01,100);
 import {outfit,kurta} from './outfit.js';
+import {wrap,shoes,tint,makeMocap,tpose,retarget} from './extras.js';
+let MOCAP;const CLIPS={walk:'walk',run:'run',calm:'idle',nod:'agree',no:'headShake',sad:'sad_pose',sneak:'sneak_pose'};
+function turnFeet(geo,B,H){const g=geo.index?geo.toNonIndexed():geo,p=g.attributes.position,nr=g.attributes.normal,cut=B.ftL.getWorldPosition(V()).y+H*.01;
+ const c={};for(const s of[1,-1]){let x=0,z=0,k=0;for(let i=0;i<p.count;i++)if(p.getX(i)*s>0&&Math.abs(p.getY(i)-cut)<H*.012){x+=p.getX(i);z+=p.getZ(i);k++;}c[s]=[x/(k||1),z/(k||1)];}
+ for(let i=0;i<p.count;i+=3){if((p.getY(i)+p.getY(i+1)+p.getY(i+2))/3>=cut)continue;const s=p.getX(i)+p.getX(i+1)+p.getX(i+2)>0?1:-1,[x,z]=c[s];
+  for(let j=i;j<i+3;j++){p.setX(j,2*x-p.getX(j));p.setZ(j,2*z-p.getZ(j));if(nr){nr.setX(j,-nr.getX(j));nr.setZ(j,-nr.getZ(j));}}}
+ return g;}
 async function makeWoman(girl,dress,opts={}){const g=girl;
  const m=g.scene;const root=new THREE.Group();root.add(m);s.add(root);m.updateMatrixWorld(true);
  const meshes={},bones={};m.traverse(o=>{if(o.isMesh){meshes[o.material.name]=o;o.frustumCulled=false;}if(o.isBone)bones[o.name]=o;});
@@ -74,12 +81,12 @@ async function makeWoman(girl,dress,opts={}){const g=girl;
   const bi=n=>body.skeleton.bones.indexOf(n);
   const hipY=B.thL.getWorldPosition(V()).y,kneeY=B.shL.getWorldPosition(V()).y,shX=Math.abs(B.uaL.getWorldPosition(V()).x);
   const thighs={L:B.thL,R:B.thR},sL=sideL0;
-  list.forEach((o,n)=>{const geo=o.geometry.clone();for(const a of['skinIndex','skinWeight'])geo.deleteAttribute(a);
+  list.forEach((o,n)=>{if(opts.noveil){let lo=1e9,hi=-1e9;for(const q of dpts[n]){const y=place(q).y;lo=Math.min(lo,y);hi=Math.max(hi,y);}if(lo>all.min.y+H*.6&&hi>all.min.y+H*.9){return;}}
+   const geo=o.geometry.clone();for(const a of['skinIndex','skinWeight'])geo.deleteAttribute(a);
    const count=dpts[n].length,pos=new Float32Array(count*3),SI=new Uint16Array(count*4),SW=new Float32Array(count*4);
    const nm=new THREE.Matrix3().getNormalMatrix(o.matrixWorld),na=o.geometry.attributes.normal,no=new Float32Array(count*3),cache=new Map();
    dpts[n].forEach((q,i)=>{const p=place(q);p.toArray(pos,i*3);if(na)V().fromBufferAttribute(na,i).applyMatrix3(nm).normalize().toArray(no,i*3);
     let idx,wt;
-    if(opts.backFeet&&p.y<B.ftL.getWorldPosition(V()).y+H*.012){const a=(p.x*sL>0?B.ftL:B.ftR).getWorldPosition(V());p.z=2*a.z-p.z;p.x=2*a.x-p.x;p.toArray(pos,i*3);}
     if(!opts.whole&&p.y<hipY+H*.02&&(Math.abs(p.x)<shX*1.9||opts.full)){ // skirt: hips, a little of the nearer leg
       const d=p.x*sL>0?'L':'R',f=.55*ss(hipY-p.y,0,hipY-kneeY)*ss(Math.abs(p.x),0,H*.05);
       idx=[bi(B.hips),bi(thighs[d]),0,0];wt=[1-f,f,0,0];}
@@ -98,7 +105,8 @@ async function makeWoman(girl,dress,opts={}){const g=girl;
    geo.setAttribute('position',new THREE.BufferAttribute(pos,3));if(na)geo.setAttribute('normal',new THREE.BufferAttribute(no,3));
    geo.setAttribute('skinIndex',new THREE.BufferAttribute(SI,4));geo.setAttribute('skinWeight',new THREE.BufferAttribute(SW,4));
    const mat=o.material.clone();mat.side=THREE.DoubleSide;mat.normalMap=null;if(mat.metalness!==undefined){mat.metalness=Math.min(mat.metalness,.15);mat.roughness=Math.max(mat.roughness,.65);mat.metalnessMap=mat.roughnessMap=null;}
-   const sk=new THREE.SkinnedMesh(geo,mat);sk.frustumCulled=false;m.parent.add(sk);sk.updateMatrixWorld(true);
+   if(opts.tint&&mat.map){mat.map=tint(mat.map,opts.tint);mat.color.set('#ffffff');}
+   const sk=new THREE.SkinnedMesh(opts.backFeet?turnFeet(geo,B,H):geo,mat);sk.frustumCulled=false;m.parent.add(sk);sk.updateMatrixWorld(true);
    sk.bind(new THREE.Skeleton(body.skeleton.bones),sk.matrixWorld);});
   s.remove(dm);
   if(opts.whole){for(const k of Object.keys(meshes))meshes[k].visible=false;}
@@ -118,24 +126,33 @@ async function makeWoman(girl,dress,opts={}){const g=girl;
   for(let i=0;i<ix.length;i+=3)if(show(ix[i])&&show(ix[i+1])&&show(ix[i+2]))keep.push(ix[i],ix[i+1],ix[i+2]);g.setIndex(keep);
   const hg=meshes.hair.geometry,w=pts(meshes.hair),hx=hg.index.array,hk=[],hz=B.head.getWorldPosition(V()).z;for(let i=0;i<hx.length;i+=3){const t3=[hx[i],hx[i+1],hx[i+2]];if(t3.every(j=>(w[j].z>hz+D*.25&&w[j].y>eyeY-D*2.0)||w[j].y>eyeY+D*.85))hk.push(...t3);}hg.setIndex(hk);}
  if(opts.outfit)outfit({s,m,meshes,B,H,D,eyeY,all,pts,world,opts});
+ const tp=tpose(B,rest);m.updateMatrixWorld(true);
+ if(opts.shoes)shoes({m,meshes,H,color:opts.shoes});
+ if(opts.hood){meshes.hair.visible=false;wrap({m,meshes,B,H,D,eyeY,all,o:{...opts.hood,bottom:B.neck.getWorldPosition(V()).y-H*.062}});}
+ if(opts.cloak){const sd=Math.sign(B.uaL.getWorldPosition(V()).x);rot(B.uaL,Z,-sd*.55);rot(B.uaR,Z,sd*.55);m.updateMatrixWorld(true);meshes.hair.visible=false;const under=[];m.parent.traverse(x=>{if(x.isMesh)under.push(x);});wrap({m,meshes,B,H,D,eyeY,all,o:{...opts.cloak,cloak:true,margin:.016,bottom:B.ftL.getWorldPosition(V()).y+H*.05}});for(const[b,[q]]of rest)b.quaternion.copy(q);m.updateMatrixWorld(true);
+  // nothing stays under the chadar (hands, clothes, legs), so no motion can push them through it
+  {const lo=B.ftL.getWorldPosition(V()).y+H*.09,hi=B.neck.getWorldPosition(V()).y-H*.025;under.forEach(x=>{const g=x.geometry,p=[...Array(g.attributes.position.count).keys()].map(i=>x.getVertexPosition(i,V()).applyMatrix4(x.matrixWorld)),ix=g.index?g.index.array:[...p.keys()],keep=[];
+    for(let i=0;i<ix.length;i+=3){const a=[ix[i],ix[i+1],ix[i+2]];if(!a.every(k=>p[k].y>lo&&(p[k].y<hi||Math.abs(p[k].x-B.head.getWorldPosition(V()).x)>H*.1)))keep.push(...a);}g.setIndex(keep);});}}
  let act='idle',mood='normal',t=opts.phase??0;
  function pose(dt){t+=dt;for(const[b,[q,p]]of rest){b.quaternion.copy(q);b.position.copy(p);}root.position.y=0;root.rotation.y=opts.ry??0;m.updateMatrixWorld(true);
   const sn=Math.sin,br=sn(t*1.7);
   // relaxed arms
   let armDown={L:opts.down??.55,R:opts.down??.55},fw={L:0,R:0},el={L:.18,R:.18},side={L:0,R:0},head=[0,0,0],spine=0;
   head=[br*.015,sn(t*.5)*.05,0];
-  if(act==='walk'){const c=t*5.2;for(const[d,ph]of[['L',0],['R',Math.PI]]){const a=sn(c+ph);rot(B['th'+d],X,-a*.42);rot(B['sh'+d],X,Math.max(0,sn(c+ph+1.6))*.75);rot(B['ft'+d],X,-Math.max(0,sn(c+ph+1.6))*.2);fw[d]=-a*.3;el[d]=.25;}
+  if(act==='walk'&&!opts.cloak){const c=t*5.2;for(const[d,ph]of[['L',0],['R',Math.PI]]){const a=sn(c+ph);rot(B['th'+d],X,-a*.42);rot(B['sh'+d],X,Math.max(0,sn(c+ph+1.6))*.75);rot(B['ft'+d],X,-Math.max(0,sn(c+ph+1.6))*.2);fw[d]=-a*.3;el[d]=.25;}
    root.position.y=Math.abs(sn(c))*H*.012;spine=.04;}
   if(act==='wave'){armDown.R=-.2;el.R=0;head[2]=-.08;}
   if(act==='talk'){fw.R=.45+sn(t*2.1)*.15;el.R=1.0+sn(t*3.3)*.25;fw.L=.15;el.L=.6+sn(t*2.6)*.2;head=[sn(t*3.1)*.05,sn(t*1.3)*.12,sn(t*1.9)*.04];}
   if(act==='look'){head=[0,sn(t*1.5)*.7,0];rot(B.chest,Y,sn(t*1.5)*.18);}
   if(act==='scared'){for(const d of['L','R']){fw[d]=.55;el[d]=2.0;armDown[d]=.45;}head=[.1,sn(t*9)*.05,0];spine=-.08;}
+  if(opts.cloak){armDown={L:.55,R:.55};fw={L:0,R:0};el={L:.18,R:.18};}
   if(act==='turn')root.rotation.y=t*1.2;
   m.updateMatrixWorld(true);
   rot(B.s1,X,spine);rot(B.chest,X,br*.012);
   for(const d of['L','R']){const k=(d==='L'?1:-1)*sideL,ua=B['ua'+d],fa=B['fa'+d];
    rot(ua,Z,-k*armDown[d]);rot(ua,X,-fw[d]);rot(fa,X,-el[d]);}
   if(act==='wave'){const k=-sideL;rot(B.faR,Z,k*(1.5+sn(t*8)*.35));}
+  if(CLIPS[act]&&MOCAP){const f=MOCAP(CLIPS[act],t);for(const[b,[q]]of rest)b.quaternion.copy(q);f.rest=rest;retarget(B,tp,f,opts.cloak,opts.dress&&!opts.whole?.5:1);if(opts.cloak){m.updateMatrixWorld(true);const sd=Math.sign(B.uaL.getWorldPosition(V()).x-B.uaR.getWorldPosition(V()).x);rot(B.uaL,Z,-sd*.55);rot(B.uaR,Z,sd*.55);}root.position.y=f.bob*H*.5;}
   rot(B.neck,X,head[0]*.4);rot(B.head,X,head[0]);rot(B.head,Y,head[1]);rot(B.head,Z,head[2]);
   const bl=t%3.6<.16?1:0,talk=act==='talk'?Math.abs(sn(t*9)*sn(t*3.7+1)):0;
   const o=mood==='shock'?.9:talk,sm=mood==='smile'?1:0;
@@ -158,7 +175,7 @@ async function makeBoy(g,opts={}){const m=g.scene;const root=new THREE.Group();r
  const rest=new Map(Object.values(bones).map(b=>[b,[b.quaternion.clone(),b.position.clone()]]));
  const X=V(1,0,0),Y=V(0,1,0),Z=V(0,0,1);
  const rot=(b,axis,a)=>{if(!a)return;b.parent.updateWorldMatrix(true,false);const pq=b.parent.getWorldQuaternion(new THREE.Quaternion());b.quaternion.premultiply(pq.clone().invert().multiply(new THREE.Quaternion().setFromAxisAngle(axis,a)).multiply(pq));};
- const sideL=-Math.sign(B.uaL.getWorldPosition(V()).x),D=H*.04,eyeY=all.min.y+H*.88,hole={visible:false,scale:V()};
+ const tp=tpose(B,rest),sideL=-Math.sign(B.uaL.getWorldPosition(V()).x),D=H*.04,eyeY=all.min.y+H*.88,hole={visible:false,scale:V()};
  kurta({s,m,meshes,B,H,all,pts,world,bones:Object.values(bones)});
  let act='idle',mood='normal',t=opts.phase??0;
  function pose(dt){t+=dt;for(const[b,[q,p]]of rest){b.quaternion.copy(q);b.position.copy(p);}root.position.y=0;root.rotation.y=opts.ry??0;m.updateMatrixWorld(true);
@@ -166,18 +183,20 @@ async function makeBoy(g,opts={}){const m=g.scene;const root=new THREE.Group();r
   // relaxed arms
   let armDown={L:opts.down??.55,R:opts.down??.55},fw={L:0,R:0},el={L:.18,R:.18},side={L:0,R:0},head=[0,0,0],spine=0;
   head=[br*.015,sn(t*.5)*.05,0];
-  if(act==='walk'){const c=t*5.2;for(const[d,ph]of[['L',0],['R',Math.PI]]){const a=sn(c+ph);rot(B['th'+d],X,-a*.42);rot(B['sh'+d],X,Math.max(0,sn(c+ph+1.6))*.75);rot(B['ft'+d],X,-Math.max(0,sn(c+ph+1.6))*.2);fw[d]=-a*.3;el[d]=.25;}
+  if(act==='walk'&&!opts.cloak){const c=t*5.2;for(const[d,ph]of[['L',0],['R',Math.PI]]){const a=sn(c+ph);rot(B['th'+d],X,-a*.42);rot(B['sh'+d],X,Math.max(0,sn(c+ph+1.6))*.75);rot(B['ft'+d],X,-Math.max(0,sn(c+ph+1.6))*.2);fw[d]=-a*.3;el[d]=.25;}
    root.position.y=Math.abs(sn(c))*H*.012;spine=.04;}
   if(act==='wave'){armDown.R=-.2;el.R=0;head[2]=-.08;}
   if(act==='talk'){fw.R=.45+sn(t*2.1)*.15;el.R=1.0+sn(t*3.3)*.25;fw.L=.15;el.L=.6+sn(t*2.6)*.2;head=[sn(t*3.1)*.05,sn(t*1.3)*.12,sn(t*1.9)*.04];}
   if(act==='look'){head=[0,sn(t*1.5)*.7,0];rot(B.chest,Y,sn(t*1.5)*.18);}
   if(act==='scared'){for(const d of['L','R']){fw[d]=.55;el[d]=2.0;armDown[d]=.45;}head=[.1,sn(t*9)*.05,0];spine=-.08;}
+  if(opts.cloak){armDown={L:.55,R:.55};fw={L:0,R:0};el={L:.18,R:.18};}
   if(act==='turn')root.rotation.y=t*1.2;
   m.updateMatrixWorld(true);
   rot(B.s1,X,spine);rot(B.chest,X,br*.012);
   for(const d of['L','R']){const k=(d==='L'?1:-1)*sideL,ua=B['ua'+d],fa=B['fa'+d];
    rot(ua,Z,-k*armDown[d]);rot(ua,X,-fw[d]);rot(fa,X,-el[d]);}
   if(act==='wave'){const k=-sideL;rot(B.faR,Z,k*(1.5+sn(t*8)*.35));}
+  if(CLIPS[act]&&MOCAP){const f=MOCAP(CLIPS[act],t);for(const[b,[q]]of rest)b.quaternion.copy(q);f.rest=rest;retarget(B,tp,f,opts.cloak,opts.dress&&!opts.whole?.5:1);if(opts.cloak){m.updateMatrixWorld(true);const sd=Math.sign(B.uaL.getWorldPosition(V()).x-B.uaR.getWorldPosition(V()).x);rot(B.uaL,Z,-sd*.55);rot(B.uaR,Z,sd*.55);}root.position.y=f.bob*H*.5;}
   rot(B.neck,X,head[0]*.4);rot(B.head,X,head[0]);rot(B.head,Y,head[1]);rot(B.head,Z,head[2]);
   const bl=t%3.6<.16?1:0,talk=act==='talk'?Math.abs(sn(t*9)*sn(t*3.7+1)):0;
   const o=mood==='shock'?.9:talk,sm=mood==='smile'?1:0;
@@ -191,11 +210,12 @@ const L=new GLTFLoader();L.setMeshoptDecoder(MeshoptDecoder);
 window.createImageBitmap=undefined;
 const load=b64=>new Promise((ok,no)=>L.parse(Uint8Array.from(atob(b64),c=>c.charCodeAt(0)).buffer,'',ok,no));
 (async()=>{
+ MOCAP=makeMocap(await load(window.MOCAPGLB));
  const W=[];for(const c of window.CAST){const w=c.boy?await makeBoy(await load(window.DRESS.boy),c):await makeWoman(await load(window.GIRL),c.dress?await load(window.DRESS[c.dress]):null,c);w.name=c.name;w.cast=c;W.push(w);}
  const fl=new THREE.Mesh(new THREE.CircleGeometry(4,48),new THREE.MeshStandardMaterial({color:'#3a332e',roughness:1}));fl.rotation.x=-Math.PI/2;fl.position.y=-.005;s.add(fl);
  let view='all',sel=0;
- function draw(){cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();const h=Math.max(...W.map(w=>w.H)),tan=Math.tan(cam.fov*Math.PI/360);
-  if(view==='feet'){const p=W[sel].holder.position;cam.position.set(p.x+.02,h*.42,p.z+1.0);cam.lookAt(p.x,h*.05,p.z);}else if(view==='face'){const w=W[sel],p=w.head.getWorldPosition(V());cam.position.set(p.x,p.y+h*.02,p.z+h*.6);cam.lookAt(p.x,p.y,p.z);}
+ function draw(){W.forEach(w=>w.holder.visible=true);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();const h=Math.max(...W.map(w=>w.H)),tan=Math.tan(cam.fov*Math.PI/360);
+  if(view==='side'||view==='back'){const p=W[sel].holder.position,y=W[sel].H*.5;W.forEach((w,k)=>w.holder.visible=k===sel);cam.position.set(p.x+(view==='side'?h*2.7:0),y+h*.1,p.z-(view==='back'?h*2.7:0));cam.lookAt(p.x,y,p.z);}else if(view==='feet'){const p=W[sel].holder.position;cam.position.set(p.x+.02,h*.16,p.z+1.25);cam.lookAt(p.x,h*.06,p.z);}else if(view==='face'){const w=W[sel],p=w.head.getWorldPosition(V());cam.position.set(p.x,p.y+h*.02,p.z+h*.6);cam.lookAt(p.x,p.y,p.z);}
   else{const xs=view==='one'?[W[sel].holder.position.x]:W.map(w=>w.holder.position.x),x=(Math.min(...xs)+Math.max(...xs))/2,wide=Math.max(...xs)-Math.min(...xs)+h*.7;
    const dist=Math.max(h*1.3/2/tan,wide/2/tan/cam.aspect);cam.position.set(x,h*.55,dist);cam.lookAt(x,h*.52,0);}
   R.render(s,cam);}
@@ -203,7 +223,7 @@ const load=b64=>new Promise((ok,no)=>L.parse(Uint8Array.from(atob(b64),c=>c.char
  const ui=document.createElement('div');ui.style.cssText='position:fixed;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:6px';document.body.appendChild(ui);
  const btn=(n,f)=>{const b=document.createElement('button');b.textContent=n;b.style.cssText='font:15px sans-serif;padding:7px 10px';b.onclick=f;ui.appendChild(b);return b;};
  const who=()=>view==='all'?W:[W[sel]];
- ['idle','walk','wave','talk','look','scared','turn'].forEach(a=>btn(a,()=>who().forEach(w=>{w.set(a);w.restart();})));
+ ['idle','walk','run','calm','nod','no','sad','sneak','wave','talk','look','scared','turn'].forEach(a=>btn(a,()=>who().forEach(w=>{w.set(a);w.restart();})));
  ['normal','smile','shock','closed'].forEach(a=>btn(a==='closed'?'eyes closed':a+' face',()=>who().forEach(w=>w.mood(a))));
  btn('everyone',()=>view='all');W.forEach((w,i)=>btn(w.name,()=>{sel=i;view='one';}));btn('close face',()=>view=view==='face'?'one':'face');
  addEventListener('resize',fit);
