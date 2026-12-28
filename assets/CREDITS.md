@@ -25,3 +25,7 @@
 - **Ali Zafar** by Sba Stuff (CC Attribution) https://sketchfab.com/3d-models/ali-zafar-9bbf13c58d4046409a1da82dca88fa20 -> `assets/unsorted/ali-zafar-9bbf13c58d4046409a1da82dca88fa20`
 - **General Pervez Musharraf - 3D Character Model** by abrarrajput (CC Attribution) https://sketchfab.com/3d-models/general-pervez-musharraf-3d-character-model-5e37d5e290784f05b943c23a4c1fdd91 -> `assets/unsorted/general-pervez-musharraf-3d-character-mo-5e37d5e290784f05b943c23a4c1fdd91`
 - **Low-Poly Pakistani Man** by ALVID GD (CC Attribution) https://sketchfab.com/3d-models/low-poly-pakistani-man-c0dae983750543db809b9b992e53e6e7 -> `assets/unsorted/low-poly-pakistani-man-c0dae983750543db809b9b992e53e6e7`
+- **Blood in the water** by nathanmiller5wtue (CC Attribution) https://sketchfab.com/3d-models/blood-in-the-water-8f7a2a7ebc22400f882cb505850a1dab -> `assets/unsorted/blood-in-the-water-8f7a2a7ebc22400f882cb505850a1dab`
+- **Horse cartoon** by Froggreen (CC Attribution) https://sketchfab.com/3d-models/horse-cartoon-c85cc8b1eaed4633b7a16a27c3c47085 -> `assets/unsorted/horse-cartoon-c85cc8b1eaed4633b7a16a27c3c47085`
+- **Wooden Playground Horse** by Batuhan13 (CC Attribution) https://sketchfab.com/3d-models/wooden-playground-horse-aa1c440f48a44e558dcc9097b35a6a6d -> `assets/unsorted/wooden-playground-horse-aa1c440f48a44e558dcc9097b35a6a6d`
+- **Wooden china cabinet 3d** by DALGO (CC Attribution) https://sketchfab.com/3d-models/wooden-china-cabinet-3d-c540664e0a95421fb063d48642505e27 -> `assets/unsorted/wooden-china-cabinet-3d-c540664e0a95421fb063d48642505e27`
