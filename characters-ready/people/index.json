@@ -1,0 +1,764 @@
+[
+ {
+  "name": "Female_Child_01",
+  "file": "Female_Child_01.glb",
+  "group": "Children",
+  "materials": [
+   "cf001_body",
+   "cf001_head"
+  ],
+  "textures": [
+   "body",
+   "head"
+  ],
+  "faceShapes": 175,
+  "triangles": 7102,
+  "MB": 0.61
+ },
+ {
+  "name": "Female_Child_02",
+  "file": "Female_Child_02.glb",
+  "group": "Children",
+  "materials": [
+   "cf011_body",
+   "cf011_head"
+  ],
+  "textures": [
+   "body",
+   "head"
+  ],
+  "faceShapes": 175,
+  "triangles": 6870,
+  "MB": 0.58
+ },
+ {
+  "name": "Male_Child_01",
+  "file": "Male_Child_01.glb",
+  "group": "Children",
+  "materials": [
+   "cm001_body",
+   "cm001_head"
+  ],
+  "textures": [
+   "body",
+   "head"
+  ],
+  "faceShapes": 175,
+  "triangles": 6660,
+  "MB": 0.62
+ },
+ {
+  "name": "Male_Child_02",
+  "file": "Male_Child_02.glb",
+  "group": "Children",
+  "materials": [
+   "cm012_body",
+   "cm012_head"
+  ],
+  "textures": [
+   "body",
+   "head"
+  ],
+  "faceShapes": 175,
+  "triangles": 7310,
+  "MB": 0.63
+ },
+ {
+  "name": "Female_Adult_01",
+  "file": "Female_Adult_01.glb",
+  "group": "Adults",
+  "materials": [
+   "f001_body",
+   "f001_head",
+   "f001_opacity"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "opacity"
+  ],
+  "faceShapes": 175,
+  "triangles": 8732,
+  "MB": 1.15
+ },
+ {
+  "name": "Female_Adult_02",
+  "file": "Female_Adult_02.glb",
+  "group": "Adults",
+  "materials": [
+   "f002_body",
+   "f002_head",
+   "f002_opacity"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "opacity"
+  ],
+  "faceShapes": 175,
+  "triangles": 8940,
+  "MB": 1.13
+ },
+ {
+  "name": "Female_Adult_03",
+  "file": "Female_Adult_03.glb",
+  "group": "Adults",
+  "materials": [
+   "f003_body",
+   "f003_head",
+   "f003_opacity"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "opacity"
+  ],
+  "faceShapes": 175,
+  "triangles": 9208,
+  "MB": 1.25
+ },
+ {
+  "name": "Female_Adult_04",
+  "file": "Female_Adult_04.glb",
+  "group": "Adults",
+  "materials": [
+   "f004_body",
+   "f004_head",
+   "f004_opacity"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "opacity"
+  ],
+  "faceShapes": 175,
+  "triangles": 9284,
+  "MB": 1.22
+ },
+ {
+  "name": "Female_Adult_05",
+  "file": "Female_Adult_05.glb",
+  "group": "Adults",
+  "materials": [
+   "f005_body",
+   "f005_head",
+   "f005_opacity"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "opacity"
+  ],
+  "faceShapes": 175,
+  "triangles": 8288,
+  "MB": 1.2
+ },
+ {
+  "name": "Female_Adult_06",
+  "file": "Female_Adult_06.glb",
+  "group": "Adults",
+  "materials": [
+   "f202_body",
+   "f202_head",
+   "f202_opacity"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "opacity"
+  ],
+  "faceShapes": 175,
+  "triangles": 6992,
+  "MB": 1.13
+ },
+ {
+  "name": "Female_Adult_07",
+  "file": "Female_Adult_07.glb",
+  "group": "Adults",
+  "materials": [
+   "f007_body",
+   "f007_head",
+   "f007_opacity"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "opacity"
+  ],
+  "faceShapes": 175,
+  "triangles": 8308,
+  "MB": 1.14
+ },
+ {
+  "name": "Female_Adult_08",
+  "file": "Female_Adult_08.glb",
+  "group": "Adults",
+  "materials": [
+   "f008_body",
+   "f008_head",
+   "f008_opacity"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "opacity"
+  ],
+  "faceShapes": 175,
+  "triangles": 8276,
+  "MB": 1.12
+ },
+ {
+  "name": "Female_Adult_09",
+  "file": "Female_Adult_09.glb",
+  "group": "Adults",
+  "materials": [
+   "f009_body",
+   "f009_head",
+   "f009_opacity"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "opacity"
+  ],
+  "faceShapes": 175,
+  "triangles": 9032,
+  "MB": 1.2
+ },
+ {
+  "name": "Female_Adult_10",
+  "file": "Female_Adult_10.glb",
+  "group": "Adults",
+  "materials": [
+   "f201_body",
+   "f201_head",
+   "f201_opacity"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "opacity"
+  ],
+  "faceShapes": 175,
+  "triangles": 6460,
+  "MB": 0.75
+ },
+ {
+  "name": "Female_Adult_11",
+  "file": "Female_Adult_11.glb",
+  "group": "Adults",
+  "materials": [
+   "f011_body",
+   "f011_head",
+   "f011_opacity"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "opacity"
+  ],
+  "faceShapes": 175,
+  "triangles": 8896,
+  "MB": 1.09
+ },
+ {
+  "name": "Female_Adult_12",
+  "file": "Female_Adult_12.glb",
+  "group": "Adults",
+  "materials": [
+   "f012_body",
+   "f012_head",
+   "f012_opacity"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "opacity"
+  ],
+  "faceShapes": 175,
+  "triangles": 8774,
+  "MB": 1.12
+ },
+ {
+  "name": "Female_Adult_13",
+  "file": "Female_Adult_13.glb",
+  "group": "Adults",
+  "materials": [
+   "f019_body",
+   "f019_head",
+   "f019_opacity"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "opacity"
+  ],
+  "faceShapes": 175,
+  "triangles": 8708,
+  "MB": 1.24
+ },
+ {
+  "name": "Female_Adult_14",
+  "file": "Female_Adult_14.glb",
+  "group": "Adults",
+  "materials": [
+   "f017_body",
+   "f017_head",
+   "f017_opacity"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "opacity"
+  ],
+  "faceShapes": 175,
+  "triangles": 8724,
+  "MB": 1.34
+ },
+ {
+  "name": "Female_Adult_15",
+  "file": "Female_Adult_15.glb",
+  "group": "Adults",
+  "materials": [
+   "f018_body",
+   "f018_head",
+   "f018_opacity"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "opacity"
+  ],
+  "faceShapes": 175,
+  "triangles": 9832,
+  "MB": 1.24
+ },
+ {
+  "name": "Female_Adult_16",
+  "file": "Female_Adult_16.glb",
+  "group": "Adults",
+  "materials": [
+   "f204"
+  ],
+  "textures": [
+   "all"
+  ],
+  "faceShapes": 175,
+  "triangles": 4344,
+  "MB": 0.32
+ },
+ {
+  "name": "Female_Adult_17",
+  "file": "Female_Adult_17.glb",
+  "group": "Adults",
+  "materials": [
+   "f006_body",
+   "f006_head",
+   "f006_opacity"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "opacity"
+  ],
+  "faceShapes": 175,
+  "triangles": 8516,
+  "MB": 1.14
+ },
+ {
+  "name": "Female_Party_01",
+  "file": "Female_Party_01.glb",
+  "group": "Adults",
+  "materials": [
+   "f010_body",
+   "f010_head",
+   "f010_opacity"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "opacity"
+  ],
+  "faceShapes": 175,
+  "triangles": 10254,
+  "MB": 1.44
+ },
+ {
+  "name": "Female_Party_02",
+  "file": "Female_Party_02.glb",
+  "group": "Adults",
+  "materials": [
+   "f022_body",
+   "f022_head",
+   "f022_opacity"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "opacity"
+  ],
+  "faceShapes": 175,
+  "triangles": 9874,
+  "MB": 1.36
+ },
+ {
+  "name": "Male_Adult_01",
+  "file": "Male_Adult_01.glb",
+  "group": "Adults",
+  "materials": [
+   "m002_body",
+   "m002_head",
+   "m002_opacity"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "opacity"
+  ],
+  "faceShapes": 175,
+  "triangles": 7440,
+  "MB": 1.13
+ },
+ {
+  "name": "Male_Adult_02",
+  "file": "Male_Adult_02.glb",
+  "group": "Adults",
+  "materials": [
+   "m003_body",
+   "m003_head",
+   "m003_opacity"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "opacity"
+  ],
+  "faceShapes": 175,
+  "triangles": 7312,
+  "MB": 1
+ },
+ {
+  "name": "Male_Adult_03",
+  "file": "Male_Adult_03.glb",
+  "group": "Adults",
+  "materials": [
+   "m004_body",
+   "m004_head",
+   "m004_opacity"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "opacity"
+  ],
+  "faceShapes": 175,
+  "triangles": 7200,
+  "MB": 1.55
+ },
+ {
+  "name": "Male_Adult_04",
+  "file": "Male_Adult_04.glb",
+  "group": "Adults",
+  "materials": [
+   "m006_body",
+   "m006_head",
+   "m006_opacity"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "opacity"
+  ],
+  "faceShapes": 175,
+  "triangles": 8684,
+  "MB": 1.2
+ },
+ {
+  "name": "Male_Adult_05",
+  "file": "Male_Adult_05.glb",
+  "group": "Adults",
+  "materials": [
+   "m009_body",
+   "m009_head",
+   "m009_opacity"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "opacity"
+  ],
+  "faceShapes": 175,
+  "triangles": 7836,
+  "MB": 1.15
+ },
+ {
+  "name": "Male_Adult_06",
+  "file": "Male_Adult_06.glb",
+  "group": "Adults",
+  "materials": [
+   "m011_body",
+   "m011_head",
+   "m011_opacity"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "opacity"
+  ],
+  "faceShapes": 175,
+  "triangles": 7456,
+  "MB": 1.29
+ },
+ {
+  "name": "Male_Adult_07",
+  "file": "Male_Adult_07.glb",
+  "group": "Adults",
+  "materials": [
+   "m013_body",
+   "m013_head",
+   "m013_opacity"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "opacity"
+  ],
+  "faceShapes": 175,
+  "triangles": 7588,
+  "MB": 0.9
+ },
+ {
+  "name": "Male_Adult_08",
+  "file": "Male_Adult_08.glb",
+  "group": "Adults",
+  "materials": [
+   "m014_body",
+   "m014_head",
+   "m014_opacity"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "opacity"
+  ],
+  "faceShapes": 175,
+  "triangles": 7364,
+  "MB": 1.07
+ },
+ {
+  "name": "Male_Adult_09",
+  "file": "Male_Adult_09.glb",
+  "group": "Adults",
+  "materials": [
+   "m017_body",
+   "m017_head",
+   "m017_opacity"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "opacity"
+  ],
+  "faceShapes": 175,
+  "triangles": 7428,
+  "MB": 1.12
+ },
+ {
+  "name": "Male_Adult_10",
+  "file": "Male_Adult_10.glb",
+  "group": "Adults",
+  "materials": [
+   "m024_head",
+   "m024_body",
+   "m024_opacity"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "opacity"
+  ],
+  "faceShapes": 175,
+  "triangles": 6732,
+  "MB": 0.98
+ },
+ {
+  "name": "Male_Adult_11",
+  "file": "Male_Adult_11.glb",
+  "group": "Adults",
+  "materials": [
+   "m001_body",
+   "m001_head"
+  ],
+  "textures": [
+   "body",
+   "head"
+  ],
+  "faceShapes": 175,
+  "triangles": 6740,
+  "MB": 0.65
+ },
+ {
+  "name": "Male_Adult_12",
+  "file": "Male_Adult_12.glb",
+  "group": "Adults",
+  "materials": [
+   "m007_body",
+   "m007_head"
+  ],
+  "textures": [
+   "body",
+   "head"
+  ],
+  "faceShapes": 175,
+  "triangles": 6722,
+  "MB": 0.74
+ },
+ {
+  "name": "Male_Adult_13",
+  "file": "Male_Adult_13.glb",
+  "group": "Adults",
+  "materials": [
+   "m010_body",
+   "m010_head"
+  ],
+  "textures": [
+   "body",
+   "head"
+  ],
+  "faceShapes": 175,
+  "triangles": 6710,
+  "MB": 0.7
+ },
+ {
+  "name": "Male_Adult_14",
+  "file": "Male_Adult_14.glb",
+  "group": "Adults",
+  "materials": [
+   "m012_head",
+   "m012_body"
+  ],
+  "textures": [
+   "body",
+   "head"
+  ],
+  "faceShapes": 175,
+  "triangles": 6842,
+  "MB": 0.66
+ },
+ {
+  "name": "Male_Adult_15",
+  "file": "Male_Adult_15.glb",
+  "group": "Adults",
+  "materials": [
+   "m204_body",
+   "m204_head"
+  ],
+  "textures": [
+   "body",
+   "head"
+  ],
+  "faceShapes": 175,
+  "triangles": 7292,
+  "MB": 0.65
+ },
+ {
+  "name": "Male_Adult_16",
+  "file": "Male_Adult_16.glb",
+  "group": "Adults",
+  "materials": [
+   "m019_body",
+   "m019_head"
+  ],
+  "textures": [
+   "body",
+   "head"
+  ],
+  "faceShapes": 175,
+  "triangles": 7064,
+  "MB": 0.68
+ },
+ {
+  "name": "Male_Adult_17",
+  "file": "Male_Adult_17.glb",
+  "group": "Adults",
+  "materials": [
+   "m022_body",
+   "m022_head"
+  ],
+  "textures": [
+   "body",
+   "head"
+  ],
+  "faceShapes": 175,
+  "triangles": 7084,
+  "MB": 0.68
+ },
+ {
+  "name": "Male_Adult_18",
+  "file": "Male_Adult_18.glb",
+  "group": "Adults",
+  "materials": [
+   "m023_body",
+   "m023_head"
+  ],
+  "textures": [
+   "body",
+   "head"
+  ],
+  "faceShapes": 175,
+  "triangles": 6434,
+  "MB": 0.57
+ },
+ {
+  "name": "Male_Adult_19",
+  "file": "Male_Adult_19.glb",
+  "group": "Adults",
+  "materials": [
+   "m250_body",
+   "m250_head",
+   "m250_keffiyeh"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "keffiyeh"
+  ],
+  "faceShapes": 175,
+  "triangles": 6732,
+  "MB": 0.81
+ },
+ {
+  "name": "Male_Adult_20",
+  "file": "Male_Adult_20.glb",
+  "group": "Adults",
+  "materials": [
+   "m027_body",
+   "m027_head"
+  ],
+  "textures": [
+   "body",
+   "head"
+  ],
+  "faceShapes": 175,
+  "triangles": 7120,
+  "MB": 0.64
+ },
+ {
+  "name": "Male_Adult_21",
+  "file": "Male_Adult_21.glb",
+  "group": "Adults",
+  "materials": [
+   "m251_body",
+   "m251_head",
+   "m251_keffiyeh"
+  ],
+  "textures": [
+   "body",
+   "head",
+   "keffiyeh"
+  ],
+  "faceShapes": 175,
+  "triangles": 6682,
+  "MB": 0.85
+ }
+]
