@@ -26,3 +26,7 @@ Props: wooden horse, stacked bangles, black chadar. Downloaded houses: interiors
 | 6 | 5:20 | Heels in front | view along the floor to the feet; push-in on nails at Ali's neck |
 | 7 | 6:30 | Second Abba outside | slow circle round Mehar, hand-held |
 | 8 | 7:20 | Two Amis | whip pan to the turning head; pull-out from Ali between two Amis; cut to black |
+
+## Owner's note for a later shot (instruction only, not made yet)
+The fake Abba sits on the charpai, funny-covered in his blanket/shawl. After a while Mehar sits near him,
+out of his sight, and peeks under the blanket, where she sees everything (the backward feet).

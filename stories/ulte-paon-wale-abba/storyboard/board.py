@@ -23,7 +23,10 @@ def sheet(title,rows,out):
         y+=r[0].height+G
     s.save(out,optimize=True)
 def P(i,*a): return panel(f(i),*a)
+big=Image.new('RGB',(W*2+G,907+CH),'#15151c');big.paste(f('0a').resize((W*2+G,907)),(0,0));_d=ImageDraw.Draw(big)
+_d.text((12,915),'0A',fill='#ffc45a',font=fb);_d.text((74,917),'Wide shot: gaon aur chudailein, camera dheere andar',fill='#9aa0b4',font=fc);_d.text((W,959),'Mehar: Ya Allah, aaj raat koi mera naam na le.',fill='white',font=fd,anchor='mm')
 sheet('ULTE PAON WALE ABBA - Storyboard 1 (Scene 1-4)',[
+ [big],
  [P('1a','1A','Camera dheere dehleez ki taraf','Subah dehleez par Rabia ki chooriyan mileen, saja kar rakhi hui.'),P('1b','1B','Camera zameen par nishanon ke saath','Nishan ghar ki taraf aate lagte the, magar woh ja rahe the.')],
  [P('2a','2A','Door wide shot, baahir baarish','Ali: Ami, Abba ghora bhoolenge to nahi?'),P('2b','2B','Camera dheere Ami aur Mehar par','Ami: Mehar, agar mujhe kuch ho jaye, to ginti tu kare gi.')],
  [P('3a','3A','Camera Ali par, phir Ami ke haath par','Awaz: Ali beta... tera ghora laya hoon.  (Ami Ali ka mun band karti hai)'),P('3b','3B','Camera darwaze par ooper se neeche','Ami (sargoshi): Do baar. Yeh wohi thi.')],
@@ -34,7 +37,7 @@ for i,(n,t) in enumerate((('f1','1. Abba muskurata hai'),('f2','2. Ankh jhapakti
 ImageDraw.Draw(tri).text((12,388),'6C  Chudail face flash: blink ke baad ek second ke liye asli chehra',fill='#ffc45a',font=fb)
 sheet('ULTE PAON WALE ABBA - Storyboard 2 (Scene 5-8)',[
  [P('5a','5A','Camera neeche se ooper, chadar se chehre tak','Abba andar aaye. Bas ek lambi kali chadar, zameen par ghisatti hui.'),P('5b','5B','Medium shot','Ali: Abba! Mera ghora?')],
- [P('6a','6A','Camera farsh par, pairon ki taraf','Mehar: Airiyan aage thin. Ungliyan peeche.'),P('6b','6B','Camera dheere nakhunon par','Abba: Haath main dhula doon ga.')],
+ [P('6a','6A','Camera farsh par, pairon ki taraf','Mehar: Airiyan aage thin. Ungliyan peeche.'),P('6b','6B','Haath chadar ke cut se nikalta hai (video test dekho)','Abba: Haath main dhula doon ga.')],
  [tri],
  [P('7a','7A','Camera Mehar ke gird ghoomta hai','Abba: Suna? Do baar. Jawab mat dena, beti.'),P('7b','7B','Haath se pakre camera jaisa','Baahir se: Mehar... bhaag...  (teesri baar!)')],
- [P('8a','8A','Tez camera ghoomti gardan par','Chudail: Khol de, Mehar. Aaj dawat mein ek aur aa gaya.'),P('8b','8B','Camera Ali se peeche hatta hai, phir black','Dono Ami: Mehar... Mehar...')]],'storyboard-2.png')
+ [P('8a','8A','Camera jhatka, chadar zameen par','Chudail: Khol de, Mehar. Aaj dawat mein ek aur aa gaya.'),P('8b','8B','Camera Ali se peeche hatta hai, phir black','Dono Ami: Mehar... Mehar...')]],'storyboard-2.png')

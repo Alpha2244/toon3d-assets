@@ -92,3 +92,24 @@ Blink and mouth movement work on these faces.
 ## Next characters (owner's choice)
 - Mehar: the sari woman (sketchfab 895a6682c82245058f408da36a80cb75, CC BY), body fully covered, purple clothes, cute shawl.
 - Ami: same model, different clothes colour and small changes so viewers can tell them apart, cute shawl.
+
+## STRICT RULES for every scene (owner's rules, 2026-12-29). Check all of them before showing anything.
+1. **Nothing overlaps.** Every body, cloth and prop is solid. No hand, arm or cloth may go inside a person or object.
+2. **Hands touch, never float.** A hand on a mouth, neck or object is placed by code against the real surface
+   (`touch()` in `stories/ulte-paon-wale-abba/storyboard/story.js`), and the overlap count is printed (`overlap()`).
+3. **Hand out of a shawl = a real cut.** The shawl stays closed everywhere else (no half-open front).
+   The hand comes out of the cut, and the cloth is rebuilt every frame so it moves with the hand (`shawl.js`).
+   Use the same layering for any blanket or cloth in any motion.
+4. **Sitting is on something.** The body rests on a stool, charpai or floor; nobody sits on air.
+5. **Feet are whole.** Backward feet = the whole foot with shoe turned, smooth at the ankle. Never cut in half.
+6. **Every shot has a proper background** (walls, window, pots, rug, houses, trees, sky).
+7. **Camera:** slow push-in, small hand-held shake, short jolt on a scare, slight tilt for unease,
+   never the same framing twice in a row (`camera.js`, 70% strength of the owner's reference; camera only).
+8. **Look at every frame** before sending. A caption must not promise something the picture does not show.
+9. **Mistakes the owner points out are not repeated.** Add each new one to this list.
+
+Mistakes already made and how they were fixed:
+- Shawl front left open, sleeve drawn over it -> shawl closed, cut only where the forearm comes out.
+- Backward feet looked cut in half -> whole foot turned with a smooth fade at the ankle.
+- Ami's hand floated in front of Ali's face / covered his eyes -> palm solved onto the lips.
+- Small boy sat on air -> low stool.
