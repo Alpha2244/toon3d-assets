@@ -97,14 +97,16 @@ Blink and mouth movement work on these faces.
 1. **Nothing overlaps.** Every body, cloth and prop is solid. No hand, arm or cloth may go inside a person or object.
 2. **Hands touch, never float.** A hand on a mouth, neck or object is placed by code against the real surface
    (`touch()` in `stories/ulte-paon-wale-abba/storyboard/story.js`), and the overlap count is printed (`overlap()`).
-3. **Hand out of a shawl = a real cut.** The shawl stays closed everywhere else (no half-open front).
-   The hand comes out of the cut, and the cloth is rebuilt every frame so it moves with the hand (`shawl.js`).
+3. **Shawl cut = one slit down the middle of the front, chin to floor, like a hoodie without a zip** (owner, 2026-12-29).
+   It stays closed until a hand pushes through it; the two sides part around the arm. Cloth is simulated (`shawl.js`).
    Use the same layering for any blanket or cloth in any motion.
 4. **Sitting is on something.** The body rests on a stool, charpai or floor; nobody sits on air.
 5. **Feet are whole.** Backward feet = the whole foot with shoe turned, smooth at the ankle. Never cut in half.
 6. **Every shot has a proper background** (walls, window, pots, rug, houses, trees, sky).
 7. **Camera:** slow push-in, small hand-held shake, short jolt on a scare, slight tilt for unease,
-   never the same framing twice in a row (`camera.js`, 70% strength of the owner's reference; camera only).
+   never the same framing twice in a row. Camera mix (owner, 2026-12-29): 50% from the owner's "Chudailon Ki Basti"
+   analysis (face, clue, reaction, monster; hands-only and first-person shots; object close-ups), 40% from the
+   reference zip (push, hand-held, shake, tilt), 10% our own ideas (finger counting, door-gap view).
 8. **Look at every frame** before sending. A caption must not promise something the picture does not show.
 9. **Mistakes the owner points out are not repeated.** Add each new one to this list.
 
@@ -113,3 +115,10 @@ Mistakes already made and how they were fixed:
 - Backward feet looked cut in half -> whole foot turned with a smooth fade at the ankle.
 - Ami's hand floated in front of Ali's face / covered his eyes -> palm solved onto the lips.
 - Small boy sat on air -> low stool.
+
+## Story telling (from the owner's video analysis, structure only, never its story or characters)
+- Rule with a picture in the first 10 seconds. One signature shot (Mehar counting on her fingers).
+- Short sentences, past-tense narrator plus dialogue. A new question every 40 to 60 seconds.
+- Objects that return: Rabia's bangles, Ali's wooden horse, the door latch, the bite mark on Ami's palm.
+- Warm light = home, blue = danger. Cuts about every 2 s in the first minute, longer holds later.
+- One long silence only, before the biggest scare. End on the idea it began with.
