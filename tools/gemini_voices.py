@@ -53,7 +53,8 @@ def speak(models, voice, style, text):
         for model in models:
             for n, key in enumerate(keys(), 1):
                 try:
-                    client = genai.Client(api_key=key)       # must stay referenced until the answer is back
+                    # v1beta: the voice models are not on v1. The client must stay referenced until the answer is back.
+                    client = genai.Client(api_key=key, http_options={'api_version': 'v1beta'})
                     r = client.interactions.create(
                         model=model,
                         input=[{'type': 'user_input', 'content': [{'type': 'text', 'text': text,
