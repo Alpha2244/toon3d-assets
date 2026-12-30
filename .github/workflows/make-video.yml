@@ -7,7 +7,7 @@ on:
         description: Scene folder
         default: stories/ulte-paon-wale-abba/change-scene
       video:
-        description: Also render the video (about 15 minutes)
+        description: Also render the video (about 20 minutes)
         type: boolean
         default: true
 

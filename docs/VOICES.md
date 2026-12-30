@@ -9,7 +9,7 @@
 Never put a key in a file, an issue or a chat. This repo is public. Secrets stay hidden.
 
 ## Make the voices and video
-**Actions > Make voices and video (Gemini) > Run workflow.** About 15 minutes.
+**Actions > Make voices and video (Gemini) > Run workflow.** About 25 minutes.
 The video is at the bottom of the finished run, under **Artifacts > video**.
 Tick "Test with beeps" to check the system without a key.
 
