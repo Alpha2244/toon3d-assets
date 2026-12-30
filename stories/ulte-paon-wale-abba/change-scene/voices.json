@@ -1,0 +1,346 @@
+{
+ "language": "ur",
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts"
+ ],
+ "start": 1.6,
+ "speakers": {
+  "Mehar": {
+   "voice": "Leda",
+   "mouth": "M",
+   "fx": "child",
+   "gain": 0.9,
+   "note": "A frightened young village girl in Pakistan. Natural spoken Urdu, real emotion."
+  },
+  "Abba": {
+   "voice": "Charon",
+   "mouth": "B",
+   "fx": "none",
+   "gain": 0.85,
+   "note": "A village man who is secretly a monster. Natural spoken Urdu."
+  },
+  "Churail": {
+   "voice": "Gacrux",
+   "mouth": "C",
+   "fx": "demon",
+   "gain": 1.0,
+   "note": "A churail, an old demon woman. Natural spoken Urdu."
+  }
+ },
+ "lines": [
+  {
+   "key": "q",
+   "speaker": "Mehar",
+   "style": "Terrified little girl, voice shaking, whispering at first, stuttering, then the question bursts out high and scared",
+   "text": "ا... ابا...؟ <short pause> آپ کے پاؤں... <short pause> الٹے کیوں ہیں؟!",
+   "hi": "अ... अब्बा...? <short pause> आपके पाँव... <short pause> उल्टे क्यों हैं?!",
+   "min_seconds": 6.9,
+   "gap_after": 0.7,
+   "sfx": [
+    [
+     "gasp",
+     0,
+     0.5
+    ]
+   ],
+   "subtitle": "A... Abba...?  Aap ke paon...\\Nulte kyun hain?!"
+  },
+  {
+   "key": "saw",
+   "speaker": "Abba",
+   "style": "Slow, low, calm and menacing, smiling while he speaks",
+   "text": "دیکھ لیے؟ <short pause> بیٹی۔",
+   "hi": "देख लिए? <short pause> बेटी।",
+   "min_seconds": 2.7,
+   "gap_after": 0.35,
+   "sfx": [],
+   "subtitle": "Dekh liye?... Beti."
+  },
+  {
+   "key": "wait",
+   "speaker": "Abba",
+   "style": "Very calm and cold, mocking, slow, enjoying her fear",
+   "text": "دو مہینے تو نے ابا کا انتظار کیا۔ <short pause> دروازہ بھی... خود کھولا۔",
+   "hi": "दो महीने तूने अब्बा का इंतज़ार किया। <short pause> दरवाज़ा भी... ख़ुद खोला।",
+   "min_seconds": 5.6,
+   "gap_after": 0.4,
+   "sfx": [],
+   "subtitle": "Do mahine tu ne abba ka intezar kiya.\\NDarwaza bhi... khud khola."
+  },
+  {
+   "key": "no",
+   "speaker": "Mehar",
+   "style": "Crying and panicking, sobbing breaths, then shouting in terror",
+   "text": "<sigh> نہیں... نہیں! <short pause> آپ میرے ابا نہیں ہیں!",
+   "hi": "<sigh> नहीं... नहीं! <short pause> आप मेरे अब्बा नहीं हैं!",
+   "min_seconds": 5.2,
+   "gap_after": 0.6,
+   "sfx": [
+    [
+     "gasp",
+     0,
+     0.5
+    ]
+   ],
+   "subtitle": "Nahi... NAHI!\\NAap mere abba nahi hain!"
+  },
+  {
+   "key": "nah",
+   "speaker": "Abba",
+   "style": "Soft and evil, then a slow low laugh",
+   "text": "نہیں۔ <laugh>",
+   "hi": "नहीं। <laugh>",
+   "min_seconds": 2.9,
+   "gap_after": 0.2,
+   "sfx": [],
+   "subtitle": "Nahi."
+  },
+  {
+   "key": "turn",
+   "speaker": null,
+   "style": "",
+   "text": "",
+   "hi": "",
+   "min_seconds": 3.0,
+   "gap_after": 1.0,
+   "sfx": [
+    [
+     "gasp",
+     0,
+     0.7
+    ],
+    [
+     "scream",
+     0.5,
+     1
+    ],
+    [
+     "gasp",
+     2.2,
+     0.6
+    ]
+   ],
+   "subtitle": ""
+  },
+  {
+   "key": "face",
+   "speaker": "Churail",
+   "style": "An old witch, hissing, slow, deep and rough, savouring every word",
+   "text": "تیرے ابا کا چہرہ... <short pause> بس ادھار لیا تھا۔",
+   "hi": "तेरे अब्बा का चेहरा... <short pause> बस उधार लिया था।",
+   "min_seconds": 3.6,
+   "gap_after": 0.1,
+   "sfx": [],
+   "subtitle": "Tere abba ka chehra...\\Nbas udhaar liya tha."
+  },
+  {
+   "key": "real",
+   "speaker": "Churail",
+   "style": "Furious witch shouting, then a wild cackling laugh",
+   "text": "اب میرا اصلی چہرہ دیکھ! <laugh>",
+   "hi": "अब मेरा असली चेहरा देख! <laugh>",
+   "min_seconds": 4.6,
+   "gap_after": 0.1,
+   "sfx": [],
+   "subtitle": "Ab mera asli chehra dekh!"
+  },
+  {
+   "key": "ammi",
+   "speaker": "Mehar",
+   "style": "Screaming at the top of her voice for her mother, crying, out of breath",
+   "text": "امی! <short pause> امی مجھے بچاؤ!",
+   "hi": "अम्मी! <short pause> अम्मी मुझे बचाओ!",
+   "min_seconds": 3.9,
+   "gap_after": 0.4,
+   "sfx": [
+    [
+     "gasp",
+     0,
+     0.5
+    ]
+   ],
+   "subtitle": "AMMI!... Ammi mujhe bachao!"
+  },
+  {
+   "key": "mom",
+   "speaker": "Churail",
+   "style": "Whispering witch, slow and poisonous, pausing to frighten",
+   "text": "بلا اپنی ماں کو۔ <long pause> اور پوچھ اس سے... اس کی ہتھیلی پر دانت کس کے ہیں۔",
+   "hi": "बुला अपनी माँ को। <long pause> और पूछ उससे... उसकी हथेली पर दाँत किसके हैं।",
+   "min_seconds": 6.6,
+   "gap_after": 0.1,
+   "sfx": [],
+   "subtitle": "Bula apni maa ko. Aur pooch us se...\\Nus ki hatheli par daant kis ke hain."
+  },
+  {
+   "key": "beg",
+   "speaker": "Mehar",
+   "style": "Sobbing and begging, very weak trembling voice, broken words",
+   "text": "نہیں... <sigh> میرے پاس مت آؤ... <short pause> خدا کے لیے...",
+   "hi": "नहीं... <sigh> मेरे पास मत आओ... <short pause> ख़ुदा के लिए...",
+   "min_seconds": 5.6,
+   "gap_after": 0.6,
+   "sfx": [
+    [
+     "gasp",
+     0,
+     0.45
+    ]
+   ],
+   "subtitle": "Nahi... mere paas mat aao...\\NKhuda ke liye..."
+  },
+  {
+   "key": "mine",
+   "speaker": "Churail",
+   "style": "One word, very slow, deep, hungry whisper",
+   "text": "میرے۔",
+   "hi": "मेरे।",
+   "min_seconds": 1.3,
+   "gap_after": 0.5,
+   "sfx": [],
+   "subtitle": "Mere."
+  },
+  {
+   "key": "end",
+   "speaker": null,
+   "style": "",
+   "text": "",
+   "hi": "",
+   "min_seconds": 1.1,
+   "gap_after": 1.0,
+   "sfx": [
+    [
+     "scream",
+     0,
+     1
+    ]
+   ],
+   "subtitle": ""
+  }
+ ],
+ "cues": [
+  [
+   "rain",
+   0,
+   0.4,
+   "all"
+  ],
+  [
+   "wind",
+   0,
+   0.55,
+   "all"
+  ],
+  [
+   "drone",
+   0,
+   0.5,
+   "all"
+  ],
+  [
+   "heart",
+   0,
+   1.0,
+   "face"
+  ],
+  [
+   "sting",
+   0.15,
+   0.7
+  ],
+  [
+   "thunder",
+   "saw-0.2",
+   0.7
+  ],
+  [
+   "breath",
+   "saw.end",
+   0.7
+  ],
+  [
+   "creak",
+   "wait.end",
+   0.9
+  ],
+  [
+   "knock",
+   "no.end+0.1",
+   0.7
+  ],
+  [
+   "riser",
+   "nah",
+   1.0,
+   "turn"
+  ],
+  [
+   "boom",
+   "turn",
+   1
+  ],
+  [
+   "crack",
+   "turn+0.3",
+   1
+  ],
+  [
+   "crack",
+   "turn+1.0",
+   1
+  ],
+  [
+   "thunder",
+   "turn+1.3",
+   0.9
+  ],
+  [
+   "growl",
+   "face-0.5",
+   1
+  ],
+  [
+   "sting",
+   "real.end-1.2",
+   0.8
+  ],
+  [
+   "boom",
+   "ammi-0.15",
+   0.8
+  ],
+  [
+   "heart",
+   "ammi",
+   1.3,
+   "all"
+  ],
+  [
+   "whisper",
+   "mom-0.5",
+   0.9
+  ],
+  [
+   "payal",
+   "beg",
+   0.6
+  ],
+  [
+   "riser",
+   "beg",
+   0.8,
+   "mine"
+  ],
+  [
+   "boom",
+   "end",
+   1.1
+  ],
+  [
+   "sting",
+   "end",
+   1
+  ]
+ ]
+}

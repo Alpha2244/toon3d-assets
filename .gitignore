@@ -4,3 +4,5 @@ out/
 scripts/node_modules
 build/
 __pycache__/
+stories/**/voices-test/
+stories/**/out/video.mp4

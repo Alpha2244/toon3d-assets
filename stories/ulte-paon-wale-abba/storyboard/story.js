@@ -431,7 +431,7 @@ window.xstep=async(t)=>{const{data,me,ab,nag,uni,cam}=X,B=data.beats,C=data.chan
  shot(beg+2.4,(u,e)=>({pos:rel(nhi,nf,ns,.85-.3*e,.12,.02),at:rel(nhi,nf,ns,0,0,-.01),fov:30,roll:.2*e,hand:1}));
  shot(mine-.35,(u,e,c)=>({pos:rel(nhi,nf,ns,.82,.1,.1),at:rel(nhi,nf,ns,0,0,-.02),fov:30-9*c,roll:-.08,hand:.5}));
  shot(end-.05,(u,e)=>({pos:rel(mh,mf,ms,.6-.14*e,.03,-.03),at:rel(mh,mf,ms,0,0,-.045),fov:30,roll:.3*e,hand:4,shake:1}));
- let i=S_.length-1;while(i&&t<S_[i][0])i--;const t0=S_[i][0],D=(S_[i+1]?.[0]??data.dur)-t0,u=clamp((t-t0)/D,0,1),e=u*u*(3-2*u),c=1-Math.pow(1-clamp((t-t0)/.3,0,1),3);
+ S_.sort((x,y)=>x[0]-y[0]);let i=S_.length-1;while(i&&t<S_[i][0])i--;const t0=S_[i][0],D=(S_[i+1]?.[0]??data.dur)-t0,u=clamp((t-t0)/D,0,1),e=u*u*(3-2*u),c=1-Math.pow(1-clamp((t-t0)/.3,0,1),3);
  const s=S_[i][1](u,e,c),H=s.hand,cp=s.pos.clone(),ca=s.at.clone(),dist=cp.distanceTo(ca);
  cp.x=clamp(cp.x,-2.5,2.6);cp.y=clamp(cp.y,.08,2.75);cp.z=clamp(cp.z,.15,4.6);
  cp.x+=noise(1,.13)*.006*H*dist;cp.y+=noise(9,.16)*.006*H*dist;ca.x+=noise(4,.11)*.004*H*dist;ca.y+=noise(6,.14)*.004*H*dist;

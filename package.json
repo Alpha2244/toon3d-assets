@@ -1,1 +1,1 @@
-{"name":"toon3d-assets","private":true,"type":"module","dependencies":{"cannon-es":"^0.20.0","esbuild":"^0.28.2","playwright":"*","three":"^0.188.0","three-mesh-bvh":"^0.10.1"}}
+{"name":"toon3d-assets","private":true,"type":"module","dependencies":{"cannon-es":"^0.20.0","esbuild":"^0.28.2","playwright":"*","three":"^0.188.0","three-mesh-bvh":"^0.10.1"},"devDependencies":{"playwright-core":"^1.66.1"}}

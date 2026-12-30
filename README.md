@@ -3,6 +3,9 @@
 Project library for 3D animated story videos (lantern-lit South Asian folk-horror style, Roman Urdu subtitles),
 made with Three.js + headless Chrome + ffmpeg. Any new chat or Claude Code session: read this file, then `docs/STYLE.md`.
 
+## Voices and video (Gemini)
+See docs/VOICES.md: add `GEMINI_API_KEY` as a repo secret, then run the "Make voices and video" action.
+
 ## What the owner wants
 - Videos in the style of the reference studied in `docs/STYLE.md`, as close as possible.
 - Each character made once and reused many times, up to a whole season.
