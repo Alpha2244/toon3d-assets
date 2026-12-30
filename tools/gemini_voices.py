@@ -7,7 +7,7 @@
 Reads  <scene>/voices.json
 Writes <scene>/voices/*.wav (one per line, reused next time) and <scene>/out/{mix.m4a,timeline.json,subs.ass}
 """
-import base64, hashlib, io, json, os, subprocess, sys, time, wave
+import base64, hashlib, io, json, os, signal, subprocess, sys, time, wave
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
@@ -45,6 +45,10 @@ def keys():
     return [os.environ[n].strip() for n in names if os.environ.get(n, '').strip()]
 
 
+def _stuck(*_):
+    raise TimeoutError('no answer in 90 s')
+
+
 def speak(models, voice, style, text):
     """One line from Gemini. Tries every key and model; waits when the per-minute limit is hit."""
     from google import genai
@@ -54,18 +58,22 @@ def speak(models, voice, style, text):
             for n, key in enumerate(keys(), 1):
                 try:
                     # v1beta: the voice models are not on v1. The client must stay referenced until the answer is back.
-                    client = genai.Client(api_key=key, http_options={'api_version': 'v1beta'})
+                    client = genai.Client(api_key=key, http_options={'api_version': 'v1beta', 'timeout': 90_000})
+                    signal.signal(signal.SIGALRM, _stuck)
+                    signal.alarm(90)                  # one request once hung for an hour
                     r = client.interactions.create(
                         model=model,
                         input=[{'type': 'user_input', 'content': [{'type': 'text', 'text': text,
                                 'annotations': [{'type': 'speech_metadata', 'style': style}]}]}],
                         response_format={'type': 'audio'},
                         generation_config={'speech_config': [{'voice': voice}]})
+                    signal.alarm(0)
                     audio = [c for s in r.steps if s.type == 'model_output' for c in s.content if c.type == 'audio']
                     if not audio:
                         raise RuntimeError('no audio in the answer')
                     return base64.b64decode(audio[-1].data)
                 except Exception as e:
+                    signal.alarm(0)
                     last = f'{type(e).__name__}: {str(e)[:300]}'
                     for k in keys():
                         last = last.replace(k, '***')
@@ -191,7 +199,7 @@ def main():
             ass.append('Dialogue: 0,%s,%s,D,,0,0,0,,{\\c%s}%s: {\\c&H00FFFFFF}%s'
                        % (stamp(l['t0']), stamp(l['speech_end'] + .5), colour[l['who']], l['name'], l['sub']))
     (out / 'subs.ass').write_text('\n'.join(ass) + '\n', encoding='utf-8')
-    print(f'done: {total} s, {asked} requests to Gemini')
+    print(f'done: {total} s, {asked} requests to Gemini', flush=True)
 
 
 main()
