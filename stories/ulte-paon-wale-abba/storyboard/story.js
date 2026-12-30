@@ -274,63 +274,172 @@ function burns(root,uni,invert){const seen=new Set();root.traverse(o=>{if(!o.mat
   if(${invert?'d>=0.':'d<0.'})discard;float e=1.-smoothstep(0.,.07,abs(d));if(uP>0.&&uP<1.)gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.55,1.,.25),e);`);};
  m.customProgramCacheKey=()=>'burn'+invert+m.type+(!!m.map);m.needsUpdate=true;});}
 function puff(){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),gr=g.createRadialGradient(64,64,4,64,64,64);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);}
-window.xsetup=async(f,data)=>{Object.assign(files,f);seed=41;S=new THREE.Scene();S.background=new THREE.Color('#0b1024');S.fog=new THREE.Fog('#0b1024',6,15);
- room();S.add(new THREE.HemisphereLight('#aebfe8','#6a5444',.75));const moon=new THREE.DirectionalLight('#aac4ff',.55);moon.position.set(-2,4,3);moon.castShadow=true;Object.assign(moon.shadow.camera,{left:-4,right:4,top:4,bottom:-4});S.add(moon);
- diya(-1.75,1.8,.32,1.8);chulha(1.9,.7);
- box(6,.1,5.4,mat('#3a2a1e'),0,3.05,2.5);for(const z of[.8,2.2,3.6])box(5.5,.14,.16,wood(),0,2.93,z);
+window.xsetup=async(f,data)=>{Object.assign(files,f);seed=41;S=new THREE.Scene();S.background=new THREE.Color('#0b1024');S.fog=new THREE.Fog('#0b1024',7,17);
+ room();const hemi=new THREE.HemisphereLight('#aebfe8','#6a5444',.7);S.add(hemi);const moon=new THREE.DirectionalLight('#aac4ff',.55);moon.position.set(-2,4,3);moon.castShadow=true;Object.assign(moon.shadow.camera,{left:-4,right:4,top:4,bottom:-4});S.add(moon);
+ diya(-1.75,1.8,.32,1.8);chulha(1.55,.6);
+ box(5.7,3,.2,plaster(),0,1.5,5.1);box(6,.1,5.4,mat('#3a2a1e'),0,3.05,2.5);for(const z of[.8,2.2,3.6])box(5.5,.14,.16,wood(),0,2.93,z);
  const lamps=[];S.traverse(o=>{if(o.isPointLight)lamps.push([o,o.intensity,o.color.clone()]);});
  const me=await person('mehar');me.put(1.05,2.15,-1.95);
  const ab=await person('abba',{backFeet:true});ab.put(-.35,1.6,1.0);
- const cloth=shawl(S,ab);const cm=cloth.children[0],base=cm.geometry.attributes.position.array.slice(),norm=cm.geometry.attributes.normal.array.slice();
+ const cloth=shawl(S,ab),wrap=new THREE.Group();S.add(wrap);wrap.add(cloth);
+ const cm=cloth.children[0],base=cm.geometry.attributes.position.array.slice();
  const keep=P=>Object.values(P.bones).map(b=>[b,b.quaternion.clone()]);
  const uni={value:0};for(const k of Object.values(ab.meshes))burns(k,uni,false);burns(cloth,uni,false);
- const nag=await loadNaag(files.crawler);nag.place(-.55,1.55,1.0);S.add(nag.group);burns(nag.group,uni,true);
- const eyeA=['LEye','REye'].map(n=>{const p=ab.wp(n),d=ab.dir(0,0,.022),b=add(new THREE.SphereGeometry(.0042,10,10),new THREE.MeshBasicMaterial({color:'#ff1608'}),p.x+d.x,p.y,p.z+d.z);ab.bones.Head.attach(b);return b;});
+ const nag=await loadNaag(files.crawler);S.add(nag.group);burns(nag.group,uni,true);
+ const red=new THREE.MeshBasicMaterial({color:'#ff1608'});
+ const eyeA=['LEye','REye'].map(n=>{const p=ab.wp(n),d=ab.dir(0,0,.022),b=add(new THREE.SphereGeometry(.0042,10,10),red,p.x+d.x,p.y,p.z+d.z);ab.bones.Head.attach(b);return b;});
  const skins=Object.values(ab.meshes).filter(k=>/head/.test(k.material.name)).map(k=>[k.material,k.material.color.clone()]);
- const tx=puff(),smoke=[...Array(90)].map(()=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,color:'#0c1409',transparent:true,depthWrite:false,opacity:0}));S.add(s);return{s,a:rnd()*PI*2,r:.28+rnd()*.55,h:rnd()*1.9,v:.25+rnd()*.5,d:rnd()};});
- const sparks=[...Array(160)].map(()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.006+rnd()*.006,6,6),new THREE.MeshBasicMaterial({color:rnd()<.5?'#b6ff4a':'#ffb13a'}));S.add(m);return{m,a:rnd()*PI*2,r:.2+rnd()*.5,h:rnd()*1.8,v:.3+rnd()*.9,d:rnd()};});
- const glow=new THREE.PointLight('#7dff3c',0,4,1.5);glow.position.set(-.2,.5,2.2);S.add(glow);
- const face=new THREE.PointLight('#c8ffd8',0,2.5,1.5);S.add(face);
- X={data,me,ab,nag,cm,base,norm,uni,eyeA,skins,smoke,sparks,glow,face,lamps,poses:[keep(me),keep(ab)],cam:new THREE.PerspectiveCamera(35,16/9,.05,60)};return true;};
-window.xstep=async(t)=>{const{data,me,ab,nag,uni,cam}=X,L=data.lines,C=data.change,sm=(a,b)=>THREE.MathUtils.smoothstep(t,a,b),env=data.env[Math.floor(t*15)]??0,talk=Math.min(1,env*2.2);
- const who=L.find(l=>t>=l.t0&&t<l.t1)?.who;for(const p of X.poses)for(const[b,q]of p)b.quaternion.copy(q);
- const pre=sm(L[4].t0-.2,C+1.2),burn=sm(C+.5,L[5].t0-.1),rear=sm(C+1.2,L[5].t0+.8),lunge=sm(L[6].t1,L[6].t1+.35)*(1-sm(L[6].t1+.8,L[6].t1+1.3)),end=sm(data.dur-1.3,data.dur-.9);
- const blink=((t%3.4)<.13)?1:0,fear=sm(.3,1.5);
- me.put(1.05+.22*sm(C,C+1.5),2.15+.1*sm(C,C+1.5),-1.95);me.turn('Head',V(1,0,0),-.05-.14*rear);
- me.face({35:fear,36:fear,17:fear,44:.5*fear,45:.5*fear,23:blink,24:blink,39:(who==='M'?talk*.7:0)+.25*burn});
- // Abba: calm, then the head tips, the eyes redden and the skin turns grave-grey
- ab.turn('Head',V(0,0,1),.3*pre);ab.turn('Head',V(1,0,0),.1*sm(C,C+1)*Math.sin(t*23));ab.turn('Spine',V(1,0,0),.05*Math.sin(t*31)*sm(C,C+.4));
- const smile=sm(L[1].t0-.3,L[1].t0+.4);ab.face({58:smile,59:smile,39:(who==='B'?talk*.6:0)+.7*sm(C,C+1),15:pre,16:pre,35:sm(C,C+.6),36:sm(C,C+.6),23:t>L[4].t1&&t<L[4].t1+.18?1:0,24:t>L[4].t1&&t<L[4].t1+.18?1:0});
- for(const b of X.eyeA){b.scale.setScalar(Math.max(.001,sm(L[4].t1,L[4].t1+.5)));}
- for(const[m,c]of X.skins){m.color.copy(c).lerp(new THREE.Color('#8aa08c'),pre);}
- uni.value=burn;nag.group.visible=burn>0;
- for(const o of[...Object.values(ab.meshes),...X.cm.parent.children])o.castShadow=burn<.6;
- nag.pose(t,rear,Math.max(lunge,sm(L[9].t0-.3,L[9].t0+.2)*.15),0,who==='C'?talk:0,sm(L[9].t0-.6,L[9].t0-.1));
- const fwd=V(Math.sin(1.0),0,Math.cos(1.0)),push=lunge*.45+sm(L[9].t0-.2,L[9].t1)*.22;nag.group.position.x=-.55+fwd.x*push;nag.group.position.z=1.55+fwd.z*push;nag.group.updateMatrixWorld(true);
- // she rests on the floor: lift or lower so the lowest point of the body touches it
- nag.group.position.y-=Math.min(...nag.verts(3).map(v=>v.y))-.006;nag.group.updateMatrixWorld(true);
- // the shawl breathes and whips outward only, so it never enters the body
- const p=X.cm.geometry.attributes.position,w=sm(L[4].t1,C+.8);for(let i=0;i<p.count;i++){const x=X.base[i*3],y=X.base[i*3+1],z=X.base[i*3+2],dx=x+.35,dz=z-1.6,r=Math.hypot(dx,dz)||1,k=w*Math.max(0,1.45-y)*.11*(1+Math.sin(y*11-t*9+Math.atan2(dz,dx)*5));p.setXYZ(i,x+dx/r*k,y,z+dz/r*k);}p.needsUpdate=true;
- const storm=sm(C,C+.8),gone=1-.5*sm(L[7].t0,L[7].t0+2);
- for(const s of X.smoke){const u=(s.d+t*s.v*.5)%1,a=s.a+t*1.6,rr=s.r*(1+u*.5);s.s.position.set(-.35+Math.cos(a)*rr,u*2.0,1.6+Math.sin(a)*rr);s.s.scale.setScalar(.25+u*.5);s.s.material.opacity=.42*storm*(1-u)*(rear<1?1:gone*.6);}
- for(const s of X.sparks){const u=(s.d+t*s.v*.7)%1,a=s.a+t*2.5;s.m.position.set(-.35+Math.cos(a)*s.r,u*2.1,1.6+Math.sin(a)*s.r);s.m.visible=burn>0&&t<L[6].t0+.5;}
- for(const[l,i,c]of X.lamps){const fl=storm*(.45*Math.sin(t*37+l.position.x*9)*Math.sin(t*13));l.intensity=Math.max(.05,i*(1+fl)*(1-.35*storm));l.color.copy(c).lerp(new THREE.Color('#57ff9a'),.38*storm);}
- X.glow.intensity=2.6*storm*(.8+.2*Math.sin(t*9));const hp=nag.head.getWorldPosition(V());X.face.position.copy(hp).addScaledVector(fwd,.45).add(V(.1,-.15,0));X.face.intensity=.3*rear;
- // camera: a cut on every new beat; push, hand-held, jolts
- const mh=me.wp('Head'),ah=ab.wp('Head'),side=V(fwd.z,0,-fwd.x);
- const at=(p,d,s,up)=>p.clone().addScaledVector(fwd,d).addScaledVector(side,s).add(V(0,up,0)).toArray();
- const mf=V(Math.sin(-1.95),0,Math.cos(-1.95)),mcu={pos:mh.clone().addScaledVector(mf,.95).add(V(0,-.02,.28)).toArray(),at:mh.toArray(),fov:30,push:.16};
- const shots=[[0,mcu],[L[1].t0-.25,{pos:at(ah,1.15,.18,-.08),at:at(ah,0,0,.02),fov:30,push:.14}],
-  [L[2].t0+2.2,{pos:[.15,.42,3.6],at:[-.3,.42,1.6],fov:34,push:.14,roll:.05}],[L[3].t0-.2,mcu],
-  [L[4].t0-.25,{pos:at(ah,.75,.06,-.03),at:at(ah,0,0,.06),fov:30,push:.22,roll:-.09,shake:[[C-L[4].t0+.25,.09,1.0]]}],
-  [C+.7,{pos:[.35,.85,4.7],at:[-.35,.95,1.6],fov:42,push:.12,shake:[[0,.05,1.2]],roll:.06}],
-  [L[5].t0-.1,{pos:at(hp,1.35,.3,-.35),at:at(hp,0,0,-.12),fov:38,push:.2,roll:-.1}],
-  [L[6].t0-.1,{pos:at(hp,.95,-.1,-.05),at:hp.toArray(),fov:34,push:.1,shake:[[L[6].t1-L[6].t0+.1,.14,.8]]}],
-  [L[7].t0-.3,mcu],[L[8].t0-.2,{pos:[1.0,.7,4.6],at:[.2,.95,1.8],fov:46,push:.2,roll:.08}],
-  [L[9].t0-.4,{pos:at(hp,1.15,.12,.22),at:at(hp,0,0,-.02),fov:26,push:.14,shake:[[.4,.12,.5]]}]];
- let i=shots.length-1;while(i&&t<shots[i][0])i--;const s=shots[i][1],D=(shots[i+1]?.[0]??data.dur)-shots[i][0];
- camAt(cam,s,t-shots[i][0],D);
- const flash=Math.max(1-Math.abs(t-(C+.15))/.12,1-Math.abs(t-(L[6].t1+.12))/.14,0);r.toneMappingExposure=(2.1+flash*5)*(1-end);
+ // where her hands rest when she is calm, measured once
+ me.put(0,0,0);const rest={L:me.wp('L_Hand'),R:me.wp('R_Hand')},headH=me.wp('Head').y,hipH=me.wp('Pelvis').y;me.put(1.05,2.15,-1.95);
+ // tears
+ const wet=new THREE.MeshStandardMaterial({color:'#a9c4d0',roughness:.02,metalness:.7,emissive:'#1c2a30',transparent:true,opacity:.7});
+ const ray=new THREE.Raycaster(),tears=['LEye','REye'].map(n=>{const e=me.wp(n),fw=me.dir(0,0,1),path=[];
+  for(let i=0;i<9;i++){const p=e.clone().add(V(0,-.011-i*.0062,0));ray.set(p.clone().addScaledVector(fw,.2),fw.clone().negate());const h=ray.intersectObjects(Object.values(me.meshes).filter(k=>/head/.test(k.material.name)),false)[0];if(h)path.push(me.bones.Head.worldToLocal(h.point.clone().addScaledVector(fw,.0012)));}
+  const d=new THREE.Mesh(new THREE.SphereGeometry(.0012,10,10),wet);d.scale.y=3;d.visible=false;me.bones.Head.add(d);const s=me.bones.Head.getWorldScale(V()).x;d.scale.multiplyScalar(1/s);return{d,path};});
+ const tx=puff(),smoke=[...Array(110)].map(()=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,color:'#0c1409',transparent:true,depthWrite:false,opacity:0}));S.add(s);return{s,a:rnd()*PI*2,r:.28+rnd()*.55,h:rnd()*1.9,v:.25+rnd()*.5,d:rnd()};});
+ const sparks=[...Array(220)].map(()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.005+rnd()*.006,6,6),new THREE.MeshBasicMaterial({color:rnd()<.5?'#b6ff4a':'#ffb13a'}));S.add(m);return{m,a:rnd()*PI*2,r:.2+rnd()*.5,h:rnd()*1.8,v:.3+rnd()*.9,d:rnd()};});
+ const glow=new THREE.PointLight('#7dff3c',0,4,1.5);S.add(glow);const face=new THREE.PointLight('#c8ffd8',0,2.5,1.5);S.add(face);
+ const fill=new THREE.PointLight('#ffd9b0',0,2,1.5);S.add(fill);const bolt=new THREE.DirectionalLight('#cfe0ff',0);bolt.position.set(3,4,4);S.add(bolt);
+ X={data,me,ab,nag,cm,base,wrap,uni,eyeA,skins,smoke,sparks,glow,face,fill,bolt,hemi,lamps,rest,headH,hipH,tears,poses:[keep(me),keep(ab)],cam:new THREE.PerspectiveCamera(35,16/9,.03,60)};return true;};
+
+window.xstep=async(t)=>{const{data,me,ab,nag,uni,cam}=X,B=data.beats,C=data.change;
+ const sm=(a,b)=>THREE.MathUtils.smoothstep(t,a,b),lerp=THREE.MathUtils.lerp,clamp=THREE.MathUtils.clamp,f15=Math.floor(t*15);
+ const say=w=>Math.min(1,(data.env[w][f15]??0)*2.4),noise=(s,q=1)=>Math.sin(t*13.1*q+s)*.6+Math.sin(t*29.7*q+s*2.7)*.4;
+ for(const p of X.poses)for(const[b,q]of p)b.quaternion.copy(q);
+ // ---- beats
+ const q=B.q[0],saw=B.saw[0],wait=B.wait[0],no=B.no[0],nah=B.nah[0],face=B.face[0],real=B.real[0],ammi=B.ammi[0],mom=B.mom[0],beg=B.beg[0],mine=B.mine[0],end=B.end[0];
+ const burn=sm(C+.3,face-.6),rear=sm(C+.9,face-.1);
+ // ---- where Abba stands (he moves closer only between shots)
+ const ax=t<wait?-.35:-.02,az=t<wait?1.6:1.72,adx=ax+.35,adz=az-1.6;
+ // ---- where Mehar is: step back, stumble, fall, drag herself to the wall
+ const s1=sm(B.q[1]-1.3,B.q[1]-.4),s2=sm(no+.9,no+1.8),fall=sm(C+.55,C+1.05),crawl1=sm(face+1.0,face+2.4),crawl2=sm(ammi+.2,ammi+1.8);
+ const mx=1.05+.22*s1+.28*s2+.3*fall+.22*crawl1+.14*crawl2,mz=2.15+.08*s1+.11*s2+.12*fall+.09*crawl1+.06*crawl2;
+ const foe=burn>.5?V(nag.group.position.x||ax,0,nag.group.position.z||az):V(ax,0,az);
+ const yaw=Math.atan2(foe.x-mx,foe.z-mz);
+ const step=Math.max(Math.sin(PI*s1),Math.sin(PI*s2));
+ me.put(mx,mz,yaw);
+ // ---- how afraid she is
+ const fear=clamp(sm(.2,1.2)*.6+.25*sm(q+2,q+4)+.2*sm(C,C+.4),0,1),panic=sm(C,C+.3),cry=clamp(sm(wait+2,no)+0,0,1);
+ const shield=Math.max(sm(C+.15,C+.5)*(1-sm(face+1.2,face+2)),sm(real+3.2,real+3.6)*(1-sm(ammi-.1,ammi+.3)),sm(end-.1,end+.2));
+ const mouthH=Math.max(sm(q+.1,q+.8)*(1-sm(B.q[1]-2.4,B.q[1]-1.8)),sm(wait+1.5,wait+2.4)*(1-sm(no-.2,no+.4)),sm(mom+3.4,mom+4.0)*(1-sm(beg+1,beg+1.6)))*(1-shield);
+ const clutch=Math.max(sm(B.q[1]-2.2,B.q[1]-1.6)*(1-sm(wait+1.2,wait+2)),sm(face+2.4,face+3)*(1-sm(real+3,real+3.3)))*(1-shield)*(1-mouthH)*(1-fall*.0);
+ const push=sm(no+1.0,no+1.6)*(1-sm(nah+.6,nah+1.4))+sm(beg+1.6,beg+2.2)*(1-sm(end-.3,end));
+ const down=fall;               // sitting on the floor
+ // body: breathing, trembling, leaning away, curling up
+ const breath=Math.sin(t*(3+6*fear))*(.012+.02*fear),sob=cry*Math.max(0,Math.sin(t*9.5))*.03*(t>no?1:.4);
+ const side=me.dir(1,0,0),fw=me.dir(0,0,1),up=V(0,1,0);
+ // standing -> sitting on the floor
+ const hipY=lerp(X.hipH,.135,down);me.holder.position.y=hipY-X.hipH-.02*step;me.holder.updateMatrixWorld(true);
+ for(const[s,k,ph]of[['L',1,0],['R',-1,1]]){
+  const sw=step*Math.sin(t*9+ph*PI),kick=down*Math.max(0,Math.sin(t*5+ph*PI))*(sm(face+1,face+1.4)*(1-crawl1)+sm(ammi+.2,ammi+.6)*(1-crawl2));
+  const th=me.dir(k*.04,-1,.06*fear-.25*Math.max(0,sw)).lerp(me.dir(k*.22,.30+.25*kick,.93),down),ca=me.dir(0,-1,-.02+.35*Math.max(0,sw)).lerp(me.dir(-k*.06,-.62+.1*kick,.55-.3*kick),down);
+  me.aim(s+'_Thigh',s+'_Calf',th.normalize());me.aim(s+'_Calf',s+'_Foot',ca.normalize());me.aim(s+'_Foot',s+'_Toe0',me.dir(0,lerp(-.45,.1,down),1));}
+ me.turn('Spine',side,breath-.06*fear*(1-down)-.30*down+.22*shield+sob+.02*noise(1,.5)*fear);me.turn('Spine1',side,.05*shield+sob);
+ me.turn('Spine',fw,.012*noise(4)*fear);
+ // head: eyes to his feet, up to his face, shaking "no", flinching away
+ const lookDown=sm(.4,1.0)*(1-sm(q+2.6,q+3.2)),shake=(sm(no,no+.3)*(1-sm(no+2.2,no+2.6))+sm(beg,beg+.3)*(1-sm(beg+1.2,beg+1.6)))*Math.sin(t*12)*.32;
+ const hp0=me.wp('Head'),target=burn>.6?nag.head.getWorldPosition(V()):ab.wp('Head'),pitch=clamp(Math.atan2(target.y-hp0.y,Math.hypot(target.x-hp0.x,target.z-hp0.z)),-.5,.6);
+ me.turn('Head',side,-pitch*.6*(1-lookDown)+.34*lookDown+.22*down+.2*shield+.015*noise(2)*fear);
+ me.turn('Head',up,shake-.5*shield*(t>C&&t<face+2?1:0)+(t>ammi&&t<mom-.2?-.4*sm(ammi,ammi+.3):0)+.012*noise(5)*fear);
+ me.turn('Head',fw,.14*cry*Math.sin(t*1.3)+.18*sm(mine-.3,mine));
+ // hands: blend of places
+ const head=me.wp('Head'),chest=me.wp('Spine2'),hips=me.wp('Pelvis');
+ for(const[s,k,n]of[['L',1,0],['R',-1,7]]){
+  const at=(o,x,y,z)=>o.clone().addScaledVector(side,x*k).addScaledVector(up,y).addScaledVector(fw,z);
+  const base=X.rest[s].clone().applyAxisAngle(Y,yaw).add(V(mx,me.holder.position.y,mz));
+  const floor=at(hips,.24,0,-.22);floor.y=.04;
+  const w=base.clone().lerp(floor,down);
+  w.lerp(at(head,.05,-.085,.14),mouthH);w.lerp(at(chest,.045,.02,.17),clutch);w.lerp(at(chest,.13,.06,.36),push);w.lerp(at(head,.11,-.07,.27),shield);
+  w.x+=.006*noise(n)*fear;w.y+=.006*noise(n+3)*fear;w.x=Math.min(w.x,2.56);
+  const up1=Math.max(mouthH,clutch,push,shield);
+  const pole=me.dir(k*lerp(.8,.55,up1),lerp(-.6,-.9,up1),lerp(-.4,-.15,up1));if(down>.5&&up1<.5)pole.copy(me.dir(k*.7,.2,-.6));
+  const fingers=up1>.3?V(0,1,0).addScaledVector(side,-k*.25*(mouthH+clutch)).addScaledVector(fw,.1):down>.5?fw.clone().addScaledVector(side,k*.5).addScaledVector(up,-.15):null;
+  me.hand(s,w,pole,fingers);
+  if(push>.3||shield>.3)palmTo(me,s,fw);else if(mouthH>.3||clutch>.3)palmTo(me,s,fw.clone().negate());else if(down>.5)palmTo(me,s,V(0,-1,0));
+  curl(me,s,[1,2,3,4],mouthH>.3?.35:clutch>.3?1.0:push>.3||shield>.3?.12:down>.5?.1:.25+.55*fear);
+ }
+ // face: ARKit shape n is morph 14+n. brows 15-19, squint 33-34, wide 35-36, jaw 39, frown 44-45, stretch 60-61
+ const w={},ak=(n,v)=>{w[14+n]=clamp((w[14+n]||0)+v,0,1);};const both=(n,v)=>{ak(n,v);ak(n+1,v);};
+ ak(3,.9*fear);both(4,.5*fear);both(21,fear*(1-.6*cry*(t<C?1:0)));both(46,.55*panic+.25*fear);both(34,.25*fear);
+ if(lookDown>0){both(11,.8*lookDown);}                                   // eyes drop to his feet
+ both(30,.8*cry);ak(42,.6*cry);both(19,.2*cry);both(7,.25*cry);both(48,.4*panic);both(50,.25*panic);
+ const talk=say('M');ak(25,.12*fear+.75*talk+.35*panic*(1-sm(face+2,face+3))+.1*Math.max(0,Math.sin(t*6))*fear);if(talk>.1)w[10]=talk*.6;
+ const blink=((t%2.6)<.12&&t<C)?1:0,squeeze=Math.max(sm(C+.6,C+.8)*(1-sm(C+1.5,C+1.8)),0,cry*((t%3.7)<.18?.8:0));
+ both(9,Math.max(blink,squeeze));if(squeeze>.5){both(19,.8);both(7,.7);}
+ me.face(w);
+ X.tears.forEach(({d,path},i)=>{const s=wait+2.6+i*1.1;d.visible=t>s&&path.length>2;if(!d.visible)return;const u=clamp(((t-s)*.45)%1.6,0,1)*(path.length-1),a=Math.floor(u),b=Math.min(a+1,path.length-1);d.position.lerpVectors(path[a],path[b],u-a);});
+ // ---- Abba: too calm, a smile that grows, then breaks
+ ab.put(ax,az,Math.atan2(mx-ax,mz-az)*(t<C?1:0)+1.2*(t<C?0:1));X.wrap.position.set(adx,0,adz);
+ const yk=ab.yaw-1.0;X.wrap.rotation.y=yk;X.wrap.position.set(ax-(-.35*Math.cos(yk)+1.6*Math.sin(yk)),0,az-(.35*Math.sin(yk)+1.6*Math.cos(yk)));
+ const pre=sm(nah+.6,C+.8),smile=sm(saw-.5,saw+1.2),jerk=sm(C,C+.3)*Math.sin(t*37);
+ ab.turn('Head',V(0,0,1),.34*sm(saw,saw+1.4)*(1-sm(wait+2,wait+3))-.3*sm(wait+2.6,wait+3.4)+.3*pre+.18*jerk);
+ ab.turn('Head',V(1,0,0),.16*sm(wait,wait+1)+.1*jerk-.35*sm(C+.1,C+.7));ab.turn('Spine',V(1,0,0),.12*sm(wait+2.6,wait+3.6)*(1-pre)+.07*Math.sin(t*31)*sm(C,C+.4));
+ const a={},aa=(n,v)=>{a[14+n]=clamp((a[14+n]||0)+v,0,1);};
+ aa(44,smile*.9);aa(45,smile*(t>wait+2?.95:.55));aa(5,.7*smile*(1-pre));aa(2,.5*smile);aa(19,.35*smile);aa(20,.35*smile);aa(25,say('B')*.55+.8*sm(C,C+.5));
+ aa(21,.7*sm(wait+2.6,wait+3.2)+pre);aa(22,.7*sm(wait+2.6,wait+3.2)+pre);aa(1,pre);aa(2,pre);aa(50,pre);aa(51,pre);if(say('B')>.1)a[10]=say('B')*.5;
+ const ab_blink=(t>B.no[1]&&t<B.no[1]+.3)?1:0;aa(9,ab_blink);aa(10,ab_blink);ab.face(a);
+ for(const b of X.eyeA)b.scale.setScalar(Math.max(.001,sm(nah+.5,nah+1.2)));
+ for(const[m,c]of X.skins)m.color.copy(c).lerp(new THREE.Color('#8aa08c'),pre);
+ uni.value=burn;nag.group.visible=burn>0;for(const o of[...Object.values(ab.meshes),...X.cm.parent.children])o.castShadow=burn<.6;
+ // ---- the churail: rears up, laughs, creeps closer, strikes
+ const creep=sm(face+1.5,real+1)*.35+sm(mom,mom+5)*.3+sm(mine-.6,mine)*.18,strike=sm(B.real[1]-.45,B.real[1]-.2)*(1-sm(ammi+.3,ammi+.9))+sm(end-.05,end+.2);
+ const na=V(-.02,0,1.72),dirv=V(2.0-na.x,0,2.48-na.z).normalize();
+ nag.place(na.x,na.z,Math.atan2(dirv.x,dirv.z));nag.group.position.addScaledVector(dirv,creep+strike*.28);
+ const laughing=(t>B.real[1]-2.4&&t<B.real[1])?say('C'):0,twitch=((t*1.3)%2.7<.18&&t>face&&t<mine-.5)?Math.sin(t*60)*.5:0;
+ nag.pose(t,rear,strike*.5+sm(real,real+.5)*(1-sm(ammi,ammi+.5))*.35,twitch+.25*Math.sin(t*2.2)*sm(mom,mom+1)*(1-sm(mine-.8,mine-.3)),Math.max(say('C'),strike),sm(mine-1.0,mine-.5),laughing);
+ nag.group.updateMatrixWorld(true);nag.group.position.y-=Math.min(...nag.verts(3).map(v=>v.y))-.006;nag.group.updateMatrixWorld(true);
+ // ---- shawl whips, smoke, sparks, lights
+ const p=X.cm.geometry.attributes.position,wv=sm(nah+1,C+.6);for(let i=0;i<p.count;i++){const x=X.base[i*3],y=X.base[i*3+1],z=X.base[i*3+2],dx=x+.35,dz=z-1.6,r0=Math.hypot(dx,dz)||1,k=wv*Math.max(0,1.45-y)*.12*(1+Math.sin(y*11-t*10+Math.atan2(dz,dx)*5));p.setXYZ(i,x+dx/r0*k,y,z+dz/r0*k);}p.needsUpdate=true;
+ const storm=sm(C,C+.5),gone=1-.6*sm(face+1,face+3);
+ for(const s of X.smoke){const u=(s.d+t*s.v*.5)%1,an=s.a+t*1.8,rr=s.r*(1+u*.5);s.s.position.set(ax+Math.cos(an)*rr,u*2.0,az+Math.sin(an)*rr);s.s.scale.setScalar(.25+u*.5);s.s.material.opacity=(.45*storm*(rear<1?1:gone*.35)+.08*sm(nah,C))*(1-u);}
+ for(const s of X.sparks){const u=(s.d+t*s.v*.7)%1,an=s.a+t*2.8;s.m.position.set(ax+Math.cos(an)*s.r,u*2.1,az+Math.sin(an)*s.r);s.m.visible=burn>0&&t<face+.3;}
+ const flash=Math.max(0,...[saw-.2,C,C+1.3,B.real[1]-.3,ammi-.15,end].map(x=>t>=x&&t<x+.35?(1-(t-x)/.35)*(Math.sin((t-x)*55)>-.3?1:.15):0));
+ X.bolt.intensity=flash*2;
+ const dread=sm(.5,C);for(const[l,i,c]of X.lamps){const fl=(.12+.4*storm)*Math.sin(t*37+l.position.x*9)*Math.sin(t*13);const out=t>nah+1.4&&t<C&&Math.sin(t*23)>.2?.25:1;l.intensity=Math.max(.05,i*(1+fl)*(1-.35*storm)*out);l.color.copy(c).lerp(new THREE.Color('#57ff9a'),.38*storm);}
+ X.hemi.intensity=.75-.2*dread;
+ X.glow.position.set(ax+.15,.5,az+.6);X.glow.intensity=2.4*storm*(.8+.2*Math.sin(t*9))*(1-.4*sm(face,face+1));
+ const nh=nag.head.getWorldPosition(V());X.face.position.copy(nh).addScaledVector(dirv,.45).add(V(.1,-.2,0));X.face.intensity=.35*rear;
+ // ---- camera
+ const mh=me.wp('Head'),nhi=nh.clone().add(V(0,.06,0)),ah=ab.wp('Head'),feet=V(ax,.09,az);
+ const mf=me.dir(0,0,1),ms=me.dir(1,0,0),af=ab.dir(0,0,1),as=ab.dir(1,0,0),nf=dirv,ns=V(nf.z,0,-nf.x);
+ const rel=(o,f,sd,d,x,y)=>o.clone().addScaledVector(f,d).addScaledVector(sd,x).add(V(0,y,0));
+ mh.y+=.05;const pov=mh.clone().addScaledVector(mf,.2);const S_=[];const shot=(t0,fn)=>S_.push([t0,fn]);
+ // u 0..1 through the shot, e = eased, c = crash zoom
+ shot(0,(u,e)=>{const k=THREE.MathUtils.smoothstep(u,.45,.95);return{pos:rel(feet,af,as,.05,-.85-.75*k,.04+.9*k),at:rel(feet,af,as,-.03,0,.02).lerp(ah.clone().add(V(0,-.2,0)),k),fov:30+8*k,roll:.1-.06*k,hand:1};});
+ shot(q+.7,(u,e)=>({pos:rel(mh,mf,ms,.62-.12*e,.1,-.04),at:rel(mh,mf,ms,0,0,-.01),fov:30-6*e,roll:-.05,hand:1.6}));                             // her face
+ shot(q+2.6,(u,e,c)=>({pos:rel(mh,mf,ms,.36,-.03,.0),at:rel(mh,mf,ms,0,0,.005),fov:26-9*c,roll:.08,hand:2}));                                     // eyes
+ shot(B.q[1]-2.2,(u,e)=>({pos:rel(mh,mf,ms,-.75,-.38,.18),at:ah,fov:32-3*e,roll:-.1,hand:1.6}));                                                  // over her shoulder
+ shot(saw-.25,(u,e,c)=>({pos:rel(ah,af,as,.75-.2*c,.0,-.32),at:rel(ah,af,as,0,0,.03),fov:30,roll:.2*e,hand:1}));                                 // low, his smile
+ shot(wait,(u,e)=>({pos:V(lerp(.2,.9,e),.3,lerp(3.9,3.5,e)),at:V(.45,.9,1.9),fov:44,roll:.06,hand:1}));                                          // two of them
+ shot(wait+2.7,(u,e)=>({pos:rel(ah,af,as,.55-.14*e,.03,.02),at:rel(ah,af,as,0,0,.04),fov:25,roll:-.12,hand:1.4,shake:.3*e}));                  // close: eyes open wide
+ shot(no-.2,(u,e)=>({pos:rel(mh,mf,ms,.85-.3*e,-.28,.05),at:rel(mh,mf,ms,0,0,-.08),fov:32,roll:.1,hand:2.4}));                                    // her NO
+ shot(nah-.15,(u,e,c)=>({pos:rel(ah,af,as,.5-.12*c,.05,.04),at:rel(ah,af,as,0,0,.06),fov:24,roll:0,hand:.6}));
+ shot(nah+1.25,(u,e)=>({pos:rel(mh,mf,ms,.3,.02,.0),at:rel(mh,mf,ms,0,0,0),fov:22-3*e,roll:-.14,hand:2.5}));
+ shot(C-.15,(u,e)=>{const an=1.15-1.5*e;return{pos:V(ax+Math.sin(an)*2.3,.45+.5*e,az+Math.cos(an)*2.3),at:V(ax,1.0,az),fov:44,roll:.22-.4*e,hand:1.5,shake:.9*(1-u)};}); // circling the change
+ shot(C+.75,(u,e)=>({pos:V(mx-.35,1.75,mz+.55),at:V(mx-.12,.25,mz),fov:44-6*e,roll:-.2+.1*e,hand:2,shake:.4*(1-u)}));                       // from above: she falls
+ shot(C+1.7,(u,e)=>({pos:pov,at:nhi.clone().add(V(0,-.45+.4*e,0)),fov:52,roll:.1,hand:2.2}));                                       // her eyes: it rises
+ shot(face-.1,(u,e)=>({pos:rel(nhi,nf,ns,1.25-.35*e,.22,-.5),at:rel(nhi,nf,ns,0,0,-.06),fov:36,roll:-.16,hand:1.3}));                              // low monster
+ shot(face+1.8,(u,e)=>({pos:rel(mh,mf,ms,.6-.1*e,.14,.12),at:rel(mh,mf,ms,0,0,-.05),fov:32,roll:.09,hand:2.6}));
+ shot(real-.1,(u,e,c)=>({pos:rel(nhi,nf,ns,1.0-.3*e,-.2,.0),at:rel(nhi,nf,ns,0,0,0),fov:34-8*c,roll:.14,hand:1.4}));
+ shot(B.real[1]-2.4,(u,e)=>({pos:pov,at:nhi.clone(),fov:40-8*e,roll:-.18+.3*e,hand:2.6,shake:.35}));                                // laughing, seen from her
+ shot(B.real[1]-.4,(u,e)=>({pos:pov,at:nhi.clone(),fov:44-10*e,roll:.25,hand:2,shake:1.0*(1-u)}));                                   // lunge
+ shot(ammi,(u,e)=>({pos:rel(mh,mf,ms,.8-.2*e,-.34,.1),at:rel(mh,mf,ms,0,0,-.08),fov:32,roll:.12-.2*e,hand:2.8}));                                       // AMMI
+ shot(ammi+1.9,(u,e)=>({pos:V(mx-.1,2.35,mz+.6),at:V(mx-.55,.15,mz-.1),fov:50-6*e,roll:.3*e-.15,hand:1}));                                         // ceiling: no one comes
+ shot(mom-.15,(u,e)=>({pos:pov,at:nhi.clone(),fov:42-12*e,roll:.05,hand:1.5}));                                    // she creeps at us
+ shot(mom+3.1,(u,e)=>({pos:rel(mh,mf,ms,.48-.08*e,-.12,.02),at:rel(mh,mf,ms,0,0,-.02),fov:28,roll:-.1,hand:2.2}));
+ shot(beg,(u,e)=>({pos:V(lerp(1.2,1.7,e),.28,3.55),at:V(1.3,.55,2.1),fov:42,roll:-.08,hand:1.6}));
+ shot(beg+2.4,(u,e)=>({pos:rel(nhi,nf,ns,.85-.3*e,.12,.02),at:rel(nhi,nf,ns,0,0,-.01),fov:30,roll:.2*e,hand:1}));
+ shot(mine-.35,(u,e,c)=>({pos:rel(nhi,nf,ns,.82,.1,.1),at:rel(nhi,nf,ns,0,0,-.02),fov:30-9*c,roll:-.08,hand:.5}));
+ shot(end-.05,(u,e)=>({pos:rel(mh,mf,ms,.6-.14*e,.03,-.03),at:rel(mh,mf,ms,0,0,-.045),fov:30,roll:.3*e,hand:4,shake:1}));
+ let i=S_.length-1;while(i&&t<S_[i][0])i--;const t0=S_[i][0],D=(S_[i+1]?.[0]??data.dur)-t0,u=clamp((t-t0)/D,0,1),e=u*u*(3-2*u),c=1-Math.pow(1-clamp((t-t0)/.3,0,1),3);
+ const s=S_[i][1](u,e,c),H=s.hand,cp=s.pos.clone(),ca=s.at.clone(),dist=cp.distanceTo(ca);
+ cp.x=clamp(cp.x,-2.5,2.6);cp.y=clamp(cp.y,.08,2.75);cp.z=clamp(cp.z,.15,4.6);
+ cp.x+=noise(1,.13)*.006*H*dist;cp.y+=noise(9,.16)*.006*H*dist;ca.x+=noise(4,.11)*.004*H*dist;ca.y+=noise(6,.14)*.004*H*dist;
+ const sh=Math.max(s.shake||0,flash*.5);cp.x+=sh*.022*dist*Math.sin(t*71);cp.y+=sh*.022*dist*Math.cos(t*83);
+ cam.fov=s.fov;cam.updateProjectionMatrix();cam.position.copy(cp);cam.up.set(Math.sin(s.roll),Math.cos(s.roll),0);cam.lookAt(ca);
+ // soft light on whichever face the camera is near
+ X.fill.position.copy(cp).add(V(0,.12,0));X.fill.intensity=cp.distanceTo(mh)<1.1?.22:0;
+ const fade=sm(data.dur-.75,data.dur-.45);r.toneMappingExposure=(2.1+flash*.7)*(1-fade)*sm(0,.5);
  r.render(S,cam);return true;};
 
 window.xcheck=async t=>{await window.xstep(t);const v=X.nag.verts(1),boxes=[];
@@ -341,3 +450,4 @@ window.xpick=async(t,x,y)=>{await window.xstep(t);const ray=new THREE.Raycaster(
  const lows={};X.nag.group.traverse(m=>{if(!m.isSkinnedMesh||lows.done)return;lows.done=1;const P=m.geometry.attributes.position,si=m.geometry.attributes.skinIndex,sw=m.geometry.attributes.skinWeight;
   for(let i=0;i<P.count;i++){let b=0,w=-1;for(let c=0;c<4;c++)if(sw.getComponent(i,c)>w){w=sw.getComponent(i,c);b=si.getComponent(i,c);}const v=new THREE.Vector3().fromBufferAttribute(P,i);m.applyBoneTransform(i,v);v.applyMatrix4(m.matrixWorld);const n=m.skeleton.bones[b].name;lows[n]=Math.min(lows[n]??9,+v.y.toFixed(2));}});
  return{lows,hits:ray.intersectObjects(S.children,true).filter(h=>!h.object.isSprite).slice(0,4).map(h=>[h.object.geometry.type,h.object.isSkinnedMesh,+h.distance.toFixed(2),h.object.material.color?.getHexString(),h.object.geometry.parameters&&JSON.stringify(h.object.geometry.parameters).slice(0,90)])};};
+window.xnear=async t=>{await window.xstep(t);const v=X.nag.verts(1),g=solid(X.me),h={};let min=9,n=0;for(const p of v){const d=g.closestPointToPoint(p,h).distance;if(d<min)min=d;if(d<.02)n++;}return{t,min:+min.toFixed(3),n};};

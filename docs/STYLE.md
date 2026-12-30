@@ -109,6 +109,11 @@ Blink and mouth movement work on these faces.
    reference zip (push, hand-held, shake, tilt), 10% our own ideas (finger counting, door-gap view).
 8. **Look at every frame** before sending. A caption must not promise something the picture does not show.
 9. **Mistakes the owner points out are not repeated.** Add each new one to this list.
+10. **Emotion in every scene (owner, 2026-12-30).** A scared person looks, sounds and moves scared: brows, wide eyes,
+    mouth, tears, trembling, breathing, hands to mouth, stepping back, falling. A question is asked like a question.
+    Nobody stands still with a calm face. (How: ARKit face shapes = morph 14+n on Rocketbox heads; see `window.xstep`.)
+11. **Camera must frighten (owner, 2026-12-30).** Not only a slow zoom: cuts every 1 to 3 s, extreme close-ups, low and
+    top angles, first-person view, over the shoulder, circling, crash zoom, strong hand-held shake, tilted frame.
 
 Mistakes already made and how they were fixed:
 - Shawl front left open, sleeve drawn over it -> shawl closed, cut only where the forearm comes out.

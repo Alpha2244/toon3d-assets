@@ -78,11 +78,11 @@ export async function loadNaag(b64){seed=9;const bytes=Uint8Array.from(atob(b64)
  return {group,head,size:k,
   place(x,z,yaw){group.scale.setScalar(k);group.rotation.y=yaw-Math.atan2(fwd.x,fwd.z);group.position.set(x,-minY*k,z);},
   // rear 0..1 = crawling to standing like a naag; reach 0..1 = arms thrown at the viewer
-  pose(t,rear,reach,look,talk,calm=0){bones.forEach((b,i)=>b.quaternion.copy(rest[i]));mixer.setTime(((t+(32.6+.12*Math.sin(t*3)-t)*calm)*.55)%gltf.animations[0].duration);group.updateMatrixWorld(true);
+  pose(t,rear,reach,look,talk,calm=0,laugh=0){bones.forEach((b,i)=>b.quaternion.copy(rest[i]));mixer.setTime(((t+(32.6+.12*Math.sin(t*3)-t)*calm)*.55)%gltf.animations[0].duration);group.updateMatrixWorld(true);
    const q=group.getWorldQuaternion(Q()),sd=side.clone().applyQuaternion(q),f=fwd.clone().applyQuaternion(q);
    const s=V().crossVectors(up,f).normalize();
    for(const n of['Spine_','Spine1_','Spine2_'])turn(n,s,-.3*rear+.025*Math.sin(t*2+n.length));
-   turn('Neck_',s,.3*rear);turn('Head_05',s,.45*rear-talk*.16);turn('Head_05',up,Math.sin(t*1.1)*.16*(1-calm)+look);turn('Head_05',f,Math.sin(t*.8)*.2*(1-calm));openMouth(talk);
+   turn('Neck_',s,.3*rear);turn('Head_05',s,.45*rear-talk*.16+laugh*.35);for(const n of['Spine1_','Spine2_'])turn(n,s,laugh*.09*Math.sin(t*19));turn('Head_05',up,Math.sin(t*1.1)*.16*(1-calm)+look);turn('Head_05',f,Math.sin(t*.8)*.2*(1-calm));openMouth(talk);
    for(const[S,sg]of[['Left',1],['Right',-1]]){const out=wp(bone(S+'Arm_')).sub(wp(bone('Spine2_')));out.y=0;out.addScaledVector(f,-out.dot(f)).normalize();
     if(rear>0){const w=Math.sin(t*3+sg)*.15;aim(S+'Arm_',S+'ForeArm_',V().copy(out).addScaledVector(f,.25+reach).addScaledVector(up,-.55+w+reach*.3));aim(S+'ForeArm_',S+'Hand_',f.clone().addScaledVector(up,.25+w).addScaledVector(out,.25-reach*.4));}}
    group.updateMatrixWorld(true);combHair(t);},
