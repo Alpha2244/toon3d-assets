@@ -127,3 +127,15 @@ Mistakes already made and how they were fixed:
 - Objects that return: Rabia's bangles, Ali's wooden horse, the door latch, the bite mark on Ami's palm.
 - Warm light = home, blue = danger. Cuts about every 2 s in the first minute, longer holds later.
 - One long silence only, before the biggest scare. End on the idea it began with.
+
+## STRICT RULES for sound (every scene, every time)
+
+1. Build sound from silence, one layer at a time: voice, then effects, ambience, horror music. Each layer is saved in `out/stems/` so one can be fixed alone.
+2. Never slow a voice down. The video follows the voice: where a shot is longer than the line, the video plays faster there.
+3. A voice may be sped up only a little (at most 1.1). If words get unclear, set `"max_speed": 1.0` on that line.
+4. No empty air: silence inside a line is at most 0.18 s, between lines about 0.12 s.
+5. One clean voice per character. No stacked copies, no distortion.
+6. Real emotion: say it in the line's `style` (crying, whispering, roaring). Do not ask for slow speech or long pauses.
+7. Horror music must be clearly heard in every scene, dipping only a little under speech.
+8. Every visible action has its sound (steps, cloth, fall, door), listed on its line in `voices.json` under `sfx`.
+9. Check the words of every new voice with speech-to-text before sending the video.

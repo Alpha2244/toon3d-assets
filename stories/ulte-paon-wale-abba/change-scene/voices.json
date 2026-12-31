@@ -7,8 +7,8 @@
  "design_duration": 49.94,
  "lead_in": 0.6,
  "tail": 0.7,
- "max_pause": 0.14,
- "max_speed": 1.35,
+ "max_pause": 0.18,
+ "max_speed": 1.1,
  "layers": {
   "voice": 1.0,
   "sfx": 1.0,
@@ -152,7 +152,8 @@
     14.32,
     17.41
    ],
-   "gap": 0.12
+   "gap": 0.12,
+   "max_speed": 1.0
   },
   {
    "key": "nah",
@@ -282,7 +283,8 @@
     32.22,
     35.24
    ],
-   "gap": 0.12
+   "gap": 0.12,
+   "max_speed": 1.0
   },
   {
    "key": "mom",

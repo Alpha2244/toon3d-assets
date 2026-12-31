@@ -89,9 +89,9 @@ def tighten(y, max_pause):
     if not len(rms):
         return y
     loud = rms > max(.006, np.percentile(rms, 95) * .06)
-    keep = loud.copy()                          # plus 60 ms around speech, so soft word endings survive
+    keep = loud.copy()                          # plus 60 ms before and 120 ms after, so soft word endings survive
     for i in np.where(loud)[0]:
-        keep[max(0, i - 3): i + 4] = True
+        keep[max(0, i - 3): i + 7] = True
     runs, i = [], 0
     while i < len(keep):
         if keep[i]:
@@ -180,7 +180,7 @@ def main():
             y = tighten(decode(f.read_bytes(), FX[who['fx']]), cfg['max_pause'])
             words = len([w for w in text.split() if not w.startswith('<')])
             want = max(.7, words / who['words_per_second'])
-            speed = float(np.clip(len(y) / SR / want, 1.0, cfg['max_speed']))   # only ever faster
+            speed = float(np.clip(len(y) / SR / want, 1.0, line.get('max_speed', cfg['max_speed'])))   # only ever faster
             if speed > 1.02:
                 y = decode(wav_bytes(y), f'atempo={speed:.3f}')
             speaking = y[np.abs(y) > .02]

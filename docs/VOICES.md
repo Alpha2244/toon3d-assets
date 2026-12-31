@@ -34,3 +34,13 @@ To hear one line again differently, change its `style` or delete its file in `vo
 `voices.json` + `tools/gemini_voices.py <scene>` give `out/timeline.json` (beat times and mouth movement per
 speaker), `out/mix.m4a` and `out/subs.ass`. `tools/render.sh` is set up for the change scene: it expects the beat
 keys `q saw wait no nah turn face real ammi mom beg mine end`, which `window.xstep` in `story.js` acts to.
+
+## How the sound and timing work (reuse this for every scene)
+
+All settings are in the scene's `voices.json`; `tools/gemini_voices.py <scene>` does the rest.
+
+- `lines[].design`: the start and end of this moment in the animation as it was made. The new voice length replaces it, and `timeline.json` `warp` speeds the video up or down to match.
+- `lines[].sfx`: `[sound, when, loudness]` for things seen on screen (`when` uses the animation timing, e.g. `"turn+1.0"`).
+- `cues.sfx / ambience / music`: scene sounds, timed to the lines (e.g. `"face"`, `"no.end"`).
+- `layers`: loudness of each layer; 0 turns it off.
+- Saved voices are reused. Changing a line's text or style makes a new one on the next run.
