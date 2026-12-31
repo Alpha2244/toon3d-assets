@@ -194,10 +194,12 @@ def main():
            'MarginR, MarginV, Encoding',
            'Style: D,DejaVu Sans,34,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,3,1,2,80,80,38,1',
            '[Events]', 'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text']
-    for l in lines:
+    for i, l in enumerate(lines):
         if l['sub']:
+            later = [x['t0'] for x in lines[i + 1:] if x['sub']]
+            end = min([l['speech_end'] + .5] + later[:1])      # one subtitle at a time
             ass.append('Dialogue: 0,%s,%s,D,,0,0,0,,{\\c%s}%s: {\\c&H00FFFFFF}%s'
-                       % (stamp(l['t0']), stamp(l['speech_end'] + .5), colour[l['who']], l['name'], l['sub']))
+                       % (stamp(l['t0']), stamp(end), colour[l['who']], l['name'], l['sub']))
     (out / 'subs.ass').write_text('\n'.join(ass) + '\n', encoding='utf-8')
     print(f'done: {total} s, {asked} requests to Gemini', flush=True)
 

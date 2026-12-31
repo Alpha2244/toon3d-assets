@@ -360,14 +360,14 @@ window.xstep=async(t)=>{const{data,me,ab,nag,uni,cam}=X,B=data.beats,C=data.chan
  }
  // face: ARKit shape n is morph 14+n. brows 15-19, squint 33-34, wide 35-36, jaw 39, frown 44-45, stretch 60-61
  const w={},ak=(n,v)=>{w[14+n]=clamp((w[14+n]||0)+v,0,1);};const both=(n,v)=>{ak(n,v);ak(n+1,v);};
- ak(3,.9*fear);both(4,.5*fear);both(21,fear*(1-.6*cry*(t<C?1:0)));both(46,.55*panic+.25*fear);both(34,.25*fear);
+ ak(3,.9*fear);both(4,.5*fear);both(21,fear*(1-.6*cry*(t<C?1:0)));both(46,.8*panic+.25*fear);both(34,.25*fear);
  if(lookDown>0){both(11,.8*lookDown);}                                   // eyes drop to his feet
- both(30,.8*cry);ak(42,.6*cry);both(19,.2*cry);both(7,.25*cry);both(48,.4*panic);both(50,.25*panic);
- const talk=say('M');ak(25,.12*fear+.75*talk+.35*panic*(1-sm(face+2,face+3))+.1*Math.max(0,Math.sin(t*6))*fear);if(talk>.1)w[10]=talk*.6;
+ both(30,.8*cry*(1-.65*panic));ak(42,.6*cry);both(19,.2*cry);both(7,.25*cry);both(48,.4*panic);both(50,.25*panic);
+ const talk=say('M');ak(25,.12*fear+panic*(.24+.08*Math.sin(t*7))+.75*talk+.35*panic*(1-sm(face+2,face+3))+.1*Math.max(0,Math.sin(t*6))*fear);if(talk>.1)w[10]=talk*.6;
  const blink=((t%2.6)<.12&&t<C)?1:0,squeeze=Math.max(sm(C+.6,C+.8)*(1-sm(C+1.5,C+1.8)),0,cry*((t%3.7)<.18?.8:0));
  both(9,Math.max(blink,squeeze));if(squeeze>.5){both(19,.8);both(7,.7);}
  me.face(w);
- X.tears.forEach(({d,path},i)=>{const s=wait+2.6+i*1.1;d.visible=t>s&&path.length>2;if(!d.visible)return;const u=clamp(((t-s)*.45)%1.6,0,1)*(path.length-1),a=Math.floor(u),b=Math.min(a+1,path.length-1);d.position.lerpVectors(path[a],path[b],u-a);});
+ X.tears.forEach(({d,path},i)=>{const s=wait+2.6+i*1.1;d.visible=false;if(!d.visible)return;const u=clamp(((t-s)*.45)%1.6,0,1)*(path.length-1),a=Math.floor(u),b=Math.min(a+1,path.length-1);d.position.lerpVectors(path[a],path[b],u-a);});
  // ---- Abba: too calm, a smile that grows, then breaks
  ab.put(ax,az,Math.atan2(mx-ax,mz-az)*(t<C?1:0)+1.2*(t<C?0:1));X.wrap.position.set(adx,0,adz);
  const yk=ab.yaw-1.0;X.wrap.rotation.y=yk;X.wrap.position.set(ax-(-.35*Math.cos(yk)+1.6*Math.sin(yk)),0,az-(.35*Math.sin(yk)+1.6*Math.cos(yk)));
@@ -433,10 +433,13 @@ window.xstep=async(t)=>{const{data,me,ab,nag,uni,cam}=X,B=data.beats,C=data.chan
  shot(end-.05,(u,e)=>({pos:rel(mh,mf,ms,.6-.14*e,.03,-.03),at:rel(mh,mf,ms,0,0,-.045),fov:30,roll:.3*e,hand:4,shake:1}));
  S_.sort((x,y)=>x[0]-y[0]);let i=S_.length-1;while(i&&t<S_[i][0])i--;const t0=S_[i][0],D=(S_[i+1]?.[0]??data.dur)-t0,u=clamp((t-t0)/D,0,1),e=u*u*(3-2*u),c=1-Math.pow(1-clamp((t-t0)/.3,0,1),3);
  const s=S_[i][1](u,e,c),H=s.hand,cp=s.pos.clone(),ca=s.at.clone(),dist=cp.distanceTo(ca);
+ // a long line must not sit on one angle: every ~2.7 s punch in, then swing wide
+ const parts=Math.ceil(D/3.2),part=Math.min(parts-1,Math.floor((t-t0)/(D/parts)));let zoom=1;
+ if(part){const swing=part%2?.22:-.3;zoom=part%2?.76:1.12;s.roll=-s.roll*1.2;const off=cp.clone().sub(ca).applyAxisAngle(Y,swing);cp.copy(ca).add(off);}
  cp.x=clamp(cp.x,-2.5,2.6);cp.y=clamp(cp.y,.08,2.75);cp.z=clamp(cp.z,.15,4.6);
  cp.x+=noise(1,.13)*.006*H*dist;cp.y+=noise(9,.16)*.006*H*dist;ca.x+=noise(4,.11)*.004*H*dist;ca.y+=noise(6,.14)*.004*H*dist;
  const sh=Math.max(s.shake||0,flash*.5);cp.x+=sh*.022*dist*Math.sin(t*71);cp.y+=sh*.022*dist*Math.cos(t*83);
- cam.fov=s.fov;cam.updateProjectionMatrix();cam.position.copy(cp);cam.up.set(Math.sin(s.roll),Math.cos(s.roll),0);cam.lookAt(ca);
+ cam.fov=s.fov*zoom;cam.updateProjectionMatrix();cam.position.copy(cp);cam.up.set(Math.sin(s.roll),Math.cos(s.roll),0);cam.lookAt(ca);
  // soft light on whichever face the camera is near
  X.fill.position.copy(cp).add(V(0,.12,0));X.fill.intensity=cp.distanceTo(mh)<1.1?.22:0;
  const fade=sm(data.dur-.75,data.dur-.45);r.toneMappingExposure=(2.1+flash*.7)*(1-fade)*sm(0,.5);
