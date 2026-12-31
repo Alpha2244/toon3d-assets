@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Render location pictures.  Usage: tools/locations.sh <storyboard folder> la1 la2 ...
+set -euo pipefail
+root=$(cd "$(dirname "$0")/.." && pwd); src=$(cd "$1" && pwd); shift
+build="$root/build/loc"; rm -rf "$build"; mkdir -p "$build"
+cp "$src/shawl.js" "$src/camera.js" "$src/naag.js" "$src/locshoot.mjs" "$build/"
+cat "$src/story.js" "$src/locations.js" > "$build/story.js"
+"$root/node_modules/.bin/esbuild" "$build/story.js" --bundle --outfile="$build/story.out.js" --log-level=warning
+cd "$build" && node locshoot.mjs "$@"
