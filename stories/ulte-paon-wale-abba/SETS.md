@@ -15,3 +15,7 @@ Script: `episode-1-v2.txt`. The change scene is the teaser at the start.
 
 Set 1 location pictures: `sets/set-1/` (A lane, B courtyard, C fields). Code: `storyboard/locations.js`,
 render with `tools/locations.sh stories/ulte-paon-wale-abba/storyboard la1 la2 lb1 lb2 lc1 lc2`.
+
+Detail pass (`storyboard/detail.js`): painted sky, glow, colour grade, wet ground, pebbles, grass, straw, mist,
+thatch, wires, village things. Repo models used (CC BY, put credits in the video description):
+slum village by 00amza (far skyline), market stall by Uğur Yakışık, wooden gate by adam127, old bridge by NoodlePoodle.
