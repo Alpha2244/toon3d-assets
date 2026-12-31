@@ -12,7 +12,7 @@ cp "$root/characters-ready/people/"Male_Adult_15.glb "$root/characters-ready/peo
 cp "$root"/assets/unsorted/crawling-mutated-human-*/model.glb "$build/crawler.glb"
 "$root/node_modules/.bin/esbuild" "$build/story.js" --bundle --outfile="$build/story.out.js" --log-level=warning
 cd "$build"
-total=$(node -e "console.log(Math.floor(require('./timeline.json').dur*15))")
+total=$(node -e "console.log(Math.floor(require('./timeline.json').out_dur*15))")
 node xf.mjs "${2:-0}" "${3:-$total}"
 if [ -z "${2:-}" ]; then
   ffmpeg -y -v error -framerate 15 -i xfr/%04d.jpg -i "$scene/out/mix.m4a" -vf ass=subs.ass \

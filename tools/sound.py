@@ -125,4 +125,53 @@ def make(kind, d=None):
         shape = sum(g * np.exp(-((hz - c) / w) ** 2) for c, w, g in ((1050, 220, 1), (1500, 260, .8), (3100, 450, .55)))
         y = np.fft.irfft(spec * shape, len(src))
         return echo(fade(y / np.abs(y).max() * .7, .05, .25), .045, .3, 3)
+    if kind == 'step':
+        y = noise(.22, 60, 900) * np.exp(-T(.22) * 26) + hit(110, .22, 30) * .8
+        return fade(y * .5, .002, .03)
+    if kind == 'thud':
+        return fade(echo(hit(70, .5, 11) + noise(.5, 40, 600) * np.exp(-T(.5) * 14), .06, .3, 3) * .8, .002, .1)
+    if kind == 'cloth':
+        u = T(.6) / .6
+        return noise(.6, 1200, 6000) * np.sin(np.pi * u) ** 2 * (.6 + .4 * np.sin(2 * np.pi * 9 * u)) * .22
+    if kind == 'whoosh':
+        u = T(.7) / .7
+        return (noise(.7, 200, 1500) * (1 - u) + noise(.7, 1500, 8000) * u) * np.sin(np.pi * u ** 1.6) * .6
     raise ValueError('unknown sound ' + kind)
+
+
+def score(d, change):
+    """Horror music: low dissonant drone and high trembling strings that grow; after `change` seconds, drums and brass."""
+    t = T(d)
+
+    def saw(f, depth=.004, rate=5.0, ph=0.0):
+        return 2 * ((np.cumsum(f * (1 + depth * np.sin(2 * np.pi * rate * t + ph))) / SR) % 1) - 1
+
+    def soft(y, hz):
+        sp = np.fft.rfft(y)
+        sp *= 1 / (1 + (np.fft.rfftfreq(len(y), 1 / SR) / hz) ** 4)
+        return np.fft.irfft(sp, len(y))
+
+    rise = np.interp(t, [0, max(.1, change - .2), change + .3, d], [.35, .85, 1.0, 1.0])
+    low = soft(saw(55.0) + saw(58.27, ph=1) + saw(110.0, ph=2) * .5, 420) * (.8 + .2 * np.sin(2 * np.pi * .23 * t))
+    high = soft(saw(880.0, .006, 6, 0) + saw(932.3, .006, 5.4, 2) + saw(1318.5, .008, 6.6, 4) * .6, 4200)
+    high *= (.65 + .35 * np.sin(2 * np.pi * 8.5 * t)) * np.interp(t, [0, 2, change, d], [0, .25, .8, .55])
+    choir = sum(np.sin(2 * np.pi * np.cumsum(f * (1 + .006 * np.sin(2 * np.pi * 4.7 * t + i))) / SR)
+                for i, f in enumerate((220.0, 233.1, 311.1, 329.6))) * (.5 + .5 * np.sin(2 * np.pi * .11 * t - 1.5))
+    y = (low * .30 + high * .085 + choir * .045) * rise
+    beat = 60 / 112
+    drum = fade(hit(95, .45, 9) + noise(.45, 80, 1200) * np.exp(-T(.45) * 22) * .5, .002, .05)
+    brass = fade(soft(sum(2 * ((T(2.0) * f) % 1) - 1 for f in (41.2, 43.65, 82.4)), 900) * np.exp(-T(2.0) * 1.2), .03, .4)
+
+    def put(b, at, g):
+        s = int(at * SR)
+        if 0 <= s < len(y):
+            y[s:s + len(b)] += b[:len(y) - s] * g
+
+    k, at = 0, change + .4
+    while at < d - .5:
+        put(drum, at, .85 if k % 4 == 0 else .4)
+        if k % 8 == 0:
+            put(brass, at, .35)
+        k, at = k + 1, at + beat
+    put(brass, change, .6)
+    return fade(y, 1.0, .6)

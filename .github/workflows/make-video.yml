@@ -51,7 +51,8 @@ jobs:
         run: |
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
-          for f in "$SCENE"/voices/*.wav "$SCENE"/out/{mix.m4a,timeline.json,subs.ass}; do if [ -f "$f" ]; then git add -f -- "$f"; fi; done
+          if [ -d "$SCENE/voices" ]; then git add -A -f -- "$SCENE/voices"; fi
+          for f in "$SCENE"/out/stems/*.m4a "$SCENE"/out/{mix.m4a,timeline.json,subs.ass}; do if [ -f "$f" ]; then git add -f -- "$f"; fi; done
           git diff --cached --quiet || { git commit -qm "Gemini voices for $SCENE" && git pull -q --rebase --autostash && git push -q; }
       - name: Render video
         if: inputs.video
