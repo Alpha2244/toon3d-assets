@@ -7,14 +7,14 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: D,DejaVu Sans,34,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,3,1,2,80,80,38,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:01.60,0:00:06.32,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}A... Abba...?  Aap ke paon...\Nulte kyun hain?!
-Dialogue: 0,0:00:09.20,0:00:14.14,D,,0,0,0,,{\c&H0070D0FF}Abba: {\c&H00FFFFFF}Dekh liye?... Beti.
-Dialogue: 0,0:00:14.14,0:00:22.82,D,,0,0,0,,{\c&H0070D0FF}Abba: {\c&H00FFFFFF}Do mahine tu ne abba ka intezar kiya.\NDarwaza bhi... khud khola.
-Dialogue: 0,0:00:22.82,0:00:27.62,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Nahi... NAHI!\NAap mere abba nahi hain!
-Dialogue: 0,0:00:28.62,0:00:32.97,D,,0,0,0,,{\c&H0070D0FF}Abba: {\c&H00FFFFFF}Nahi.
-Dialogue: 0,0:00:36.67,0:00:44.33,D,,0,0,0,,{\c&H006BFF9D}Churail: {\c&H00FFFFFF}Tere abba ka chehra...\Nbas udhaar liya tha.
-Dialogue: 0,0:00:44.33,0:00:49.63,D,,0,0,0,,{\c&H006BFF9D}Churail: {\c&H00FFFFFF}Ab mera asli chehra dekh!
-Dialogue: 0,0:00:49.63,0:00:52.95,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}AMMI!... Ammi mujhe bachao!
-Dialogue: 0,0:00:53.93,0:01:05.93,D,,0,0,0,,{\c&H006BFF9D}Churail: {\c&H00FFFFFF}Bula apni maa ko. Aur pooch us se...\Nus ki hatheli par daant kis ke hain.
-Dialogue: 0,0:01:05.93,0:01:11.03,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Nahi... mere paas mat aao...\NKhuda ke liye...
-Dialogue: 0,0:01:12.13,0:01:14.79,D,,0,0,0,,{\c&H006BFF9D}Churail: {\c&H00FFFFFF}Mere.
+Dialogue: 0,0:00:00.60,0:00:03.50,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}A... Abba... aap ke paon ulte kyun hain?!
+Dialogue: 0,0:00:03.50,0:00:04.88,D,,0,0,0,,{\c&H0070D0FF}Abba: {\c&H00FFFFFF}Dekh liye, beti?
+Dialogue: 0,0:00:04.88,0:00:09.78,D,,0,0,0,,{\c&H0070D0FF}Abba: {\c&H00FFFFFF}Do mahine tu ne abba ka intezar kiya.\NDarwaza bhi... khud khola.
+Dialogue: 0,0:00:09.78,0:00:12.49,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Nahi, nahi!\NAap mere abba nahi hain!
+Dialogue: 0,0:00:12.49,0:00:15.02,D,,0,0,0,,{\c&H0070D0FF}Abba: {\c&H00FFFFFF}Nahi.
+Dialogue: 0,0:00:17.34,0:00:20.95,D,,0,0,0,,{\c&H006BFF9D}Churail: {\c&H00FFFFFF}Tere abba ka chehra,\Nbas udhaar liya tha.
+Dialogue: 0,0:00:20.95,0:00:24.26,D,,0,0,0,,{\c&H006BFF9D}Churail: {\c&H00FFFFFF}Ab mera asli chehra dekh!
+Dialogue: 0,0:00:24.26,0:00:26.01,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}AMMI!... Ammi mujhe bachao!
+Dialogue: 0,0:00:26.01,0:00:32.69,D,,0,0,0,,{\c&H006BFF9D}Churail: {\c&H00FFFFFF}Bula apni maa ko. Aur pooch us se...\Nus ki hatheli par daant kis ke hain.
+Dialogue: 0,0:00:32.69,0:00:35.47,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Nahi, nahi... mere paas mat aao,\NKhuda ke liye!
+Dialogue: 0,0:00:35.47,0:00:36.45,D,,0,0,0,,{\c&H006BFF9D}Churail: {\c&H00FFFFFF}Mere.
