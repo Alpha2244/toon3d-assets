@@ -6,7 +6,7 @@ Script: `episode-1-v2.txt`. The change scene is the teaser at the start.
 | Set | Script scenes | What happens | Status |
 |---|---|---|---|
 | Teaser | change scene | Abba turns into the churail | done, approved |
-| 1 | 1 "دو بار", 2 "چوڑیاں" | the rule of two calls; Rabia's bangles and the footprints | choosing location |
+| 1 | 1 "دو بار", 2 "چوڑیاں" | the rule of two calls; Rabia's bangles and the footprints | location A chosen; storyboard `sets/set-1/board-page-*.png` waiting for owner |
 | 2 | 3 "وعدہ" | Ami locks the door; the mark on her palm | |
 | 3 | 4 "پہلی پکار" | first call, Ami's hand on Ali's mouth, scratch | |
 | 4 | 5 "تین آوازیں", 6 "پاؤں" | Abba comes in; the backward feet | |
@@ -19,3 +19,7 @@ render with `tools/locations.sh stories/ulte-paon-wale-abba/storyboard la1 la2 l
 Detail pass (`storyboard/detail.js`): painted sky, glow, colour grade, wet ground, pebbles, grass, straw, mist,
 thatch, wires, village things. Repo models used (CC BY, put credits in the video description):
 slum village by 00amza (far skyline), market stall by Uğur Yakışık, wooden gate by adam127, old bridge by NoodlePoodle.
+
+Set 1 storyboard: `storyboard/room.js` (Rabia's room, carved palang, razai cloth simulation, panels r1 to r7; panel 1 is `la1`).
+Render: `tools/locations.sh stories/ulte-paon-wale-abba/storyboard r1 r2 r3 r4 r5 r6 r7 la1`.
+Lesson: Rocketbox thighs hang on the `Spine` bone, so lean the spine BEFORE posing the legs, or the legs float.
