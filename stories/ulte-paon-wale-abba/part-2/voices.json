@@ -1,0 +1,429 @@
+{
+ "language": "ur",
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts"
+ ],
+ "lead_in": 0.6,
+ "tail": 1.0,
+ "max_pause": 0.18,
+ "max_speed": 1.1,
+ "layers": {
+  "voice": 1.4,
+  "sfx": 1,
+  "ambience": 1,
+  "music": 1
+ },
+ "loudness": {
+  "music": -30,
+  "ambience": -34,
+  "sfx": 0.4,
+  "duck": 0.6,
+  "duck_sfx": 0.55
+ },
+ "speakers": {
+  "Mehar": {
+   "voice": "Gacrux",
+   "mouth": "M",
+   "fx": "narrator",
+   "words_per_second": 2.4,
+   "note": "A woman telling a true horror story about the worst night of her childhood, in natural spoken Urdu. Low, hushed, breathy, close to the microphone, full of dread. Never cheerful, never sweet."
+  },
+  "Abba": {
+   "voice": "Charon",
+   "mouth": "B",
+   "fx": "none",
+   "words_per_second": 2.5,
+   "note": "A loving village father in Pakistan, warm and playful with his children. Natural spoken Urdu."
+  },
+  "Ami": {
+   "voice": "Despina",
+   "mouth": "C",
+   "fx": "none",
+   "words_per_second": 2.5,
+   "note": "A village mother in Pakistan. Natural spoken Urdu, real emotion."
+  },
+  "Ali": {
+   "voice": "Puck",
+   "mouth": "C",
+   "fx": "child",
+   "words_per_second": 2.5,
+   "note": "A small excited boy of five in Pakistan. Natural spoken Urdu, childish and eager."
+  }
+ },
+ "lines": [
+  {
+   "key": "open",
+   "speaker": null,
+   "style": "",
+   "text": "",
+   "subtitle": "",
+   "gap": 0.05,
+   "sfx": [
+    [
+     "payal",
+     "open+0.6",
+     0.2
+    ]
+   ],
+   "seconds": 1.6,
+   "design": [
+    0,
+    1
+   ]
+  },
+  {
+   "key": "n1",
+   "speaker": "Mehar",
+   "style": "Quiet, remembering, with sadness",
+   "text": "پچھلے مہینے، میرے ابا کام کے سلسلے میں شہر گئے تھے۔",
+   "subtitle": "Pichle mahine, mere Abba kaam ke silsile mein shehar gaye the.",
+   "gap": 0.2,
+   "sfx": [],
+   "design": [
+    1,
+    2
+   ]
+  },
+  {
+   "key": "n2",
+   "speaker": "Mehar",
+   "style": "Low and ominous",
+   "text": "وہ آخری دن تھا جب ہمارے گھر میں کسی نے ڈر کے بغیر دروازہ کھولا تھا۔",
+   "subtitle": "Woh aakhri din tha jab hamare ghar mein kisi ne dar ke baghair darwaza khola tha.",
+   "gap": 0.4,
+   "sfx": [
+    [
+     "braam",
+     "n2.end",
+     0.3
+    ]
+   ],
+   "design": [
+    2,
+    3
+   ]
+  },
+  {
+   "key": "b0",
+   "speaker": "Abba",
+   "style": "Cheerful call",
+   "text": "مہر بیٹی، میری پوٹلی لے آ۔",
+   "subtitle": "Mehar beti, meri potli le aa.",
+   "gap": 0.2,
+   "sfx": [],
+   "design": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "bring",
+   "speaker": null,
+   "style": "",
+   "text": "",
+   "subtitle": "",
+   "gap": 0.05,
+   "sfx": [
+    [
+     "step",
+     "bring+0.30",
+     0.5
+    ],
+    [
+     "step",
+     "bring+0.75",
+     0.5
+    ],
+    [
+     "step",
+     "bring+1.20",
+     0.5
+    ],
+    [
+     "step",
+     "bring+1.65",
+     0.5
+    ],
+    [
+     "step",
+     "bring+2.10",
+     0.5
+    ],
+    [
+     "cloth",
+     "bring+2.7",
+     0.9
+    ]
+   ],
+   "seconds": 3.6,
+   "design": [
+    4,
+    5
+   ]
+  },
+  {
+   "key": "a1",
+   "speaker": "Ali",
+   "style": "Excited, pleading",
+   "text": "ابا، مجھے بھی لے چلو! میں آپ کی پوٹلی اٹھاؤں گا۔",
+   "subtitle": "Abba, mujhe bhi le chalo! Main aap ki potli uthaunga.",
+   "gap": 0.2,
+   "sfx": [],
+   "design": [
+    5,
+    6
+   ]
+  },
+  {
+   "key": "b1",
+   "speaker": "Abba",
+   "style": "Laughing, teasing with love",
+   "text": "پوٹلی تو تجھ سے بڑی ہے، شیر۔",
+   "subtitle": "Potli to tujh se badi hai, sher.",
+   "gap": 0.2,
+   "sfx": [],
+   "design": [
+    6,
+    7
+   ]
+  },
+  {
+   "key": "a2",
+   "speaker": "Ali",
+   "style": "Demanding sweetly, counting the wishes",
+   "text": "تو پھر میرے لیے گھوڑا لاؤ۔ لکڑی والا۔ کالی ایال والا۔",
+   "subtitle": "To phir mere liye ghora lao. Lakri wala. Kaali ayaal wala.",
+   "gap": 0.2,
+   "sfx": [],
+   "design": [
+    7,
+    8
+   ]
+  },
+  {
+   "key": "b2",
+   "speaker": "Abba",
+   "style": "Playful, mock respectful",
+   "text": "کالی ایال والا۔ اور کوئی حکم، سرکار؟",
+   "subtitle": "Kaali ayaal wala. Aur koi hukam, sarkar?",
+   "gap": 0.2,
+   "sfx": [],
+   "design": [
+    8,
+    9
+   ]
+  },
+  {
+   "key": "m1",
+   "speaker": "Ami",
+   "style": "Half smiling, half worried",
+   "text": "ان کے حکم چھوڑیے۔ یہ بتائیے، پیسے کب تک بھیجیں گے؟",
+   "subtitle": "In ke hukam chhodiye. Yeh bataiye, paise kab tak bhejenge?",
+   "gap": 0.2,
+   "sfx": [],
+   "design": [
+    9,
+    10
+   ]
+  },
+  {
+   "key": "b3",
+   "speaker": "Abba",
+   "style": "Reassuring and hopeful",
+   "text": "پہلی تنخواہ ملتے ہی۔ اور چھت بھی اس بار پکی کروا دیں گے۔",
+   "subtitle": "Pehli tankhwah milte hi. Aur chhat bhi is baar pakki karwa denge.",
+   "gap": 0.2,
+   "sfx": [],
+   "design": [
+    10,
+    11
+   ]
+  },
+  {
+   "key": "m2",
+   "speaker": "Ami",
+   "style": "Soft, serious, afraid to lose him",
+   "text": "چھت بعد میں۔ آپ خود وقت پر آ جائیے۔",
+   "subtitle": "Chhat baad mein. Aap khud waqt par aa jaiye.",
+   "gap": 0.6,
+   "sfx": [
+    [
+     "braam",
+     "m2.end",
+     0.35
+    ]
+   ],
+   "design": [
+    11,
+    12
+   ]
+  },
+  {
+   "key": "m3",
+   "speaker": "Ami",
+   "style": "Low, frightened",
+   "text": "ضروری ہے جانا؟ گاؤں سے تین عورتیں جا چکی ہیں۔",
+   "subtitle": "Zaroori hai jaana? Gaon se teen auratein ja chuki hain.",
+   "gap": 0.3,
+   "sfx": [
+    [
+     "cloth",
+     "m3",
+     0.5
+    ]
+   ],
+   "design": [
+    12,
+    13
+   ]
+  },
+  {
+   "key": "b4",
+   "speaker": "Abba",
+   "style": "Gentle, calming",
+   "text": "جانتا ہوں۔ اس لیے تو جلدی واپس آؤں گا۔",
+   "subtitle": "Jaanta hoon. Is liye to jaldi wapas aaunga.",
+   "gap": 0.2,
+   "sfx": [],
+   "design": [
+    13,
+    14
+   ]
+  },
+  {
+   "key": "m4",
+   "speaker": "Ami",
+   "style": "Worried question",
+   "text": "اور اگر رات کو پہنچے؟",
+   "subtitle": "Aur agar raat ko pahunche?",
+   "gap": 0.2,
+   "sfx": [],
+   "design": [
+    14,
+    15
+   ]
+  },
+  {
+   "key": "b5",
+   "speaker": "Abba",
+   "style": "Confident, counting slowly",
+   "text": "تو دروازے پر تین بار آواز دوں گا۔ جیسا ہمیشہ دیتا ہوں۔",
+   "subtitle": "To darwaze par teen baar awaaz dunga. Jaisa hamesha deta hoon.",
+   "gap": 0.2,
+   "sfx": [],
+   "design": [
+    15,
+    16
+   ]
+  },
+  {
+   "key": "m5",
+   "speaker": "Ami",
+   "style": "Firm warning, voice tight",
+   "text": "تین بار۔ ایک بھی کم ہوئی... تو کنڈی نہیں کھلے گی۔",
+   "subtitle": "Teen baar. Ek bhi kam hui... to kundi nahi khulegi.",
+   "gap": 0.3,
+   "sfx": [
+    [
+     "heart",
+     "m5",
+     0.5
+    ]
+   ],
+   "design": [
+    16,
+    17
+   ]
+  },
+  {
+   "key": "b6",
+   "speaker": "Abba",
+   "style": "Smiling, joking",
+   "text": "چاہے میں بارش میں بھیگتا رہوں؟",
+   "subtitle": "Chahe main baarish mein bheegta rahoon?",
+   "gap": 0.2,
+   "sfx": [],
+   "design": [
+    17,
+    18
+   ]
+  },
+  {
+   "key": "m6",
+   "speaker": "Ami",
+   "style": "Deadly serious cold whisper, no smile",
+   "text": "چاہے آپ مر رہے ہوں۔",
+   "subtitle": "Chahe aap mar rahe hon.",
+   "gap": 0.2,
+   "sfx": [
+    [
+     "braam",
+     "m6.end",
+     0.9
+    ]
+   ],
+   "design": [
+    18,
+    19
+   ]
+  },
+  {
+   "key": "end",
+   "speaker": null,
+   "style": "",
+   "text": "",
+   "subtitle": "",
+   "gap": 0.05,
+   "sfx": [
+    [
+     "knock",
+     "end+0.9",
+     0.5
+    ],
+    [
+     "sting",
+     "end+1.6",
+     0.5
+    ]
+   ],
+   "seconds": 3.0,
+   "design": [
+    19,
+    20
+   ]
+  }
+ ],
+ "design_duration": 20,
+ "cues": {
+  "ambience": [
+   [
+    "birds",
+    "open",
+    1.0,
+    "m3"
+   ],
+   [
+    "wind",
+    "open",
+    0.5,
+    "all"
+   ]
+  ],
+  "music": [
+   [
+    "dread",
+    "open",
+    0.5,
+    "b0"
+   ],
+   [
+    "dread",
+    "m2",
+    0.9,
+    "all"
+   ]
+  ],
+  "sfx": []
+ }
+}

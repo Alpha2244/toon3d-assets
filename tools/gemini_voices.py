@@ -20,6 +20,8 @@ FX = {
     'narrator': 'highpass=f=130,asetrate=48000*0.94,aresample=48000,atempo=1.064,equalizer=f=2800:t=q:w=1:g=6,acompressor=threshold=0.08:ratio=3:attack=5:release=80:makeup=2,aecho=0.9:0.85:60|140:0.14|0.07',
     # a call from somewhere it should not be
     'ghost': 'highpass=f=90,asetrate=48000*0.95,aresample=48000,atempo=1.053,aecho=0.8:0.8:180|420:0.45|0.28',
+    # a little child
+    'child': 'highpass=f=120,asetrate=48000*1.14,aresample=48000,atempo=0.877',
     'demon': 'highpass=f=60,asetrate=48000*0.92,aresample=48000,atempo=1.087,aecho=0.85:0.75:38:0.22',
 }
 

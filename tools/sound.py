@@ -209,6 +209,17 @@ def make(kind, d=None):
                 put(sum(np.sin(2 * np.pi * f * T(1.4)) for f in (277, 415, 587, 622)) * np.exp(-T(1.4) * 3), at + 2.4, .14)
             k, at = k + 1, at + step
         return fade(y, .4, .6)
+    if kind == 'birds':          # morning birds, now and then
+        d = d or 6
+        y = np.zeros(int(d * SR))
+        for at in np.arange(.3, d - .6, .85):
+            f0 = rng.uniform(2400, 4200)
+            for i in range(int(rng.integers(2, 5))):
+                t = T(.09)
+                c = np.sin(2 * np.pi * np.cumsum(f0 * (1 + .25 * t / .09)) / SR) * np.sin(np.pi * t / .09) ** 2 * .16
+                s = int((at + i * .12) * SR)
+                y[s:s + len(c)] += c[:len(y) - s]
+        return fade(y, .3, .5)
     raise ValueError('unknown sound ' + kind)
 
 

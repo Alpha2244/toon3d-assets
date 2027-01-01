@@ -208,7 +208,7 @@ window.draw=async(t)=>{let i=list.length-1;while(i&&t<list[i][1])i--;const[id,t0
   rpass.scene=S;bloom.strength=C.bloom;}
  const u=Math.min(1,Math.max(0,(t-t0)/d)),lt=t-t0;
  C.step?.(t,u,lt,d);for(const f of TICK)f(t,lt);
- const smooth=/dua|dragged|sleep|bangles|marks|yaallah|walk|attack|village|crawl|wait/.test(id);film(window._cam,[[0,()=>C.cam(t,u,d)]],lt,smooth?3:d);
+ const smooth=/p_|dua|dragged|sleep|bangles|marks|yaallah|walk|attack|village|crawl|wait/.test(id);film(window._cam,[[0,()=>C.cam(t,u,d)]],lt,smooth?3:d);
  // short dips to black where the story jumps
  const dip=['sleep','bangles','ours','crawl'].includes(id)?sm(0,.45,lt):1,out=sm(0,.5,t)*(1-sm(DUR-.5,DUR-.05,t));
  r.toneMappingExposure=C.exp*dip*out*(.97+.03*Math.sin(t*11)*Math.sin(t*7));comp.render();return id;};
