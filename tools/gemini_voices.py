@@ -17,7 +17,7 @@ from sound import SR, make, score
 FX = {
     'none': 'highpass=f=70',
     # story teller: a little deeper, with a cold room around the voice
-    'narrator': 'highpass=f=70,asetrate=48000*0.94,aresample=48000,atempo=1.064,aecho=0.9:0.7:60|140:0.22|0.12',
+    'narrator': 'highpass=f=130,asetrate=48000*0.94,aresample=48000,atempo=1.064,equalizer=f=2800:t=q:w=1:g=6,acompressor=threshold=0.08:ratio=3:attack=5:release=80:makeup=2,aecho=0.9:0.85:60|140:0.14|0.07',
     # a call from somewhere it should not be
     'ghost': 'highpass=f=90,asetrate=48000*0.95,aresample=48000,atempo=1.053,aecho=0.8:0.8:180|420:0.45|0.28',
     'demon': 'highpass=f=60,asetrate=48000*0.92,aresample=48000,atempo=1.087,aecho=0.85:0.75:38:0.22',
@@ -247,7 +247,7 @@ def main():
     talk = np.clip(np.convolve(np.abs(layer['voice']), np.ones(k) / k, 'same') / .06, 0, 1)
     layer['music'] *= 1 - loud.get('duck', .45) * talk
     layer['ambience'] *= 1 - .35 * talk
-    layer['sfx'] *= 1 - .2 * talk
+    layer['sfx'] *= 1 - loud.get('duck_sfx', .2) * talk
     mix = np.zeros(n)
     for i, name in enumerate(('voice', 'sfx', 'ambience', 'music'), 1):
         layer[name] *= cfg['layers'][name]

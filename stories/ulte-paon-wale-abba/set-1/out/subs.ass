@@ -8,24 +8,24 @@ Style: D,DejaVu Sans,34,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 0,0:00:00.60,0:00:04.38,D,,0,0,0,,{\c&H0070D0FF}Churail: {\c&H00FFFFFF}<hansi> Aa ja...
-Dialogue: 0,0:00:04.38,0:00:07.72,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Us raat main ne dua maangi thi... ke Abba ghar na aayen.
-Dialogue: 0,0:00:07.72,0:00:08.74,D,,0,0,0,,{\c&H0070D0FF}Awaaz: {\c&H00FFFFFF}Mehar...
-Dialogue: 0,0:00:08.74,0:00:09.28,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Ek.
-Dialogue: 0,0:00:09.28,0:00:10.42,D,,0,0,0,,{\c&H0070D0FF}Awaaz: {\c&H00FFFFFF}Mehar...
-Dialogue: 0,0:00:10.42,0:00:11.04,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Do.
-Dialogue: 0,0:00:11.04,0:00:16.88,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Agar teesri awaaz aayi, to woh Abba hain. Agar na aayi... to woh nahi.
-Dialogue: 0,0:00:16.88,0:00:20.40,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Hamare gaon ki chudail darwaza nahi torti.
-Dialogue: 0,0:00:20.40,0:00:22.48,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Woh aap se khulwati hai.
-Dialogue: 0,0:00:22.48,0:00:26.08,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Jo awaaz sab se pyari ho, usi mein bulati hai.
-Dialogue: 0,0:00:26.08,0:00:27.66,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Magar sirf do baar.
-Dialogue: 0,0:00:27.66,0:00:30.70,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Rabia pehli awaaz par bol padi thi.
-Dialogue: 0,0:00:30.70,0:00:32.07,D,,0,0,0,,{\c&H0070D0FF}Awaaz: {\c&H00FFFFFF}Rabia...
-Dialogue: 0,0:00:32.07,0:00:35.13,D,,0,0,0,,{\c&H006BFF9D}Rabia: {\c&H00FFFFFF}Ji...? Aap aa gaye? Aa rahi hoon.
-Dialogue: 0,0:00:35.13,0:00:42.23,D,,0,0,0,,{\c&H0070D0FF}Churail: {\c&H00FFFFFF}Aa ja... aa ja... darwaza khol de...
-Dialogue: 0,0:00:43.93,0:00:46.39,D,,0,0,0,,{\c&H006BFF9D}Rabia: {\c&H00FFFFFF}Nahi! Chhoro mujhe! Ammi!
-Dialogue: 0,0:00:46.39,0:00:50.84,D,,0,0,0,,{\c&H0070D0FF}Churail: {\c&H00FFFFFF}Meri ho gayi!
-Dialogue: 0,0:00:50.84,0:00:55.54,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Subah dehleez par us ki chooriyan milin. Ek ke upar ek.
-Dialogue: 0,0:00:55.54,0:00:58.71,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Aur keechar mein ghaseetne ke nishan.
-Dialogue: 0,0:00:58.71,0:01:05.17,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Lagta tha koi khud ko ghaseet-ta aaya tha... aur kisi ko ghaseet kar le gaya.
-Dialogue: 0,0:01:05.17,0:01:06.93,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Us raat hamari baari thi.
-Dialogue: 0,0:01:06.93,0:01:11.84,D,,0,0,0,,{\c&H0070D0FF}Churail: {\c&H00FFFFFF}Mehar... teri baari...
+Dialogue: 0,0:00:04.38,0:00:07.76,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Us raat main ne dua maangi thi... ke Abba ghar na aayen.
+Dialogue: 0,0:00:07.76,0:00:08.78,D,,0,0,0,,{\c&H0070D0FF}Awaaz: {\c&H00FFFFFF}Mehar...
+Dialogue: 0,0:00:08.78,0:00:09.46,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Ek.
+Dialogue: 0,0:00:09.46,0:00:10.60,D,,0,0,0,,{\c&H0070D0FF}Awaaz: {\c&H00FFFFFF}Mehar...
+Dialogue: 0,0:00:10.60,0:00:11.26,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Do.
+Dialogue: 0,0:00:11.26,0:00:17.22,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Agar teesri awaaz aayi, to woh Abba hain. Agar na aayi... to woh nahi.
+Dialogue: 0,0:00:17.22,0:00:20.87,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Hamare gaon ki chudail darwaza nahi torti.
+Dialogue: 0,0:00:20.87,0:00:23.03,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Woh aap se khulwati hai.
+Dialogue: 0,0:00:23.03,0:00:26.79,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Jo awaaz sab se pyari ho, usi mein bulati hai.
+Dialogue: 0,0:00:26.79,0:00:28.39,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Magar sirf do baar.
+Dialogue: 0,0:00:28.39,0:00:31.47,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Rabia pehli awaaz par bol padi thi.
+Dialogue: 0,0:00:31.47,0:00:32.84,D,,0,0,0,,{\c&H0070D0FF}Awaaz: {\c&H00FFFFFF}Rabia...
+Dialogue: 0,0:00:32.84,0:00:35.90,D,,0,0,0,,{\c&H006BFF9D}Rabia: {\c&H00FFFFFF}Ji...? Aap aa gaye? Aa rahi hoon.
+Dialogue: 0,0:00:35.90,0:00:43.00,D,,0,0,0,,{\c&H0070D0FF}Churail: {\c&H00FFFFFF}Aa ja... aa ja... darwaza khol de...
+Dialogue: 0,0:00:44.70,0:00:47.16,D,,0,0,0,,{\c&H006BFF9D}Rabia: {\c&H00FFFFFF}Nahi! Chhoro mujhe! Ammi!
+Dialogue: 0,0:00:47.16,0:00:51.61,D,,0,0,0,,{\c&H0070D0FF}Churail: {\c&H00FFFFFF}Meri ho gayi!
+Dialogue: 0,0:00:51.61,0:00:56.33,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Subah dehleez par us ki chooriyan milin. Ek ke upar ek.
+Dialogue: 0,0:00:56.33,0:00:59.81,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Aur keechar mein ghaseetne ke nishan.
+Dialogue: 0,0:00:59.81,0:01:06.96,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Lagta tha koi khud ko ghaseet-ta aaya tha... aur kisi ko ghaseet kar le gaya.
+Dialogue: 0,0:01:06.96,0:01:08.86,D,,0,0,0,,{\c&H00FFFFFF}Mehar: {\c&H00FFFFFF}Us raat hamari baari thi.
+Dialogue: 0,0:01:08.86,0:01:13.78,D,,0,0,0,,{\c&H0070D0FF}Churail: {\c&H00FFFFFF}Mehar... teri baari...
