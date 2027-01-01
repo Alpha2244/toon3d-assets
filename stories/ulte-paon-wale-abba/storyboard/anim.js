@@ -73,7 +73,7 @@ function lightning(times,x=2,z=2){const l=new THREE.DirectionalLight('#cfe0ff',0
 function windowHaunt(at=.6){const dark=new THREE.MeshBasicMaterial({color:'#04040a'}),sh=new THREE.Mesh(new THREE.CircleGeometry(.2,20),dark);sh.scale.y=1.5;S.add(sh);const eyes=[-.07,.07].map(k=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.018,8,8),new THREE.MeshBasicMaterial({color:'#ff2a14'}));e.position.set(-1.95+k,1.7,.045);S.add(e);return e;});
  TICK.push((t,lt)=>{const u=(lt-at)/1.1;sh.visible=u>0&&u<1;sh.position.set(-2.2+.5*u,1.55,.035);for(const e of eyes)e.visible=lt>at+1.5&&Math.sin(lt*2.1)>-.8;});}
 function haunt(id){
- if(['village','crawl','wait'].includes(id)){crows(7,0,3.6,-9,4);lightning([.5,3.4],-3,-2);if(id!=='wait')watcher(-1.5,2.95,-11.05);else watcher(1.25,1.5,-10.82,1.2);}
+ if(['village','crawl','wait'].includes(id)){crows(7,0,4.6,-10,4);lightning([.5,3.4],-3,-2);if(id!=='wait')watcher(-1.5,2.95,-11.05);}
  if(['call1','door2','two','third','ours','knock'].includes(id)){windowHaunt(id==='third'?1.5:.25);lightning([id==='third'?3.2:.15],-4,3);}
  if(['bangles','marks','yaallah'].includes(id)){crows(11,-.5,3.3,-10,3.5);watcher(-3.55,1.75,-12.1);mist(-3,2,-12,-7,12);const red=mat('#2a0d08');for(let i=0;i<5;i++){const k=box(.012,.55+rnd()*.25,.006,red,.05+i*.07,1.45,-10.88);k.rotation.z=.45;}}}
 // ---------- the morning crowd: nobody stands like a doll
@@ -126,7 +126,7 @@ const SH={
    step:(t,u)=>{const k=u*2.4+Math.sin(u*2.4*6)*.07;n.group.position.set(x0,y,z0+k);n.pose(t,.5+.08*Math.sin(t*3),.25,Math.sin(t*1.2)*.3,.2,0,0);glow.position.set(x0+.3,1,z0+k+.7);}};},
  // 9. she makes you open it: waiting at a closed door
  async wait(){nightLane(.3);realRain(700,-5,5,-14,-5);const n=await snake(-.25,-9.9,PI+.55,{rear:1,reach:.35,talk:.3});key(-.9,1.5,-10.3,'#ffb070',2);key(.7,1.3,-9.4,'#7dffb0',2.0);
-  return{exp:2.0,bloom:.3,cam:(t,u)=>cam([lerp(-2.0,-1.45,u),lerp(1.25,.8,u),lerp(-9.0,-9.5,u)],[-.3,.95,-10.55],lerp(54,44,u),-.1,1.2),
+  return{exp:2.0,bloom:.3,cam:(t,u)=>cam([lerp(-2.1,-1.5,u),lerp(1.35,1.0,u),lerp(-10.15,-10.5,u)],[-.25,.95,-9.95],lerp(54,42,u),-.1,1.2),
    step:(t,u,lt)=>{n.pose(t,1,.2+.35*sm(.3,.8,u),.25*Math.sin(t*.9),.15+say('v3',t)*.5+say('rc',t)*.5,0,0);}};},
  // 10. Rabia asleep: the camera moves round her bed
  async sleep(){hut_room(false);palang();const a=await rabia();lie(a);razai({body:a,caps:capsules(a,1.2),z0:BED.z-.62,l:1.8});chappals(BED.x+BED.w/2+.32,2.6,0);realRain(160,-2.4,-1.5,-.5,-.3,false);const back=snap(a),h=a.wp('Head');key(h.x+.4,h.y+.6,h.z+.5,'#9ab8ff',.5);
@@ -182,14 +182,14 @@ const SH={
   return{exp:1.2,bloom:.15,cam:(t,u,d)=>{const e=sm(0,.6,u),from=V(-.2,1.6,-6.4),to=h.clone().addScaledVector(f,lerp(.85,.55,sm(.6,1,u))).addScaledVector(side,.18).add(V(0,.01,0));
      return{pos:from.lerp(to,e),at:V(-.55,1,-9.8).lerp(h.clone().add(V(0,0,0)),e),fov:lerp(44,30,e),roll:lerp(0,.09,u),hand:1.8,shake:0};},
    step:(t,u,lt)=>{c.step(t,u,lt,1);const up=sm(.35,1,lt),hp=am.wp('Head'),tr=Math.sin(t*33)*.003;am.turn('Spine2',V(1,0,0),-.07*up);
-     const rest=am.wp('R_Hand'),mouth=hp.clone().add(am.dir(-.035+tr,-.075,.135));am.hand('R',rest.lerp(mouth,up),am.dir(-.7,-1,0),am.dir(.85,.5,-.05));
+     const rest=am.wp('R_Hand'),mouth=hp.clone().add(am.dir(-.06+tr,-.005,.14));am.hand('R',rest.lerp(mouth,up),am.dir(-.7,-1,0),am.dir(.85,.5,-.05));
      face(am,{...mix({fear:1,panic:.7},0),21:1,3:1},t,say('ya',t)*.4);}};},
  // 18. tonight it is our turn
  async ours(){hut_room(false);things();const me=await person('mehar');me.put(.75,1.25,PI);const am=await person('ami');am.put(1.42,.6,PI);const b1=snap(me),b2=snap(am);
   diya(-.2,.9,.5,1.6);box(.3,.9,.3,wood(),-.2,.45,.5);key(.1,1.5,2.0,'#ff9a50',1.6);
   return{exp:2.0,bloom:.3,cam:(t,u)=>{const e=sm(.45,.7,u);return cam([lerp(-.25,-.05,e),lerp(1.5,1.3,e),lerp(2.2,.5,e)],[lerp(1.2,.75,e),lerp(1.05,1.25,e),lerp(.35,1.2,e)],lerp(46,34,e),-.05,1.4);},
    step:(t,u)=>{b1();b2();const lock=sm(.05,.35,u),turn=sm(.4,.6,u);am.hand('R',V(1.48-.08*lock,1.14,.1),V(1,-.8,.2),V(.1,.3,-1));am.turn('Head',V(0,1,0),.7*turn);am.turn('Head',V(1,0,0),.12);face(am,mix({fear:.7},0),t+1);
-     me.turn('Head',V(0,1,0),-2.1*turn*.45);me.turn('Spine1',V(0,1,0),-.7*turn);face(me,mix({fear:.6+.4*turn},0),t,say('m4',t));}};},
+     me.turn('Head',V(0,1,0),.95*turn);me.turn('Spine1',V(0,1,0),.8*turn);face(me,mix({fear:.6+.4*turn},0),t,say('m4',t));}};},
  // 19. the knock
  async knock(){hut_room(false);things();key(1.1,1.4,.9,'#7fa8ff',1.0);
   return{exp:1.9,bloom:.3,cam:(t,u,d)=>{const lt=u*d,hit=lt>.2&&lt<1.2?.6:0;return cam([1.0,1.2,lerp(1.9,1.0,u)],[1.15,1.15,0],lerp(42,30,u),.08,2,hit);}};},
