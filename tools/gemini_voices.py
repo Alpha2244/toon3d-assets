@@ -16,6 +16,10 @@ from sound import SR, make, score
 # one clean voice each: no stacked copies, no distortion
 FX = {
     'none': 'highpass=f=70',
+    # story teller: a little deeper, with a cold room around the voice
+    'narrator': 'highpass=f=70,asetrate=48000*0.94,aresample=48000,atempo=1.064,aecho=0.9:0.7:60|140:0.22|0.12',
+    # a call from somewhere it should not be
+    'ghost': 'highpass=f=90,asetrate=48000*0.95,aresample=48000,atempo=1.053,aecho=0.8:0.8:180|420:0.45|0.28',
     'demon': 'highpass=f=60,asetrate=48000*0.92,aresample=48000,atempo=1.087,aecho=0.85:0.75:38:0.22',
 }
 
@@ -186,7 +190,7 @@ def main():
             speaking = y[np.abs(y) > .02]
             y = y * (.16 / (np.sqrt(np.mean(speaking ** 2)) + 1e-9))            # every line equally loud
             y = np.clip(y, -.97, .97)
-        dur = len(y) / SR if name else line['seconds']
+        dur = max(len(y) / SR, line.get('min_seconds', 0)) if name else line['seconds']
         beats[key] = [round(t, 3), round(t + dur, 3)]
         lines.append({'key': key, 'name': name or '', 'who': cfg['speakers'][name]['mouth'] if name else '',
                       't0': beats[key][0], 't1': beats[key][1], 'sub': line['subtitle'], 'speed': round(speed, 2)})
@@ -235,12 +239,13 @@ def main():
         loud = y[np.abs(y) > 1e-4]
         return y * (10 ** (rms_db / 20) / np.sqrt(np.mean(loud ** 2))) if len(loud) else y
 
-    layer['music'] = level(layer['music'], -21)
-    layer['ambience'] = level(layer['ambience'], -31)
-    layer['sfx'] = layer['sfx'] * .6
+    loud = cfg.get('loudness', {})
+    layer['music'] = level(layer['music'], loud.get('music', -21))
+    layer['ambience'] = level(layer['ambience'], loud.get('ambience', -31))
+    layer['sfx'] = layer['sfx'] * loud.get('sfx', .6)
     k = int(.2 * SR)
     talk = np.clip(np.convolve(np.abs(layer['voice']), np.ones(k) / k, 'same') / .06, 0, 1)
-    layer['music'] *= 1 - .45 * talk
+    layer['music'] *= 1 - loud.get('duck', .45) * talk
     layer['ambience'] *= 1 - .35 * talk
     layer['sfx'] *= 1 - .2 * talk
     mix = np.zeros(n)

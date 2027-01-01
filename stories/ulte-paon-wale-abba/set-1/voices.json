@@ -16,16 +16,16 @@
  },
  "speakers": {
   "Mehar": {
-   "voice": "Leda",
+   "voice": "Gacrux",
    "mouth": "M",
-   "fx": "none",
-   "note": "A young village girl in Pakistan telling what happened that night. Natural spoken Urdu, real emotion.",
-   "words_per_second": 2.5
+   "fx": "narrator",
+   "words_per_second": 2.4,
+   "note": "A woman telling a true horror story about the worst night of her childhood, in natural spoken Urdu. Low, hushed, breathy, close to the microphone, full of dread. Never cheerful, never sweet."
   },
   "Awaaz": {
    "voice": "Charon",
    "mouth": "B",
-   "fx": "none",
+   "fx": "ghost",
    "note": "A loving, warm, very gentle man calling someone by name from outside a door at night. Too sweet to be safe. Natural Urdu.",
    "words_per_second": 1.6
   },
@@ -35,30 +35,48 @@
    "fx": "none",
    "note": "A young village woman in Pakistan. Natural spoken Urdu, real emotion.",
    "words_per_second": 2.4
+  },
+  "Churail": {
+   "voice": "Gacrux",
+   "mouth": "B",
+   "fx": "demon",
+   "words_per_second": 2.0,
+   "note": "A churail, an old demon woman. Hoarse, hissing, terrifying. Natural spoken Urdu."
   }
  },
  "lines": [
   {
    "key": "open",
-   "speaker": null,
-   "style": "",
-   "text": "",
-   "subtitle": "",
+   "speaker": "Churail",
+   "style": "A slow evil cackle, then a hissing whisper",
+   "text": "<laugh> آ جا...",
+   "subtitle": "<hansi> Aa ja...",
    "gap": 0.05,
-   "sfx": [],
-   "seconds": 3.2,
+   "sfx": [
+    [
+     "thunder",
+     "open+0.2",
+     0.8
+    ],
+    [
+     "moan",
+     "open+0.4",
+     0.4
+    ]
+   ],
    "design": [
     0,
     1
-   ]
+   ],
+   "min_seconds": 2.8
   },
   {
    "key": "dua",
    "speaker": "Mehar",
-   "style": "Quiet, guilty, trembling confession, almost crying on the last words",
+   "style": "Quiet, guilty, trembling confession, almost crying on the last words, hushed and ominous",
    "text": "اس رات میں نے دعا مانگی تھی... کہ ابا گھر نہ آئیں۔",
    "subtitle": "Us raat main ne dua maangi thi... ke Abba ghar na aayen.",
-   "gap": 0.5,
+   "gap": 0.12,
    "sfx": [],
    "design": [
     1,
@@ -71,12 +89,17 @@
    "style": "Soft, slow, loving call from outside",
    "text": "مہر...",
    "subtitle": "Mehar...",
-   "gap": 0.4,
+   "gap": 0.12,
    "sfx": [
     [
      "knock",
-     "c1.end+0.05",
-     0.4
+     "c1.end",
+     0.7
+    ],
+    [
+     "braam",
+     "c1.end",
+     0.35
     ]
    ],
    "design": [
@@ -87,14 +110,14 @@
   {
    "key": "one",
    "speaker": "Mehar",
-   "style": "Frozen whisper, counting",
+   "style": "Frozen whisper, counting, hushed and ominous",
    "text": "ایک۔",
    "subtitle": "Ek.",
-   "gap": 0.6,
+   "gap": 0.12,
    "sfx": [
     [
-     "gasp",
-     "one-0.5",
+     "heart",
+     "one",
      0.6
     ]
    ],
@@ -109,8 +132,14 @@
    "style": "Same loving call, a little closer and longer",
    "text": "مہر...",
    "subtitle": "Mehar...",
-   "gap": 0.4,
-   "sfx": [],
+   "gap": 0.12,
+   "sfx": [
+    [
+     "scratch",
+     "c2.end-0.2",
+     0.8
+    ]
+   ],
    "design": [
     4,
     5
@@ -119,15 +148,15 @@
   {
    "key": "two",
    "speaker": "Mehar",
-   "style": "Terrified whisper, voice shaking",
+   "style": "Terrified whisper, voice shaking, hushed and ominous",
    "text": "دو۔",
    "subtitle": "Do.",
-   "gap": 0.4,
+   "gap": 0.1,
    "sfx": [
     [
-     "breath",
-     "two-0.3",
-     0.7
+     "braam",
+     "two.end",
+     0.45
     ]
    ],
    "design": [
@@ -138,11 +167,22 @@
   {
    "key": "third",
    "speaker": "Mehar",
-   "style": "Low, tense, breathing fear; waiting",
+   "style": "Low, tense, breathing fear; waiting, hushed and ominous",
    "text": "اگر تیسری آواز آئی، تو وہ ابا ہیں۔ اگر نہ آئی، تو وہ نہیں۔",
    "subtitle": "Agar teesri awaaz aayi, to woh Abba hain. Agar na aayi... to woh nahi.",
-   "gap": 0.9,
-   "sfx": [],
+   "gap": 0.12,
+   "sfx": [
+    [
+     "heart",
+     "third",
+     0.7
+    ],
+    [
+     "scratch",
+     "third+2.4",
+     0.5
+    ]
+   ],
    "design": [
     6,
     7
@@ -151,15 +191,20 @@
   {
    "key": "v1",
    "speaker": "Mehar",
-   "style": "Low storytelling voice, ominous",
+   "style": "Low storytelling voice, ominous, hushed and ominous",
    "text": "ہمارے گاؤں کی چڑیل دروازہ نہیں توڑتی۔",
    "subtitle": "Hamare gaon ki chudail darwaza nahi torti.",
-   "gap": 0.35,
+   "gap": 0.12,
    "sfx": [
     [
+     "drag",
+     "v1",
+     0.6
+    ],
+    [
      "growl",
-     "v1+0.5",
-     0.4
+     "v1+0.6",
+     0.7
     ]
    ],
    "design": [
@@ -170,11 +215,17 @@
   {
    "key": "v2",
    "speaker": "Mehar",
-   "style": "Slow, chilling",
+   "style": "Slow, chilling, hushed and ominous",
    "text": "وہ آپ سے کھلواتی ہے۔",
    "subtitle": "Woh aap se khulwati hai.",
-   "gap": 0.35,
-   "sfx": [],
+   "gap": 0.12,
+   "sfx": [
+    [
+     "scratch",
+     "v2+0.3",
+     0.8
+    ]
+   ],
    "design": [
     8,
     9
@@ -183,11 +234,17 @@
   {
    "key": "v3",
    "speaker": "Mehar",
-   "style": "Soft and eerie",
+   "style": "Soft and eerie, hushed and ominous",
    "text": "جو آواز سب سے پیاری ہو، اسی میں بلاتی ہے۔",
    "subtitle": "Jo awaaz sab se pyari ho, usi mein bulati hai.",
-   "gap": 0.3,
-   "sfx": [],
+   "gap": 0.12,
+   "sfx": [
+    [
+     "moan",
+     "v3+0.8",
+     0.55
+    ]
+   ],
    "design": [
     9,
     10
@@ -196,11 +253,17 @@
   {
    "key": "v4",
    "speaker": "Mehar",
-   "style": "Quiet warning",
+   "style": "Quiet warning, hushed and ominous",
    "text": "مگر صرف دو بار۔",
    "subtitle": "Magar sirf do baar.",
-   "gap": 0.5,
-   "sfx": [],
+   "gap": 0.12,
+   "sfx": [
+    [
+     "braam",
+     "v4.end",
+     0.5
+    ]
+   ],
    "design": [
     10,
     11
@@ -209,11 +272,17 @@
   {
    "key": "v5",
    "speaker": "Mehar",
-   "style": "Sad and afraid",
+   "style": "Sad and afraid, hushed and ominous",
    "text": "رابعہ پہلی آواز پر بول پڑی تھی۔",
    "subtitle": "Rabia pehli awaaz par bol padi thi.",
-   "gap": 0.5,
-   "sfx": [],
+   "gap": 0.12,
+   "sfx": [
+    [
+     "whispers",
+     "v5+0.5",
+     0.6
+    ]
+   ],
    "design": [
     11,
     12
@@ -225,8 +294,14 @@
    "style": "Very tender, as her own beloved would call her",
    "text": "رابعہ...",
    "subtitle": "Rabia...",
-   "gap": 0.6,
-   "sfx": [],
+   "gap": 0.12,
+   "sfx": [
+    [
+     "moan",
+     "rc.end",
+     0.35
+    ]
+   ],
    "design": [
     12,
     13
@@ -238,7 +313,7 @@
    "style": "Just woken, sleepy, then happy and hopeful",
    "text": "جی...؟ آپ آ گئے؟ آ رہی ہوں۔",
    "subtitle": "Ji...? Aap aa gaye? Aa rahi hoon.",
-   "gap": 0.3,
+   "gap": 0.12,
    "sfx": [
     [
      "cloth",
@@ -253,43 +328,48 @@
   },
   {
    "key": "walk",
-   "speaker": null,
-   "style": "",
-   "text": "",
-   "subtitle": "",
+   "speaker": "Churail",
+   "style": "Sing-song creepy whisper, luring, dragging out each word, then a low cackle",
+   "text": "آ جا... آ جا... دروازہ کھول دے... <laugh>",
+   "subtitle": "Aa ja... aa ja... darwaza khol de...",
    "gap": 0.05,
    "sfx": [
     [
      "step",
-     "walk+0.3",
-     0.5
+     "walk+0.40",
+     0.6
     ],
     [
      "step",
      "walk+0.95",
-     0.5
+     0.6
     ],
     [
      "step",
-     "walk+1.6",
-     0.5
+     "walk+1.50",
+     0.6
     ],
     [
      "step",
-     "walk+2.25",
-     0.5
+     "walk+2.05",
+     0.6
     ],
     [
      "step",
-     "walk+2.9",
-     0.5
+     "walk+2.60",
+     0.6
+    ],
+    [
+     "heart",
+     "walk",
+     0.6
     ]
    ],
-   "seconds": 3.4,
    "design": [
     14,
     15
-   ]
+   ],
+   "min_seconds": 3.0
   },
   {
    "key": "latch",
@@ -300,17 +380,22 @@
    "gap": 0.05,
    "sfx": [
     [
-     "knock",
+     "creak",
      "latch+0.9",
-     0.15
+     1.0
     ],
     [
-     "creak",
-     "latch+1.3",
+     "whispers",
+     "latch",
+     0.8
+    ],
+    [
+     "riser",
+     "latch",
      0.9
     ]
    ],
-   "seconds": 2.4,
+   "seconds": 1.9,
    "design": [
     15,
     16
@@ -330,14 +415,19 @@
      1.0
     ],
     [
+     "braam",
+     "scr",
+     1.0
+    ],
+    [
      "growl",
      "scr",
-     0.9
+     1.0
     ],
     [
      "thud",
      "scr+0.2",
-     0.8
+     0.9
     ]
    ],
    "design": [
@@ -347,51 +437,56 @@
   },
   {
    "key": "drag",
-   "speaker": null,
-   "style": "",
-   "text": "",
-   "subtitle": "",
-   "gap": 0.6,
+   "speaker": "Churail",
+   "style": "Loud wild victorious demon laughter that does not stop",
+   "text": "<laugh> ہا ہا ہا ہا... <laugh> میری ہو گئی!",
+   "subtitle": "Meri ho gayi!",
+   "gap": 0.05,
    "sfx": [
     [
-     "scream",
-     "drag+0.4",
-     0.35
-    ],
-    [
-     "cloth",
-     "drag+0.8",
+     "drag",
+     "drag+0.2",
      0.9
     ],
     [
-     "cloth",
-     "drag+2.0",
-     0.7
+     "scream",
+     "drag+0.6",
+     0.45
     ],
     [
-     "boom",
-     "drag+3.9",
+     "thud",
+     "drag+1.6",
      0.6
+    ],
+    [
+     "braam",
+     "drag+3.4",
+     0.9
     ]
    ],
-   "seconds": 4.6,
    "design": [
     17,
     18
-   ]
+   ],
+   "min_seconds": 4.4
   },
   {
    "key": "m1",
    "speaker": "Mehar",
-   "style": "Hollow, quiet, the morning after",
+   "style": "Hollow, quiet, the morning after, hushed and ominous",
    "text": "صبح دہلیز پر اس کی چوڑیاں ملیں۔ ایک کے اوپر ایک۔",
    "subtitle": "Subah dehleez par us ki chooriyan milin. Ek ke upar ek.",
-   "gap": 0.5,
+   "gap": 0.12,
    "sfx": [
     [
      "payal",
      "m1+1.0",
-     0.5
+     0.7
+    ],
+    [
+     "moan",
+     "m1+2.2",
+     0.25
     ]
    ],
    "design": [
@@ -402,11 +497,17 @@
   {
    "key": "m2",
    "speaker": "Mehar",
-   "style": "Quiet, uneasy",
+   "style": "Quiet, uneasy, hushed and ominous",
    "text": "اور کیچڑ میں گھسیٹنے کے نشان۔",
    "subtitle": "Aur keechar mein ghaseetne ke nishan.",
-   "gap": 0.4,
-   "sfx": [],
+   "gap": 0.12,
+   "sfx": [
+    [
+     "drag",
+     "m2",
+     0.5
+    ]
+   ],
    "design": [
     19,
     20
@@ -415,11 +516,22 @@
   {
    "key": "m3",
    "speaker": "Mehar",
-   "style": "Slow realisation, chilling",
+   "style": "Slow realisation, chilling, hushed and ominous",
    "text": "لگتا تھا کوئی خود کو گھسیٹتا آیا تھا... اور کسی کو گھسیٹ کر لے گیا۔",
    "subtitle": "Lagta tha koi khud ko ghaseet-ta aaya tha... aur kisi ko ghaseet kar le gaya.",
-   "gap": 0.8,
-   "sfx": [],
+   "gap": 0.12,
+   "sfx": [
+    [
+     "whispers",
+     "m3+1.2",
+     0.45
+    ],
+    [
+     "scratch",
+     "m3+3.6",
+     0.4
+    ]
+   ],
    "design": [
     20,
     21
@@ -428,11 +540,22 @@
   {
    "key": "m4",
    "speaker": "Mehar",
-   "style": "Very quiet, terrified, final",
+   "style": "Very quiet, terrified, final, hushed and ominous",
    "text": "اس رات ہماری باری تھی۔",
    "subtitle": "Us raat hamari baari thi.",
-   "gap": 0.7,
-   "sfx": [],
+   "gap": 0.12,
+   "sfx": [
+    [
+     "heart",
+     "m4",
+     0.8
+    ],
+    [
+     "braam",
+     "m4.end",
+     0.8
+    ]
+   ],
    "design": [
     21,
     22
@@ -440,28 +563,33 @@
   },
   {
    "key": "end",
-   "speaker": null,
-   "style": "",
-   "text": "",
-   "subtitle": "",
+   "speaker": "Churail",
+   "style": "A slow terrifying whisper right at the ear, then a short cackle",
+   "text": "مہر... تیری باری... <laugh>",
+   "subtitle": "Mehar... teri baari...",
    "gap": 0.05,
    "sfx": [
     [
      "knock",
-     "end+0.2",
+     "end+0.1",
      1.0
     ],
     [
      "sting",
-     "end+1.4",
-     0.7
+     "end+2.5",
+     0.8
+    ],
+    [
+     "braam",
+     "end+2.5",
+     0.9
     ]
    ],
-   "seconds": 2.8,
    "design": [
     22,
     23
-   ]
+   ],
+   "min_seconds": 3.4
   }
  ],
  "design_duration": 23,
@@ -469,72 +597,37 @@
   "ambience": [
    [
     "rain",
-    "dua-2.9",
+    "open",
     1.0,
-    "v5"
+    "m1"
    ],
    [
     "wind",
     "open",
-    0.6,
-    "all"
-   ],
-   [
-    "rain",
-    "v5",
     0.8,
-    "m1"
+    "all"
    ]
   ],
   "music": [
    [
-    "drone",
-    "dua",
-    0.8,
-    "v1"
-   ],
-   [
-    "drone",
-    "v1",
-    0.9,
-    "rc"
-   ],
-   [
-    "drone",
-    "walk",
+    "dread",
+    "open",
     1.0,
     "m1"
    ],
    [
-    "drone",
-    "m2",
-    0.8,
+    "dread",
+    "m1",
+    0.7,
     "all"
    ]
   ],
-  "sfx": [
-   [
-    "thunder",
-    "open+0.8",
-    0.7
-   ],
-   [
-    "heart",
-    "two",
-    0.8,
-    "v1"
-   ],
-   [
-    "heart",
-    "walk",
-    0.7,
-    "scr"
-   ],
-   [
-    "thunder",
-    "scr-0.1",
-    0.6
-   ]
-  ]
+  "sfx": []
+ },
+ "loudness": {
+  "music": -19,
+  "ambience": -27,
+  "sfx": 0.8,
+  "duck": 0.35
  }
 }

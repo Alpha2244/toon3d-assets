@@ -136,6 +136,51 @@ def make(kind, d=None):
     if kind == 'whoosh':
         u = T(.7) / .7
         return (noise(.7, 200, 1500) * (1 - u) + noise(.7, 1500, 8000) * u) * np.sin(np.pi * u ** 1.6) * .6
+    if kind == 'dread':          # horror bed that a phone speaker can really play (most of it above 200 Hz)
+        d = d or 6
+        t = T(d)
+        tone = lambda f, w, r: np.sin(2 * np.pi * np.cumsum(f * (1 + w * np.sin(2 * np.pi * r * t))) / SR)
+        low = sum(tone(f, .006, .31 + i * .07) for i, f in enumerate((220, 233.1, 329.6, 349.2)))
+        low *= .6 + .4 * np.sin(2 * np.pi * 1.35 * t) ** 2
+        high = sum(tone(f, .012, 5.3 + i) for i, f in enumerate((1244.5, 1318.5, 1864.7))) * (.5 + .5 * np.sin(2 * np.pi * .19 * t - 1.2))
+        y = low * .16 + high * .045 + noise(d, 250, 900) * (.5 + .5 * np.sin(2 * np.pi * .23 * t)) * .25
+        for at in np.arange(1.1, d - 1.6, 2.7):          # a far metal blow now and then
+            b = sum(np.sin(2 * np.pi * f * T(1.5)) for f in (311, 466, 740, 1109)) * np.exp(-T(1.5) * 3.2) * .12
+            s = int(at * SR)
+            y[s:s + len(b)] += b[:len(y) - s]
+        return fade(y * .8, .6, .6)
+    if kind == 'moan':           # a woman-like wail far away
+        t = T(3.2)
+        f = np.interp(t / 3.2, [0, .35, .7, 1], [310, 520, 470, 250]) * (1 + .025 * np.sin(2 * np.pi * 5.5 * t))
+        src = 2 * ((np.cumsum(f) / SR) % 1) - 1 + .3 * rng.standard_normal(len(t))
+        spec = np.fft.rfft(src)
+        hz = np.fft.rfftfreq(len(src), 1 / SR)
+        spec *= sum(g * np.exp(-((hz - c) / w) ** 2) for c, w, g in ((600, 160, 1), (1100, 200, .6), (2600, 400, .25)))
+        y = np.fft.irfft(spec, len(src))
+        return echo(fade(y / np.abs(y).max() * .5, .6, .9), .23, .5, 4)
+    if kind == 'whispers':       # many voices hissing around the listener
+        t = T(3.0)
+        y = sum(noise(3.0, lo, lo * 2.2) * np.maximum(0, np.sin(2 * np.pi * r * t + p)) ** 3
+                for lo, r, p in ((900, 3.7, 0), (1500, 2.9, 2), (2300, 4.6, 4)))
+        return echo(fade(y * .22, .3, .6), .17, .45, 3)
+    if kind == 'scratch':        # claws on a wooden door
+        y = np.zeros(int(1.8 * SR))
+        for at in (0, .55, 1.15):
+            u = T(.45) / .45
+            b = noise(.45, 1200, 7000) * np.sin(np.pi * u) * (.35 + .65 * (np.sin(2 * np.pi * 34 * T(.45)) > 0))
+            s = int(at * SR)
+            y[s:s + len(b)] += b
+        return echo(y * .5, .05, .3, 3)
+    if kind == 'drag':           # a heavy body pulled over wet ground
+        d = d or 3
+        t = T(d)
+        y = (noise(d, 180, 1400) * .8 + noise(d, 2000, 5000) * .2) * (.25 + .75 * np.abs(np.sin(2 * np.pi * .85 * t)) ** 2)
+        return fade(y * .55, .15, .4)
+    if kind == 'braam':          # the big low brass blow of a horror film, with enough high part to be heard
+        t = T(2.4)
+        y = sum(((t * f * (1 + .003 * np.sin(2 * np.pi * 5 * t))) % 1 - .5) for f in (110, 116.5, 220, 233.1, 329.6))
+        y = np.tanh(y * 2.2) * np.exp(-t * 1.1)
+        return echo(fade(y * .45, .03, .6), .11, .35, 3)
     raise ValueError('unknown sound ' + kind)
 
 
