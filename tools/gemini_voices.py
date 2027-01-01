@@ -227,7 +227,7 @@ def main():
             length = None
             if len(cue) > 3:
                 length = max(.5, (total if cue[3] == 'all' else beats[cue[3]][0]) - at)
-            sound = score(length, beats['turn'][0] - at) if kind == 'score' else make(kind, length)
+            sound = score(length, beats.get('turn', [at])[0] - at) if kind == 'score' else make(kind, length)
             add(layer[bus], sound, at, gain)
 
     # 3. levels: each layer to its own loudness, music and rain dip a little under speech
@@ -261,7 +261,7 @@ def main():
     for m, v in mouths.items():
         env[m] = [round(float(min(1, np.abs(v[int(o * SR):int(o * SR) + SR // fps]).max(initial=0))), 3) for o in grid]
     (out / 'timeline.json').write_text(json.dumps(
-        {'dur': cfg['design_duration'], 'out_dur': total, 'warp': [ko, kd], 'change': design['turn'][0],
+        {'dur': cfg['design_duration'], 'out_dur': total, 'warp': [ko, kd], 'change': design.get('turn', [0])[0],
          'beats': design, 'lines': lines, 'env': env}, ensure_ascii=False), encoding='utf-8')
 
     stamp = lambda s: '%d:%02d:%05.2f' % (s // 3600, s % 3600 // 60, s % 60)
