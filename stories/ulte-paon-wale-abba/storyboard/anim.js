@@ -57,8 +57,10 @@ function walk(a,restore,from,to,u,yaw){restore();const p=from.clone().lerp(to,u)
   t.y=.085+(u>0&&u<1?Math.sin(move*PI)*.07:0);a.ik(leg+'_Thigh',leg+'_Calf',leg+'_Foot',t,dir);a.aim(leg+'_Foot',leg+'_Toe0',dir.clone().add(V(0,-.45,0)));
   a.turn(leg+'_UpperArm',side,Math.sin(s*PI+ph*PI)*.16);}}
 // ---------- morning light on the lane
-function morning(){lane();for(const o of[...S.children])if(o.type==='LineSegments'||o.geometry?.parameters?.radius===.028||o.geometry?.parameters?.radius===.85)S.remove(o);
- S.add(new THREE.HemisphereLight('#b9c4c0','#54463c',1.35));const s=new THREE.DirectionalLight('#c8c2b0',1.3);s.position.set(6,3,4);S.add(s);S.background=new THREE.Color('#59605e');S.fog=new THREE.Fog('#59605e',6,24);grove();deadTree(-3.2,-10.2,1.1);deadTree(2.9,-9.6,.9);}
+function morning(){lane();for(const o of[...S.children])if(o.type==='LineSegments'||o.isSprite||o.geometry?.parameters?.radius===.028||o.geometry?.parameters?.radius===.85)S.remove(o);
+ const off=[];S.traverse(o=>{if(o.isPointLight||o.isHemisphereLight||o.isDirectionalLight)off.push(o);const m=o.material;if(m?.isMeshBasicMaterial&&m.color.r>.5&&m.color.b<.6)o.material=mat('#2a1c12');});for(const l of off)l.intensity=0;
+ S.add(new THREE.HemisphereLight('#dcecff','#a88a68',2.1));const s=new THREE.DirectionalLight('#fff1d2',2.8);s.position.set(5,6,2);s.castShadow=true;s.shadow.mapSize.set(1024,1024);Object.assign(s.shadow.camera,{left:-8,right:8,top:8,bottom:-8});s.shadow.camera.updateProjectionMatrix();s.target.position.set(0,0,-9);S.add(s,s.target);
+ S.background=new THREE.Color('#a9cbe6');S.fog=new THREE.Fog('#c4d6e2',14,42);grove();}
 // ---------- things that keep the background alive and uneasy
 function crows(n,cx,cy,cz,rad){const m=new THREE.MeshBasicMaterial({color:'#07070a',side:THREE.DoubleSide});for(let i=0;i<n;i++){const g=new THREE.Group(),w=[];const body=new THREE.Mesh(new THREE.SphereGeometry(.07,8,6),m);body.scale.set(.6,.6,1.6);g.add(body);
  for(const k of[-1,1]){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute([0,0,.08,0,0,-.08,k*.32,0,-.03],3));const wing=new THREE.Mesh(geo,m);g.add(wing);w.push([wing,k]);}
@@ -73,19 +75,19 @@ function lightning(times,x=2,z=2){const l=new THREE.DirectionalLight('#cfe0ff',0
 function windowHaunt(at=.6){const dark=new THREE.MeshBasicMaterial({color:'#04040a'}),sh=new THREE.Mesh(new THREE.CircleGeometry(.2,20),dark);sh.scale.y=1.5;S.add(sh);const eyes=[-.07,.07].map(k=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.018,8,8),new THREE.MeshBasicMaterial({color:'#ff2a14'}));e.position.set(-1.95+k,1.7,.045);S.add(e);return e;});
  TICK.push((t,lt)=>{const u=(lt-at)/1.1;sh.visible=u>0&&u<1;sh.position.set(-2.2+.5*u,1.55,.035);for(const e of eyes)e.visible=lt>at+1.5&&Math.sin(lt*2.1)>-.8;});}
 function haunt(id){
- if(['village','crawl','wait'].includes(id)){crows(7,0,4.6,-10,4);lightning([.5,3.4],-3,-2);if(id!=='wait')watcher(-1.5,2.95,-11.05);}
+ if(['village','crawl','wait'].includes(id)){crows(7,0,4.6,-10,4);lightning([.5,3.4],-3,-2);}
  if(['call1','door2','two','third','ours','knock'].includes(id)){windowHaunt(id==='third'?1.5:.25);lightning([id==='third'?3.2:.15],-4,3);}
- if(['bangles','marks','yaallah'].includes(id)){crows(11,-.5,3.3,-10,3.5);watcher(-3.55,1.75,-12.1);mist(-3,2,-12,-7,12);const red=mat('#2a0d08');for(let i=0;i<5;i++){const k=box(.012,.55+rnd()*.25,.006,red,.05+i*.07,1.45,-10.88);k.rotation.z=.45;}}}
+ if(['bangles','marks','yaallah'].includes(id)){crows(9,-.5,3.9,-11,3.5);}}
 // ---------- the morning crowd: nobody stands like a doll
 async function crowd(){morning();bangles(-.756,.098,-10.78);drag(-.75,-10.62,-4.2);groundLife(-2.45,1.3,-10.6,-4,60);
  const add1=async(w,col,x,z,yaw)=>{const p=await person(w);if(w==='c2')bare(p);if(col)recolour(p,col);p.put(x,z,yaw);return[p,snap(p)];};
- const ami=await add1('ami',null,-1.75,-8.9,.9),n1=await add1('c2','#5a3220',.35,-10.0,-.8),n2=await add1('c3','#1c1a22',1.2,-8.6,-1.5),far=await add1('c2','#20303a',-2.2,-6,0);
- return{ami,step:(t,u,lt,hush=0)=>{for(const[i,[p,back]]of[ami,n1,n2].entries()){back();const look=Math.sin(t*.8+i*2.1),sob=i===1?Math.sin(t*10)*.02:0;p.turn('Spine',V(1,0,0),.05*Math.sin(t*.7+i)+(i===2?.22:0));p.turn('Spine2',V(1,0,0),.018*Math.sin(t*2.4+i)+sob);
-     p.turn('Head',V(0,1,0),(.55*look)*(i?1:1-hush));p.turn('Head',V(1,0,0),(.22+.18*Math.sin(t*.55+i*3))*(i?1:1-hush));
+ const ami=await add1('ami',null,-1.75,-8.9,.9),n1=await add1('c2','#5a3220',.35,-10.0,-.8),n2=await add1('c3','#1c1a22',1.2,-8.6,-1.5);
+ return{ami,step:(t,u,lt,hush=0)=>{for(const[i,[p,back]]of[ami,n1,n2].entries()){back();const look=Math.sin(t*.8+i*2.1),sob=i===1?Math.sin(t*10)*.02:0;p.turn('Spine1',V(1,0,0),.02*Math.sin(t*.7+i)+(i===2?.14:0));p.turn('Spine2',V(1,0,0),.018*Math.sin(t*2.4+i)+sob);
+     p.turn('Head',V(0,1,0),.1*look*(i?1:1-hush));p.turn('Head',V(1,0,0),(.16+.05*Math.sin(t*.55+i*3))*(i?1:1-hush));
      const h=p.wp('Head');if(i===1){for(const[s,k]of[['L',1],['R',-1]])p.hand(s,h.clone().add(p.dir(k*.05,-.33+Math.sin(t*6+k)*.008,.2)),p.dir(k,-1,-.3),p.dir(-k*.4,.6,.4));}
      if(i===2)p.hand('R',h.clone().add(p.dir(-.05,-.38,.17)),p.dir(-1,-1,-.3),p.dir(.4,.5,.4));
      face(p,mix(i===1?{cry:.8}:{fear:.75},0),t+i*1.7,i?Math.max(0,Math.sin(t*3+i*2))*.25:0);}
-   const q=Math.min(.98,((t*.11)%1));walk(far[0],far[1],V(-2.2,0,-5.6),V(-1.6,0,-9.9),q,Math.atan2(.6,-4.3));}};}
+  }};}
 const nightLane=(amb=.35)=>{lane();S.add(new THREE.HemisphereLight('#8fa6e8','#4a3a30',amb));grove();};
 const V3=(a)=>V(...a),cam=(pos,at,fov,roll=0,hand=1,shake=0)=>({pos:V3(pos),at:V3(at),fov,roll,hand,shake});
 const who=(P,yawOff=0)=>{const p=P.wp('Head').add(V(0,.03,0)),f=P.dir(0,0,1).applyAxisAngle(Y,yawOff),s=V().crossVectors(Y,f);return {p,f,s};};
@@ -174,14 +176,14 @@ const SH={
      n.group.position.z=nz-d-jerk;n.pose(t,.15,1,0,.5,0,0);trail.forEach((k,i)=>k.visible=-.45-i*.085>z);}};},
  // 16. morning: the bangles
  async bangles(){morning();bangles(-.756,.098,-10.78);drag(-.75,-10.62,-6);
-  return{exp:1.25,bloom:.12,cam:(t,u)=>{const e=sm(0,1,u),a=lerp(-.5,.45,e),r=lerp(1.25,.55,e);return cam([-.756+Math.sin(a)*r,lerp(.75,.3,e),-10.78+Math.cos(a)*r],[-.756,.15,-10.78],34,lerp(-.06,.05,e),.5);}};},
+  return{exp:1.0,bloom:.08,cam:(t,u)=>{const e=sm(0,1,u),a=lerp(-.5,.45,e),r=lerp(1.25,.55,e);return cam([-.756+Math.sin(a)*r,lerp(.75,.3,e),-10.78+Math.cos(a)*r],[-.756,.15,-10.78],34,lerp(-.06,.05,e),.5);}};},
  // 17. the camera follows the drag marks to the frightened villagers
- async marks(){const c=await crowd();return{exp:1.15,bloom:.12,cam:(t,u)=>{const e=sm(0,1,u);return u<.55?cam([-.3,lerp(.75,1.15,u),lerp(-3.4,-7.3,u/.55)],[-.75,.05,lerp(-5.3,-10,u/.55)],40,lerp(.07,-.05,u),1.4):cam([lerp(-.1,-.8,u),1.45,lerp(-5.8,-6.6,u)],[-.55,.95,-9.8],46,.03,1.2);},step:c.step};},
+ async marks(){const c=await crowd();return{exp:1.0,bloom:.08,cam:(t,u)=>cam([-.3,lerp(.75,1.15,u),lerp(-3.4,-7.3,u)],[-.75,.05,lerp(-5.3,-10,u)],40,lerp(.05,-.03,u),1),step:c.step};},
  // Ami: "Ya Allah"
  async yaallah(){const c=await crowd(),am=c.ami[0];c.step(0,0,0,1);const h=am.wp('Head'),f=am.dir(0,0,1),side=am.dir(1,0,0);key(h.x+f.x*.7,h.y+.1,h.z+f.z*.7,'#ffd2b0',.9);
-  return{exp:1.2,bloom:.15,cam:(t,u,d)=>{const e=sm(0,.6,u),from=V(-.2,1.6,-6.4),to=h.clone().addScaledVector(f,lerp(.85,.55,sm(.6,1,u))).addScaledVector(side,.18).add(V(0,.01,0));
-     return{pos:from.lerp(to,e),at:V(-.55,1,-9.8).lerp(h.clone().add(V(0,0,0)),e),fov:lerp(44,30,e),roll:lerp(0,.09,u),hand:1.8,shake:0};},
-   step:(t,u,lt)=>{c.step(t,u,lt,1);const up=sm(.35,1,lt),hp=am.wp('Head'),tr=Math.sin(t*33)*.003;am.turn('Spine2',V(1,0,0),-.07*up);
+  return{exp:1.0,bloom:.08,cam:(t,u,d)=>{const up=sm(0,.28,u),e=sm(.25,.68,u),from=V(-.3,lerp(1.15,2.15,up),-7.3),to=h.clone().addScaledVector(f,lerp(.85,.55,sm(.7,1,u))).addScaledVector(side,.18).add(V(0,.01,0));
+     return{pos:from.lerp(to,e),at:V(-.75,.05,-10).lerp(V(-.7,1.05,-9.8),up).lerp(h.clone().add(V(0,0,0)),e),fov:lerp(44,30,e),roll:lerp(0,.09,u),hand:1.8,shake:0};},
+   step:(t,u,lt)=>{c.step(t,u,lt,1);const up=sm(1.0,1.6,lt),hp=am.wp('Head'),tr=Math.sin(t*33)*.003;am.turn('Spine2',V(1,0,0),-.07*up);
      const rest=am.wp('R_Hand'),mouth=hp.clone().add(am.dir(-.06+tr,-.005,.14));am.hand('R',rest.lerp(mouth,up),am.dir(-.7,-1,0),am.dir(.85,.5,-.05));
      face(am,{...mix({fear:1,panic:.7},0),21:1,3:1},t,say('ya',t)*.4);}};},
  // 18. tonight it is our turn
