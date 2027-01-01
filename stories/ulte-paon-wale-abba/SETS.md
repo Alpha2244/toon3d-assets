@@ -29,3 +29,10 @@ Lesson: Rocketbox thighs hang on the `Spine` bone, so lean the spine BEFORE posi
 - Logic rules: the chudail cannot open a door; she calls in a loved one's voice. No shoes in bed.
 - Rebuild: render the panels with `tools/locations.sh <storyboard dir> <ids>`, then `python3 tools/board_set1.py` (ids are listed there).
 - Still weak: panel 5 (chudail body shape), 12 (she floats while dragging), 15 (Ami's hand short of the kundi).
+
+## Set 1 video (made 2027-01-01, waiting for owner's check)
+- `set-1/out/video.mp4` (70 s). Voices and timing: `set-1/voices.json`. Shots: `storyboard/anim.js` (`SH`, `CUTS`).
+- Make voices with the "Make voices and video" workflow (scene `.../set-1`, video off), then
+  `tools/render_set.sh stories/ulte-paon-wale-abba/set-1 0 5000` and `... mux`. `... shots` renders one test frame per shot.
+- Owner's rules: rain must fall (never drops hanging in the air); trees beside houses and far away;
+  the chudail has no feet, so show drag marks, not footprints; show Rabia's scene big.
