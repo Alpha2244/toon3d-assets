@@ -119,5 +119,5 @@ const R={
 };
 const before=window.frame;
 window.frame=async(id,f)=>{if(!R[id])return before(id,f);Object.assign(files,f);seed=11+id.charCodeAt(1)*31;S=new THREE.Scene();S.background=new THREE.Color('#0b1024');const c=await R[id]();
- pbr();const cam=new THREE.PerspectiveCamera(c.fov,16/9,.05,130);cam.position.set(...c.pos);cam.up.set(Math.sin(c.roll||0),Math.cos(c.roll||0),0);cam.lookAt(...c.at);r.toneMappingExposure=id==='r8'?1.2:/r[123]/.test(id)?2.5:id==='r7'?1.5:2.0;
- const comp=new EffectComposer(r);comp.setSize(1280,720);comp.addPass(new RenderPass(S,cam));comp.addPass(new UnrealBloomPass(new THREE.Vector2(1280,720),/r[78]/.test(id)?.12:.35,.5,.85));comp.addPass(new OutputPass());comp.addPass(new ShaderPass(grade));comp.render();return true;};
+ pbr();const cam=new THREE.PerspectiveCamera(c.fov,16/9,.05,130);cam.position.set(...c.pos);cam.up.set(Math.sin(c.roll||0),Math.cos(c.roll||0),0);cam.lookAt(...c.at);r.toneMappingExposure=c.exp??(id==='r8'?1.2:/r[123]/.test(id)?2.5:id==='r7'?1.5:2.0);
+ const comp=new EffectComposer(r);comp.setSize(1280,720);comp.addPass(new RenderPass(S,cam));comp.addPass(new UnrealBloomPass(new THREE.Vector2(1280,720),c.bloom??(/r[78]/.test(id)?.12:.35),.5,.85));comp.addPass(new OutputPass());comp.addPass(new ShaderPass(grade));comp.render();return true;};
