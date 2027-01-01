@@ -181,6 +181,34 @@ def make(kind, d=None):
         y = sum(((t * f * (1 + .003 * np.sin(2 * np.pi * 5 * t))) % 1 - .5) for f in (110, 116.5, 220, 233.1, 329.6))
         y = np.tanh(y * 2.2) * np.exp(-t * 1.1)
         return echo(fade(y * .45, .03, .6), .11, .35, 3)
+    if kind == 'pulse':          # moving horror score: ticking strings, deep drum, rising waves (never stands still)
+        d = d or 8
+        y = np.zeros(int(d * SR))
+
+        def put(b, at, g):
+            s = int(at * SR)
+            if 0 <= s < len(y):
+                y[s:s + len(b)] += b[:len(y) - s] * g
+
+        def string(f, n=.2):
+            t = T(n)
+            w = sum(((t * f * k) % 1 - .5) for k in (1, 1.007, 2.003))
+            return w * np.exp(-t * 14) * np.minimum(1, t * 200)
+
+        notes = (220, 220, 233.1, 220, 220, 261.6, 233.1, 207.7)
+        drum = hit(110, .6, 7) + noise(.6, 200, 900) * np.exp(-T(.6) * 18) * .6
+        step, k, at = .3, 0, 0.0
+        while at < d:
+            grow = .6 + .4 * ((at % 9.6) / 9.6)          # every phrase climbs again
+            put(string(notes[k % 8] * (2 if (at % 19.2) > 9.6 else 1)), at, .2 * grow)
+            if k % 8 in (0, 3):
+                put(drum, at, .55 * grow)
+            if k % 32 == 24:                             # a swell that ends in a blow
+                u = T(2.4) / 2.4
+                put(noise(2.4, 500, 4000) * u ** 3, at, .3)
+                put(sum(np.sin(2 * np.pi * f * T(1.4)) for f in (277, 415, 587, 622)) * np.exp(-T(1.4) * 3), at + 2.4, .14)
+            k, at = k + 1, at + step
+        return fade(y, .4, .6)
     raise ValueError('unknown sound ' + kind)
 
 

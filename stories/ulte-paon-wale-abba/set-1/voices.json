@@ -42,6 +42,13 @@
    "fx": "demon",
    "words_per_second": 2.0,
    "note": "A churail, an old demon woman. Hoarse, hissing, terrifying. Natural spoken Urdu."
+  },
+  "Ami": {
+   "voice": "Despina",
+   "mouth": "C",
+   "fx": "none",
+   "words_per_second": 1.8,
+   "note": "A village mother in Pakistan. Natural spoken Urdu, real fear."
   }
  },
  "lines": [
@@ -538,6 +545,31 @@
    ]
   },
   {
+   "key": "ya",
+   "speaker": "Ami",
+   "style": "A horrified breathless whisper behind her hand, voice shaking, drawing out the words",
+   "text": "یا اللہ...",
+   "subtitle": "Ya Allah...",
+   "gap": 0.5,
+   "min_seconds": 2.6,
+   "sfx": [
+    [
+     "braam",
+     "ya-0.3",
+     0.8
+    ],
+    [
+     "gasp",
+     "ya-0.2",
+     1.0
+    ]
+   ],
+   "design": [
+    21,
+    22
+   ]
+  },
+  {
    "key": "m4",
    "speaker": "Mehar",
    "style": "Very quiet, terrified, final, hushed and ominous",
@@ -557,8 +589,8 @@
     ]
    ],
    "design": [
-    21,
-    22
+    22,
+    23
    ]
   },
   {
@@ -586,13 +618,13 @@
     ]
    ],
    "design": [
-    22,
-    23
+    23,
+    24
    ],
    "min_seconds": 3.4
   }
  ],
- "design_duration": 23,
+ "design_duration": 24,
  "cues": {
   "ambience": [
    [
@@ -620,15 +652,33 @@
     "m1",
     0.7,
     "all"
+   ],
+   [
+    "pulse",
+    "open",
+    0.75,
+    "ans"
+   ],
+   [
+    "pulse",
+    "scr",
+    0.9,
+    "m1"
+   ],
+   [
+    "pulse",
+    "m2",
+    0.6,
+    "all"
    ]
   ],
   "sfx": []
  },
  "loudness": {
-  "music": -29,
-  "ambience": -36,
-  "sfx": 0.33,
-  "duck": 0.65,
-  "duck_sfx": 0.6
+  "music": -26,
+  "ambience": -35,
+  "sfx": 0.42,
+  "duck": 0.6,
+  "duck_sfx": 0.55
  }
 }
