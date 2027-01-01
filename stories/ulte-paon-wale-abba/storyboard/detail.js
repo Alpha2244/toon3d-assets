@@ -60,5 +60,5 @@ window.frame=async(id,f)=>{Object.assign(files,f);seed=7+id.charCodeAt(0)*31+id.
  const moon=S.children.find(o=>o.geometry?.parameters?.radius===.85);for(const o of[...S.children])if(o.geometry?.parameters?.radius===.028)S.remove(o);
  sky(moon.position.toArray());moon.material.fog=false;await EXTRA[kind]();glows();
  S.traverse(o=>{const m=o.material;if(m?.isMeshStandardMaterial&&m.map?.image instanceof HTMLCanvasElement){m.bumpMap=m.map;m.bumpScale=2.5;if(o.geometry.type==='PlaneGeometry'){m.bumpScale=4;m.roughness=.48;m.metalness=.12;}m.needsUpdate=true;}});
- const cam=new THREE.PerspectiveCamera(c.fov,16/9,.05,130);cam.position.set(...c.pos);cam.lookAt(...c.at);
+ pbr();const cam=new THREE.PerspectiveCamera(c.fov,16/9,.05,130);cam.position.set(...c.pos);cam.lookAt(...c.at);
  r.toneMappingExposure=1.9;const comp=new EffectComposer(r);comp.setSize(1280,720);comp.addPass(new RenderPass(S,cam));comp.addPass(new UnrealBloomPass(new THREE.Vector2(1280,720),.42,.55,.82));comp.addPass(new OutputPass());comp.addPass(new ShaderPass(grade));comp.render();return true;};

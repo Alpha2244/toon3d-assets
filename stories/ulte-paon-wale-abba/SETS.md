@@ -23,3 +23,9 @@ slum village by 00amza (far skyline), market stall by Uğur Yakışık, wooden g
 Set 1 storyboard: `storyboard/room.js` (Rabia's room, carved palang, razai cloth simulation, panels r1 to r7; panel 1 is `la1`).
 Render: `tools/locations.sh stories/ulte-paon-wale-abba/storyboard r1 r2 r3 r4 r5 r6 r7 la1`.
 Lesson: Rocketbox thighs hang on the `Spine` bone, so lean the spine BEFORE posing the legs, or the legs float.
+
+## Set 1 storyboard (new, waiting for OK)
+- `sets/set-1/board-page-1..4.png`: 15 panels from the start of the video, in story order.
+- Logic rules: the chudail cannot open a door; she calls in a loved one's voice. No shoes in bed.
+- Rebuild: render the panels with `tools/locations.sh <storyboard dir> <ids>`, then `python3 tools/board_set1.py` (ids are listed there).
+- Still weak: panel 5 (chudail body shape), 12 (she floats while dragging), 15 (Ami's hand short of the kundi).
