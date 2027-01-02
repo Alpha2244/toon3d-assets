@@ -74,8 +74,8 @@ Object.assign(SH,{
  async p_n3(){await stand(30);const k=await roadside();
    return{...duskLook,cam:face2(k.me,1.15,.4,.06,-.06,32),step:t=>{watch(k,t,{me:{1:.5,3:.8,4:.55,17:.15}});}};},
  // two drag marks appear on the road, following the bus
- async p_marks(){const{bus}=await stand(15);const m=marks(),d=dust(bus);
-   return{...duskLook,exp:.85,cam:(t,u)=>cam(mix3([-4.2,.55,-2.2],[-5.2,2.3,-2.3],sm(.25,1,u)),mix3([.5,.05,-1.6],[6,.3,-1.55],sm(.2,1,u)),42,-.05*u,.8),step:(t,u)=>{bus.position.x=15+6*u;m(-3+15*sm(0,.9,u));d(t,.6);}};},
+ async p_marks(){const{bus}=await stand(15);const k=await roadside(),m=marks(),d=dust(bus);
+   return{...duskLook,exp:.85,cam:(t,u)=>cam(mix3([-4.2,.55,-2.2],[-5.2,2.3,-2.3],sm(.25,1,u)),mix3([.5,.05,-1.6],[6,.3,-1.55],sm(.2,1,u)),42,-.05*u,.8),step:(t,u)=>{bus.position.x=15+6*u;m(-3+15*sm(0,.9,u));d(t,.6);watch(k,t);}};},
 });
 CUTS.length=0;CUTS.push(['p_wide','open',0],['p_mehar','c1',-.15],['p_abba','c2',-.1],['p_dream','c3',-.15],['p_glass','glass',-.05],['p_feet','c4',-.15],['p_eyes','c5',-1.5],['p_ask','c5',-.08],['p_cold','c6',-.15],
  ['p_adda','road',0],['p_ali','d1',-.2],['p_step','d2',-.15],['p_go','bus',0],['p_n3','n3',-.15],['p_marks','n4',-.15]);

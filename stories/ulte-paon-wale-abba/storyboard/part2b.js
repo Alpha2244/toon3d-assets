@@ -43,7 +43,7 @@ function grass(x0,x1,z0,z1,n,c='#6f7a34'){const m=new THREE.InstancedMesh(new TH
 function kachaRoad(){const road=add(new THREE.PlaneGeometry(260,3.6),mat('#ffffff',{map:tex('#b08a60',2500,'#8a6a48','#d0ac7e',52,1)}),0,.006,-1.6);road.rotation.x=-PI/2;road.castShadow=false;
  for(const z of[-2.35,-.85]){const r=add(new THREE.PlaneGeometry(260,.36),mat('#6e5238',{roughness:1}),0,.01,z);r.rotation.x=-PI/2;r.castShadow=false;}
  for(const z of[-3.55,.35]){grass(-30,60,z-.22,z+.22,900,'#7a7a38');for(let i=0;i<220;i++){const p=add(new THREE.DodecahedronGeometry(.025+rnd()*.05),mat('#8a7360'),-18+rnd()*50,.02,z+(rnd()-.5)*.4);p.scale.y=.6;}}
- grass(-18,40,-1.72,-1.48,500,'#8a8440');}
+}
 // standing crop, drawn as one instanced mesh so video frames stay fast
 function field(x0,x1,z0,z1,n){for(const[c,k]of[['#8a7a34',0],['#6e6a2c',1],['#a28c3c',2]]){const m=new THREE.InstancedMesh(new THREE.CylinderGeometry(.014,.022,1,4),mat(c,{roughness:1}),Math.ceil(n/3)*1),e=new THREE.InstancedMesh(new THREE.SphereGeometry(.035,5,4),mat(c),Math.ceil(n/3)),o=new THREE.Object3D();
  for(let i=0;i<m.count;i++){const x=x0+rnd()*(x1-x0),z=z0+rnd()*(z1-z0),h=.7+rnd()*.5;o.position.set(x,h/2,z);o.rotation.set((rnd()-.5)*.2,0,(rnd()-.5)*.2);o.scale.set(1,h,1);o.updateMatrix();m.setMatrixAt(i,o.matrix);o.position.y=h;o.scale.set(1,2.6,1);o.updateMatrix();e.setMatrixAt(i,o.matrix);}S.add(m,e);}}
