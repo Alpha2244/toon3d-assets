@@ -1,4 +1,4 @@
-# Part 2 video: where we are (2027-01-02)
-- Done: voices.json, anim.js (first draft, untested). Voices made by make-video.yml (video=false).
-- Next: git pull; check part-2/out/timeline.json; `rm -rf build/set && tools/render_set.sh stories/ulte-paon-wale-abba/part-2 shots 0.7`; fix meshing/errors; render `0 5000` in chunks, then `mux`; git add -f part-2/out.
-- Owner wants: everyone doing something; Mehar brings potli, puts it at lower end of charpai; close camera on speaker (Ali's face visible); hands + mouth + emotion; three fingers at "teen baar"; NO meshing.
+# Part 2 video (scenes 1 and 2): delivered 2027-01-02, waiting for the owner's feedback
+- Video: part-2/out/video.mp4 (69 s). Code: part-2/anim.js (+ storyboard/part2.js).
+- Rebuild: `tools/render_set.sh stories/ulte-paon-wale-abba/part-2 0 5000` (repeat until all frames), then `... mux`.
+- Next: owner's fixes, then scenes C (doorway) and D (road with drag marks), script in movie-part-2-waapsi-se-pehle.md.
