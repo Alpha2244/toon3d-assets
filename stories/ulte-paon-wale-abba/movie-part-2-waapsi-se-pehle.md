@@ -35,8 +35,8 @@ Abba (ghutnon par baith kar): Dekh mere paon. Seedhe hain na? Jab wapas aaun, sa
 Mehar: Aur agar seedhe na hue?
 Abba: To woh main nahi hoon.
 
-## Scene D: gaon ka raasta, shaam
-(Abba door jaate hain. Keechar mein un ke paon ke seedhe nishan.)
+## Scene D: purana bus adda, shaam (owner, 2027-01-02: Abba purani bus mein jaate hain)
+(Chai khana, intezaar karte log, rangeen purani bus. Abba bus mein charhte hain; bus door jaati hai.)
 Ali: Abba! Ghora mat bhoolna!
 Abba: Nahi bhoolunga!
 Mehar (narrator): Abba ne wada nibhaya. Ghora aaya.
