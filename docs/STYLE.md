@@ -145,3 +145,8 @@ Mistakes already made and how they were fixed:
 - Village roads are kacha roads that run far away into haze; the end is not visible.
 - Backgrounds must never be empty: houses, shops, people, animals, carts, trees, fields, far hills.
 - To show that someone looks at feet: camera goes to the feet, then a close shot of the looker's eyes. Do not act it with a kneeling pose.
+
+## Voices (owner rule, 2027-01-02)
+- Every character has ONE voice in the whole movie: `stories/<story>/cast.json`. Never change it between scenes or videos.
+- "Mehar" = grown-up Mehar telling the story; "Mehr" = child Mehar inside the scenes. Do not swap them.
+- One TTS model only; never fall back to another model or reuse an old take.

@@ -16,13 +16,6 @@
   "music": 1.0
  },
  "speakers": {
-  "Mehar": {
-   "voice": "Leda",
-   "mouth": "M",
-   "fx": "none",
-   "note": "A frightened young village girl in Pakistan. Natural spoken Urdu, real emotion.",
-   "words_per_second": 2.7
-  },
   "Abba": {
    "voice": "Charon",
    "mouth": "B",
@@ -36,12 +29,19 @@
    "fx": "demon",
    "note": "A churail, an old demon woman. Natural spoken Urdu.",
    "words_per_second": 2.3
+  },
+  "Mehr": {
+   "voice": "Leda",
+   "mouth": "M",
+   "fx": "none",
+   "note": "A frightened young village girl in Pakistan. Natural spoken Urdu, real emotion.",
+   "words_per_second": 2.7
   }
  },
  "lines": [
   {
    "key": "q",
-   "speaker": "Mehar",
+   "speaker": "Mehr",
    "style": "Speak fast and natural like a real film scene, with NO long pauses. Terrified little girl, out of breath, trembling; stutters once, then the question bursts out high and panicked",
    "text": "ا... ابا... آپ کے پاؤں الٹے کیوں ہیں؟!",
    "hi": "अ... अब्बा... आपके पाँव उल्टे क्यों हैं?!",
@@ -121,7 +121,7 @@
   },
   {
    "key": "no",
-   "speaker": "Mehar",
+   "speaker": "Mehr",
    "style": "Speak fast and natural like a real film scene, with NO long pauses. Crying and screaming in panic, voice cracking, very fast",
    "text": "نہیں، نہیں! آپ میرے ابا نہیں ہیں!",
    "hi": "नहीं, नहीं! आप मेरे अब्बा नहीं हैं!",
@@ -262,7 +262,7 @@
   },
   {
    "key": "ammi",
-   "speaker": "Mehar",
+   "speaker": "Mehr",
    "style": "Speak fast and natural like a real film scene, with NO long pauses. A little girl screaming for her mother at the top of her voice, crying, desperate",
    "text": "امی! امی، مجھے بچاؤ!",
    "hi": "अम्मी! अम्मी, मुझे बचाओ!",
@@ -302,7 +302,7 @@
   },
   {
    "key": "beg",
-   "speaker": "Mehar",
+   "speaker": "Mehr",
    "style": "Speak fast and natural like a real film scene, with NO long pauses. Sobbing and begging very fast, weak shaking voice",
    "text": "نہیں، نہیں... میرے پاس مت آؤ، خدا کے لیے!",
    "hi": "नहीं, नहीं... मेरे पास मत आओ, ख़ुदा के लिए!",

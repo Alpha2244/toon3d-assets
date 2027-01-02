@@ -57,7 +57,7 @@ def speak(models, voice, style, text):
     """One line from Gemini. Tries every key and model; waits when the per-minute limit is hit."""
     from google import genai
     last = ''
-    for attempt in range(3):
+    for attempt in range(6):
         for model in models:
             for n, key in enumerate(keys(), 1):
                 try:
@@ -82,7 +82,7 @@ def speak(models, voice, style, text):
                     for k in keys():
                         last = last.replace(k, '***')
                     print(f'    key {n}, {model}: {last}', flush=True)
-        if attempt < 2:
+        if attempt < 5:
             print('    waiting 40 s and trying again', flush=True)
             time.sleep(40)
     raise SystemExit('Gemini gave no audio. Last error: ' + last + '\nLines already made are saved; run again later.')
@@ -145,6 +145,14 @@ def main():
     scene = Path(sys.argv[1])
     test = '--test' in sys.argv
     cfg = json.loads((scene / 'voices.json').read_text(encoding='utf-8'))
+    ver = None
+    if (scene.parent / 'cast.json').exists():      # one voice per character, the same in every scene
+        cast = json.loads((scene.parent / 'cast.json').read_text(encoding='utf-8'))
+        cfg['models'], ver = cast['models'], cast['version']
+        for n_, s_ in cfg['speakers'].items():
+            if n_ not in cast['speakers']:
+                raise SystemExit(f'{n_} has no voice in cast.json')
+            cfg['speakers'][n_] = {**s_, **cast['speakers'][n_]}
     cache, out = scene / ('voices-test' if test else 'voices'), scene / 'out'
     cache.mkdir(exist_ok=True)
     (out / 'stems').mkdir(parents=True, exist_ok=True)
@@ -159,7 +167,7 @@ def main():
             who = cfg['speakers'][name]
             text = line['text'] if cfg['language'] == 'ur' else line[cfg['language']]
             style = f"{who['note']} {line['style']}."
-            tag = hashlib.sha1(json.dumps([who['voice'], style, text], ensure_ascii=False).encode()).hexdigest()[:10]
+            tag = hashlib.sha1(json.dumps([who['voice'], style, text] + ([ver, cfg['models']] if ver else []), ensure_ascii=False).encode()).hexdigest()[:10]
             f = cache / f'{key}-{tag}.wav'
             old = [p for p in cache.glob(f'{key}-*.wav') if p != f]
             if test and not f.exists():
@@ -178,7 +186,7 @@ def main():
             if f.exists():
                 for p in old:
                     p.unlink()
-            elif old:
+            elif old and not ver:      # with a cast, never mix in an old take
                 print(f'KEPT THE OLD TAKE for {key}', flush=True)
                 f = old[0]
             else:

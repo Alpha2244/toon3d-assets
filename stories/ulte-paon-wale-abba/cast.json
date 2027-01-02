@@ -1,0 +1,73 @@
+{
+ "about": "One voice per character for the WHOLE movie. tools/gemini_voices.py uses this over any voices.json. Never change a line here without the owner asking.",
+ "version": 1,
+ "models": [
+  "gemini-3.8-flash-tts"
+ ],
+ "speakers": {
+  "Mehar": {
+   "label": "Mehar (kahani)",
+   "voice": "Gacrux",
+   "fx": "narrator",
+   "words_per_second": 2.4,
+   "mouth": "M",
+   "note": "A woman telling a true horror story about the worst night of her childhood, in natural spoken Urdu. Low, hushed, breathy, close to the microphone, full of dread. Never cheerful, never sweet. Always the very same person: same age, same pitch, same accent; only the emotion changes."
+  },
+  "Mehr": {
+   "label": "Mehar",
+   "voice": "Leda",
+   "fx": "child",
+   "words_per_second": 2.4,
+   "mouth": "M",
+   "note": "A village girl of about ten in Pakistan. Natural spoken Urdu, small young voice. Always the very same person: same age, same pitch, same accent; only the emotion changes."
+  },
+  "Abba": {
+   "label": "Abba",
+   "voice": "Charon",
+   "fx": "none",
+   "words_per_second": 2.5,
+   "mouth": "B",
+   "note": "A village father in Pakistan, deep warm voice. Natural spoken Urdu. Always the very same person: same age, same pitch, same accent; only the emotion changes."
+  },
+  "Ami": {
+   "label": "Ami",
+   "voice": "Despina",
+   "fx": "none",
+   "words_per_second": 2.2,
+   "mouth": "C",
+   "note": "A village mother in Pakistan. Natural spoken Urdu, real emotion. Always the very same person: same age, same pitch, same accent; only the emotion changes."
+  },
+  "Ali": {
+   "label": "Ali",
+   "voice": "Puck",
+   "fx": "child",
+   "words_per_second": 2.5,
+   "mouth": "C",
+   "note": "A small excited boy of five in Pakistan. Natural spoken Urdu, childish and eager. Always the very same person: same age, same pitch, same accent; only the emotion changes."
+  },
+  "Rabia": {
+   "label": "Rabia",
+   "voice": "Kore",
+   "fx": "none",
+   "words_per_second": 2.4,
+   "mouth": "C",
+   "note": "A young village woman in Pakistan. Natural spoken Urdu, real emotion. Always the very same person: same age, same pitch, same accent; only the emotion changes."
+  },
+  "Awaaz": {
+   "label": "Awaaz",
+   "voice": "Charon",
+   "fx": "ghost",
+   "words_per_second": 1.6,
+   "mouth": "B",
+   "note": "A loving, warm, very gentle man calling someone by name from outside a door at night. Too sweet to be safe. Natural Urdu. Always the very same person: same age, same pitch, same accent; only the emotion changes."
+  },
+  "Churail": {
+   "label": "Churail",
+   "voice": "Pulcherrima",
+   "fx": "demon",
+   "words_per_second": 2.0,
+   "mouth": "C",
+   "note": "A churail, an old demon woman. Hoarse, hissing, terrifying. Natural spoken Urdu. Always the very same person: same age, same pitch, same accent; only the emotion changes."
+  }
+ }
+}
