@@ -139,3 +139,9 @@ Mistakes already made and how they were fixed:
 7. Horror music must be clearly heard in every scene, dipping only a little under speech.
 8. Every visible action has its sound (steps, cloth, fall, door), listed on its line in `voices.json` under `sfx`.
 9. Check the words of every new voice with speech-to-text before sending the video.
+
+### Added by the owner (2027-01-02)
+- A vehicle moves only along a road. Nothing (crops, houses, trees, stalls) may stand on the road ahead of or behind it.
+- Village roads are kacha roads that run far away into haze; the end is not visible.
+- Backgrounds must never be empty: houses, shops, people, animals, carts, trees, fields, far hills.
+- To show that someone looks at feet: camera goes to the feet, then a close shot of the looker's eyes. Do not act it with a kneeling pose.

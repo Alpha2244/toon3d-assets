@@ -3,8 +3,8 @@
 from PIL import Image, ImageDraw, ImageFont
 F = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 O = 'stories/ulte-paon-wale-abba/sets/part-2/'
-P = ['Darwaza: Abba potli le kar jaane ko tayyar', 'Mehar: "Abba... mat jaiye."', 'Abba ghutne par: "Dekh mere paon."', 'Seedhe paon. Ami ka toota gilaas',
-     'Purana bus adda, shaam. Ghar wale chhodne aaye', 'Abba bus ke darwaze par', 'Ali: "Abba! Ghora mat bhoolna!"', 'Bus door, peeche do ghaseetne ke nishan']
+P = ['Darwaza: Abba potli le kar jaane ko tayyar', 'Mehar: "Abba... mat jaiye."', 'Abba: "Dekh mere paon." Camera seedha paon par', 'Mehar ki aankhein: Abba ke paon dekh rahi hai',
+     'Purana bus adda, shaam. Ghar wale chhodne aaye', 'Abba bus ke darwaze par', 'Ali: "Abba! Ghora mat bhoolna!"', 'Kacha raasta, bus door jati hui, do ghaseetne ke nishan']
 for n in range(2):
     page = Image.new('RGB', (1920, 1210), '#0d0f18')
     g = ImageDraw.Draw(page)
