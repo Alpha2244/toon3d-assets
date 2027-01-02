@@ -1,0 +1,381 @@
+{
+ "language": "ur",
+ "models": [
+  "gemini-3.8-flash-tts",
+  "gemini-3.8-flash-lite-tts"
+ ],
+ "lead_in": 0.6,
+ "tail": 1.0,
+ "max_pause": 0.18,
+ "max_speed": 1.1,
+ "layers": {
+  "voice": 1.4,
+  "sfx": 1,
+  "ambience": 1,
+  "music": 1
+ },
+ "loudness": {
+  "music": -30,
+  "ambience": -34,
+  "sfx": 0.4,
+  "duck": 0.6,
+  "duck_sfx": 0.55
+ },
+ "speakers": {
+  "Mehar": {
+   "voice": "Gacrux",
+   "mouth": "M",
+   "fx": "narrator",
+   "words_per_second": 2.4,
+   "note": "A woman telling a true horror story about the worst night of her childhood, in natural spoken Urdu. Low, hushed, breathy, close to the microphone, full of dread. Never cheerful, never sweet."
+  },
+  "Abba": {
+   "voice": "Charon",
+   "mouth": "B",
+   "fx": "none",
+   "words_per_second": 2.5,
+   "note": "A loving village father in Pakistan, warm and playful with his children. Natural spoken Urdu."
+  },
+  "Ami": {
+   "voice": "Despina",
+   "mouth": "C",
+   "fx": "none",
+   "words_per_second": 2.5,
+   "note": "A village mother in Pakistan. Natural spoken Urdu, real emotion."
+  },
+  "Ali": {
+   "voice": "Puck",
+   "mouth": "C",
+   "fx": "child",
+   "words_per_second": 2.5,
+   "note": "A small excited boy of five in Pakistan. Natural spoken Urdu, childish and eager."
+  },
+  "Mehr": {
+   "voice": "Leda",
+   "mouth": "M",
+   "fx": "child",
+   "label": "Mehar",
+   "words_per_second": 2.4,
+   "note": "A frightened village girl of about ten in Pakistan. Natural spoken Urdu, small trembling voice, real fear."
+  }
+ },
+ "lines": [
+  {
+   "key": "open",
+   "speaker": null,
+   "style": "",
+   "text": "",
+   "subtitle": "",
+   "gap": 0.05,
+   "sfx": [
+    [
+     "payal",
+     "open+0.8",
+     0.2
+    ]
+   ],
+   "seconds": 2.0,
+   "design": [
+    0,
+    1
+   ]
+  },
+  {
+   "key": "c1",
+   "speaker": "Mehr",
+   "style": "Scared, begging, on the edge of tears",
+   "text": "ابا... مت جائیے۔",
+   "subtitle": "Abba... mat jaiye.",
+   "gap": 0.25,
+   "sfx": [],
+   "design": [
+    1,
+    2
+   ]
+  },
+  {
+   "key": "c2",
+   "speaker": "Abba",
+   "style": "Gentle surprise, loving",
+   "text": "کیوں، میری جان؟",
+   "subtitle": "Kyun, meri jaan?",
+   "gap": 0.25,
+   "sfx": [],
+   "design": [
+    2,
+    3
+   ]
+  },
+  {
+   "key": "c3",
+   "speaker": "Mehr",
+   "style": "Terrified, remembering a nightmare, slowly",
+   "text": "میں نے خواب دیکھا۔ آپ واپس آئے... لیکن الٹے چل رہے تھے۔",
+   "subtitle": "Maine khwab dekha. Aap wapas aaye... lekin ulte chal rahe the.",
+   "gap": 0.3,
+   "sfx": [
+    [
+     "braam",
+     "c3.end",
+     0.6
+    ]
+   ],
+   "design": [
+    3,
+    4
+   ]
+  },
+  {
+   "key": "glass",
+   "speaker": null,
+   "style": "",
+   "text": "",
+   "subtitle": "",
+   "gap": 0.05,
+   "sfx": [
+    [
+     "sting",
+     "glass+0.45",
+     0.7
+    ]
+   ],
+   "seconds": 1.8,
+   "design": [
+    4,
+    5
+   ]
+  },
+  {
+   "key": "c4",
+   "speaker": "Abba",
+   "style": "Calm and warm, reassuring her",
+   "text": "دیکھ میرے پاؤں۔ سیدھے ہیں نا؟ جب واپس آؤں، سب سے پہلے یہی دیکھنا۔",
+   "subtitle": "Dekh mere paon. Seedhe hain na? Jab wapas aaun, sab se pehle yahi dekhna.",
+   "gap": 0.3,
+   "sfx": [],
+   "design": [
+    5,
+    6
+   ]
+  },
+  {
+   "key": "c5",
+   "speaker": "Mehr",
+   "style": "A small frightened question",
+   "text": "اور اگر سیدھے نہ ہوئے؟",
+   "subtitle": "Aur agar seedhe na hue?",
+   "gap": 0.4,
+   "sfx": [
+    [
+     "heart",
+     "c5",
+     0.6
+    ]
+   ],
+   "design": [
+    6,
+    7
+   ]
+  },
+  {
+   "key": "c6",
+   "speaker": "Abba",
+   "style": "Suddenly very serious, low, slow",
+   "text": "تو وہ میں نہیں ہوں۔",
+   "subtitle": "To woh main nahi hoon.",
+   "gap": 0.6,
+   "sfx": [
+    [
+     "braam",
+     "c6.end",
+     0.9
+    ]
+   ],
+   "design": [
+    7,
+    8
+   ]
+  },
+  {
+   "key": "road",
+   "speaker": null,
+   "style": "",
+   "text": "",
+   "subtitle": "",
+   "gap": 0.05,
+   "sfx": [
+    [
+     "step",
+     "road+0.6",
+     0.4
+    ],
+    [
+     "step",
+     "road+1.1",
+     0.4
+    ],
+    [
+     "step",
+     "road+1.6",
+     0.4
+    ],
+    [
+     "step",
+     "road+2.1",
+     0.4
+    ]
+   ],
+   "seconds": 3.4,
+   "design": [
+    8,
+    9
+   ]
+  },
+  {
+   "key": "d1",
+   "speaker": "Ali",
+   "style": "Shouting happily from far, excited",
+   "text": "ابا! گھوڑا مت بھولنا!",
+   "subtitle": "Abba! Ghora mat bhoolna!",
+   "gap": 0.25,
+   "sfx": [],
+   "design": [
+    9,
+    10
+   ]
+  },
+  {
+   "key": "d2",
+   "speaker": "Abba",
+   "style": "Calling back loudly, smiling",
+   "text": "نہیں بھولوں گا!",
+   "subtitle": "Nahi bhoolunga!",
+   "gap": 0.4,
+   "sfx": [],
+   "design": [
+    10,
+    11
+   ]
+  },
+  {
+   "key": "bus",
+   "speaker": null,
+   "style": "",
+   "text": "",
+   "subtitle": "",
+   "gap": 0.05,
+   "sfx": [
+    [
+     "drag",
+     "bus+1.8",
+     0.3
+    ]
+   ],
+   "seconds": 3.6,
+   "design": [
+    11,
+    12
+   ]
+  },
+  {
+   "key": "n3",
+   "speaker": "Mehar",
+   "style": "Quiet, sorrowful, remembering",
+   "text": "ابا نے وعدہ نبھایا۔ گھوڑا آیا۔",
+   "subtitle": "Abba ne wada nibhaya. Ghora aaya.",
+   "gap": 0.4,
+   "sfx": [],
+   "design": [
+    12,
+    13
+   ]
+  },
+  {
+   "key": "n4",
+   "speaker": "Mehar",
+   "style": "A slow cold whisper, full of dread",
+   "text": "بس... لانے والا ابا نہیں تھا۔",
+   "subtitle": "Bas... laane wala Abba nahi tha.",
+   "gap": 0.3,
+   "sfx": [
+    [
+     "drag",
+     "n4",
+     0.7
+    ],
+    [
+     "braam",
+     "n4.end",
+     0.9
+    ]
+   ],
+   "design": [
+    13,
+    14
+   ]
+  },
+  {
+   "key": "end",
+   "speaker": null,
+   "style": "",
+   "text": "",
+   "subtitle": "",
+   "gap": 0.05,
+   "sfx": [
+    [
+     "whispers",
+     "end+0.3",
+     0.5
+    ],
+    [
+     "sting",
+     "end+1.4",
+     0.5
+    ]
+   ],
+   "seconds": 3.2,
+   "design": [
+    14,
+    15
+   ]
+  }
+ ],
+ "design_duration": 15,
+ "cues": {
+  "ambience": [
+   [
+    "birds",
+    "open",
+    0.9,
+    "c3"
+   ],
+   [
+    "wind",
+    "open",
+    0.6,
+    "all"
+   ],
+   [
+    "birds",
+    "road",
+    0.7,
+    "n3"
+   ]
+  ],
+  "music": [
+   [
+    "dread",
+    "open",
+    0.4,
+    "road"
+   ],
+   [
+    "dread",
+    "n3",
+    0.9,
+    "all"
+   ]
+  ],
+  "sfx": []
+ }
+}

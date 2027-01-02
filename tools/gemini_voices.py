@@ -283,7 +283,7 @@ def main():
     for i, l in enumerate(said):
         end = min([l['t1'] + .3] + [x['t0'] for x in said[i + 1:i + 2]])
         ass.append('Dialogue: 0,%s,%s,D,,0,0,0,,{\\c%s}%s: {\\c&H00FFFFFF}%s'
-                   % (stamp(l['t0']), stamp(end), colour[l['who']], l['name'], l['sub']))
+                   % (stamp(l['t0']), stamp(end), colour[l['who']], cfg['speakers'].get(l['name'], {}).get('label', l['name']), l['sub']))
     (out / 'subs.ass').write_text('\n'.join(ass) + '\n', encoding='utf-8')
     for l in lines:
         d = design[l['key']]
